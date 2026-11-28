@@ -5,11 +5,12 @@
   const lamp=$('verifiedLiveLamp'),sound=$('liveSoundButton'),link=$('liveWatchLink');
   if(!frame||!badge||!date)return;
   const slot=frame.closest('.video'),panel=badge.closest('.video-status-panel');
+  const upcomingList=$('liveUpcomingList'), replayList=$('liveReplayList');
   const channelLive='https://www.youtube.com/@akaaljisahaitv1313/live';
   const copy={
-    pa:{idle:'ਇਸ ਵੇਲੇ ਕੋਈ ਲਾਈਵ ਸਮਾਗਮ ਨਹੀਂ ਹੈ।',waiting:'ਲਾਈਵ ਦੀ ਸਥਿਤੀ ਦੀ ਪੁਸ਼ਟੀ ਬਾਕੀ ਹੈ।',channel:'YouTube ਲਾਈਵ ਖੋਲ੍ਹੋ',live:'● ਇਸ ਵੇਲੇ ਲਾਈਵ',upcoming:'ਆਉਣ ਵਾਲਾ ਲਾਈਵ',go:'YouTube ’ਤੇ ਵੇਖੋ',sound:'🔊 ਆਵਾਜ਼ ਚਾਲੂ ਕਰੋ',on:'ਆਵਾਜ਼ ਚਾਲੂ ਹੈ',scheduled:'ਤੈਅ ਸਮਾਂ',started:'ਲਾਈਵ ਸ਼ੁਰੂ ਹੋਈ',liveLamp:'🔴 ਲਾਈਵ ਚੱਲ ਰਿਹਾ ਹੈ'},
-    hi:{idle:'अभी कोई लाइव समागम नहीं है।',waiting:'लाइव की स्थिति की पुष्टि बाकी है।',channel:'YouTube Live खोलें',live:'● अभी लाइव',upcoming:'आगामी लाइव',go:'YouTube पर देखें',sound:'🔊 आवाज़ चालू करें',on:'आवाज़ चालू है',scheduled:'निर्धारित समय',started:'लाइव शुरू हुआ',liveLamp:'🔴 लाइव चल रहा है'},
-    en:{idle:'No livestream is active right now.',waiting:'Waiting for a live status update.',channel:'Open YouTube Live',live:'● Currently live',upcoming:'Upcoming livestream',go:'Watch on YouTube',sound:'🔊 Enable sound',on:'Sound on',scheduled:'Scheduled for',started:'Live started',liveLamp:'🔴 LIVE AVAILABLE'}
+    pa:{currentTitle:'ਹੁਣ ਲਾਈਵ',upcomingTitle:'ਆਉਣ ਵਾਲੇ ਲਾਈਵ',replayTitle:'ਹੋ ਚੁੱਕੇ ਲਾਈਵ',noUpcoming:'ਹਾਲੇ ਕੋਈ ਲਾਈਵ ਤੈਅ ਨਹੀਂ ਹੈ।',noReplays:'ਰਿਕਾਰਡਿੰਗਾਂ YouTube ’ਤੇ ਵੇਖੋ।',allStreams:'YouTube ’ਤੇ ਸਾਰੇ ਲਾਈਵ',idle:'ਇਸ ਵੇਲੇ ਕੋਈ ਲਾਈਵ ਸਮਾਗਮ ਨਹੀਂ ਹੈ।',waiting:'ਲਾਈਵ ਦੀ ਸਥਿਤੀ ਦੀ ਪੁਸ਼ਟੀ ਬਾਕੀ ਹੈ।',channel:'YouTube ਲਾਈਵ ਖੋਲ੍ਹੋ',live:'● ਇਸ ਵੇਲੇ ਲਾਈਵ',upcoming:'ਆਉਣ ਵਾਲਾ ਲਾਈਵ',go:'YouTube ’ਤੇ ਵੇਖੋ',sound:'🔊 ਆਵਾਜ਼ ਚਾਲੂ ਕਰੋ',on:'ਆਵਾਜ਼ ਚਾਲੂ ਹੈ',scheduled:'ਤੈਅ ਸਮਾਂ',started:'ਲਾਈਵ ਸ਼ੁਰੂ ਹੋਈ',liveLamp:'🔴 ਲਾਈਵ ਚੱਲ ਰਿਹਾ ਹੈ'},
+    hi:{currentTitle:'अभी लाइव',upcomingTitle:'आने वाले लाइव',replayTitle:'हो चुके लाइव',noUpcoming:'अभी कोई लाइव तय नहीं है।',noReplays:'रिकॉर्डिंग YouTube पर देखें।',allStreams:'YouTube पर सभी लाइव',idle:'अभी कोई लाइव समागम नहीं है।',waiting:'लाइव की स्थिति की पुष्टि बाकी है।',channel:'YouTube Live खोलें',live:'● अभी लाइव',upcoming:'आगामी लाइव',go:'YouTube पर देखें',sound:'🔊 आवाज़ चालू करें',on:'आवाज़ चालू है',scheduled:'निर्धारित समय',started:'लाइव शुरू हुआ',liveLamp:'🔴 लाइव चल रहा है'},
+    en:{currentTitle:'Live now',upcomingTitle:'Upcoming livestreams',replayTitle:'Past livestreams',noUpcoming:'No livestream is scheduled yet.',noReplays:'Browse recordings on YouTube.',allStreams:'All livestreams on YouTube',idle:'No livestream is active right now.',waiting:'Waiting for a live status update.',channel:'Open YouTube Live',live:'● Currently live',upcoming:'Upcoming livestream',go:'Watch on YouTube',sound:'🔊 Enable sound',on:'Sound on',scheduled:'Scheduled for',started:'Live started',liveLamp:'🔴 LIVE AVAILABLE'}
   };
   const language=()=>$('lang')?.value||'pa';
   const valid=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{11}$/.test(x);
@@ -27,12 +28,52 @@
         return {type:'live',stream:lastLive};
       }
       lastLive=null;
-      if(valid(data.upcoming?.videoId))return {type:'upcoming',stream:data.upcoming};
     }
     return lastLive&&lastLive.videoId!==endedVideoId ? {type:'waiting',stream:lastLive} : null;
   };
+  function streamDate(value){
+    const stamp=Date.parse(value);
+    if(!Number.isFinite(stamp))return '';
+    const locale={pa:'pa-IN-u-ca-gregory',hi:'hi-IN',en:'en-IN'}[language()]||'pa-IN-u-ca-gregory';
+    return new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}).format(stamp);
+  }
+  function drawLists(l,liveId){
+    if(!upcomingList||!replayList)return;
+    $('liveCurrentTitle').textContent=l.currentTitle;
+    $('liveUpcomingTitle').textContent=l.upcomingTitle;
+    $('liveReplayTitle').textContent=l.replayTitle;
+    $('liveArchiveLink').textContent=l.allStreams;
+    const upcoming=(data?.upcomingStreams||[data?.upcoming]).filter(stream=>{
+      const start=Date.parse(stream?.date);
+      return stream?.videoId!==endedVideoId&&(Number.isFinite(start)?start>Date.now():currentStatus());
+    });
+    const replays=data?.recordings||[data?.recorded];
+    renderList(upcomingList,upcoming,currentStatus()?l.noUpcoming:l.waiting,liveId);
+    renderList(replayList,replays,l.noReplays,liveId);
+  }
+  function renderList(list,streams,empty,liveId){
+    const seen=new Set([liveId]);
+    const rows=[];
+    for(const stream of streams){
+      const id=stream?.videoId;
+      if(!valid(id)||seen.has(id))continue;
+      seen.add(id);
+      const row=document.createElement('li');
+      const watch=document.createElement('a');
+      watch.href='https://www.youtube.com/watch?v='+id;
+      watch.target='_blank';watch.rel='noopener';
+      watch.textContent=stream.title||'Akaal Ji Sahai TV';
+      row.append(watch);
+      const when=streamDate(stream.date);
+      if(when){const dateLabel=document.createElement('small');dateLabel.textContent=when;row.append(dateLabel)}
+      rows.push(row);
+    }
+    if(!rows.length){const row=document.createElement('li');row.className='stream-empty';row.textContent=empty;rows.push(row)}
+    list.replaceChildren(...rows);
+  }
   function draw(){
     const choice=selection(),l=copy[language()]||copy.pa;
+    drawLists(l,choice?.stream.videoId);
     slot.hidden=!choice;
     panel.hidden=false;
     if(!choice){
@@ -49,15 +90,14 @@
     }
     const {type,stream}=choice,isLive=type==='live',id=stream.videoId;
     const key=id;
-    const canUseSound=type!=='upcoming';
     if(key!==active){soundEnabled=false;autoplayStarted=false}
     badge.textContent=l[type];
     badge.dataset.kind=type;
     if(lamp){lamp.hidden=!isLive;lamp.textContent=isLive?l.liveLamp:''}
     if(title)title.textContent=stream.title||'Akaal Ji Sahai TV';
-    const stamp=Date.parse(stream.date);
-    date.textContent=type!=='waiting'&&Number.isFinite(stamp)?(isLive?l.started:l.scheduled)+': '+new Intl.DateTimeFormat(language()==='pa'?'pa-IN':language()==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}).format(stamp):'';
-    if(sound){sound.hidden=!canUseSound;sound.textContent=soundEnabled?'🔊 '+l.on:l.sound}
+    const when=streamDate(stream.date);
+    date.textContent=isLive&&when?l.started+': '+when:'';
+    if(sound){sound.hidden=false;sound.textContent=soundEnabled?'🔊 '+l.on:l.sound}
     if(link){link.href='https://www.youtube.com/watch?v='+id;link.textContent=l.go}
     if(key===active){
       if(isLive&&visible&&!autoplayStarted&&ytReady&&yt){
