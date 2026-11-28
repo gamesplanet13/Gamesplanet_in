@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the current and next scheduled public channel livestream."""
+"""Refresh current, scheduled, and completed public channel livestreams."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
@@ -147,11 +147,14 @@ def refresh():
         entries = list(source_entries(streams))[:12] or extractor_fallback()
         candidates = [(video_id, title, badge) for video_id, title, badge in entries if badge != "recorded"]
         pages = pool.map(safe_fetch, (f"{YOUTUBE}/watch?v={video_id}&hl=en" for video_id, _, _ in candidates))
-        live, upcoming = {}, {}
+        live, upcoming, recorded = {}, {}, {}
         direct_result = stream_metadata(direct)
         if direct_result and direct_result[0] in ("live", "upcoming"):
             state, entry = direct_result
             (live if state == "live" else upcoming)[entry["videoId"]] = entry
+        elif direct_result and direct_result[0] == "ended":
+            entry = direct_result[1]
+            recorded[entry["videoId"]] = entry
         for (video_id, title, badge), page in zip(candidates, pages):
             watch = stream_metadata(page, video_id)
             if watch:
@@ -165,12 +168,31 @@ def refresh():
                 live.setdefault(video_id, entry)
             elif state == "upcoming":
                 upcoming.setdefault(video_id, entry)
+            elif state == "ended":
+                recorded[video_id] = entry
+        for video_id, title, badge in entries:
+            if badge == "recorded":
+                recorded.setdefault(video_id, {"videoId": video_id, "title": title or "Akaal Ji Sahai TV", "date": None})
     scheduled = [entry for video_id, entry in upcoming.items() if video_id not in live]
     scheduled.sort(key=lambda item: timestamp(item.get("date")) or float("inf"))
+    try:
+        previous = json.loads(OUT.read_text(encoding="utf-8")).get("recordings", [])
+    except (OSError, ValueError):
+        previous = []
+    for entry in previous:
+        video_id = entry["videoId"]
+        if video_id in recorded and not recorded[video_id]["date"]:
+            recorded[video_id]["date"] = entry.get("date")
+        recorded.setdefault(video_id, entry)
+    ordered_ids = dict.fromkeys([video_id for video_id, _, _ in entries] + list(recorded))
+    archive = [recorded[video_id] for video_id in ordered_ids
+               if video_id in recorded and video_id not in live and video_id not in upcoming]
     return {
         "checkedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "live": next(iter(live.values()), None),
         "upcoming": scheduled[0] if scheduled else None,
+        "upcomingStreams": scheduled,
+        "recordings": archive[:12],
         "status": "ok" if direct_result or entries else "unavailable",
     }
 
