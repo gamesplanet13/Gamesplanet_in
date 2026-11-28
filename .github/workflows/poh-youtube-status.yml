@@ -24,7 +24,7 @@ jobs:
           python-version: '3.12'
       - name: Install fallback YouTube extractor
         run: python -m pip install --disable-pip-version-check --upgrade yt-dlp
-      - name: Publish live and upcoming stream status
+      - name: Publish live, upcoming, and completed stream status
         run: |
           status_file=poh-samagam/youtube-status.json
           git config user.name "github-actions[bot]"
@@ -32,20 +32,33 @@ jobs:
           last_signature=
           last_publish=0
           for attempt in $(seq 1 150); do
-            python poh-samagam/update-youtube.py
-            signature=$(jq -c '[.status, .live, .upcoming]' "$status_file")
-            current_time=$(date +%s)
-            if [ "$signature" != "$last_signature" ] || [ "$((current_time-last_publish))" -ge 300 ]; then
-              git add "$status_file"
-              if ! git diff --cached --quiet; then
-                git commit -m "Refresh public YouTube live and upcoming stream status"
-                if ! git push origin HEAD:main; then
-                  git pull --rebase origin main
-                  git push origin HEAD:main
-                fi
+            published=false
+            for push_attempt in 1 2 3; do
+              # Rebuild from current main so a simultaneous status edit is preserved.
+              git fetch origin main
+              git switch --detach FETCH_HEAD
+              python poh-samagam/update-youtube.py
+              signature=$(jq -c '[.status, .live, .upcomingStreams, .recordings]' "$status_file")
+              current_time=$(date +%s)
+              if [ "$signature" = "$last_signature" ] && [ "$((current_time-last_publish))" -lt 300 ]; then
+                published=true
+                break
               fi
-              last_signature=$signature
-              last_publish=$current_time
+              git add "$status_file"
+              if git diff --cached --quiet; then
+                published=true
+                break
+              fi
+              git commit -m "Refresh public YouTube stream status"
+              if git push origin HEAD:main; then
+                last_signature=$signature
+                last_publish=$current_time
+                published=true
+                break
+              fi
+            done
+            if [ "$published" != true ]; then
+              exit 1
             fi
             start=$(jq -r '.upcoming.date // empty' "$status_file")
             start_time=$(date -d "$start" +%s 2>/dev/null || true)
