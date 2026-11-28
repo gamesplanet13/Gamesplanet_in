@@ -69,5 +69,6 @@ jobs:
                 break
               fi
             fi
+            git restore -- "$status_file"
             sleep 60
           done
