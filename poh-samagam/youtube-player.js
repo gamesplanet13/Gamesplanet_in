@@ -8,9 +8,9 @@
   const upcomingList=$('liveUpcomingList'), replayList=$('liveReplayList');
   const channelLive='https://www.youtube.com/@akaaljisahaitv1313/live';
   const copy={
-    pa:{currentTitle:'ਹੁਣ ਲਾਈਵ',upcomingTitle:'ਆਉਣ ਵਾਲੇ ਲਾਈਵ',replayTitle:'ਹੋ ਚੁੱਕੇ ਲਾਈਵ',noUpcoming:'ਹਾਲੇ ਕੋਈ ਲਾਈਵ ਤੈਅ ਨਹੀਂ ਹੈ।',noReplays:'ਰਿਕਾਰਡਿੰਗਾਂ YouTube ’ਤੇ ਵੇਖੋ।',allStreams:'YouTube ’ਤੇ ਸਾਰੇ ਲਾਈਵ',idle:'ਇਸ ਵੇਲੇ ਕੋਈ ਲਾਈਵ ਸਮਾਗਮ ਨਹੀਂ ਹੈ।',waiting:'ਲਾਈਵ ਦੀ ਸਥਿਤੀ ਦੀ ਪੁਸ਼ਟੀ ਬਾਕੀ ਹੈ।',channel:'YouTube ਲਾਈਵ ਖੋਲ੍ਹੋ',live:'● ਇਸ ਵੇਲੇ ਲਾਈਵ',upcoming:'ਆਉਣ ਵਾਲਾ ਲਾਈਵ',go:'YouTube ’ਤੇ ਵੇਖੋ',sound:'🔊 ਆਵਾਜ਼ ਚਾਲੂ ਕਰੋ',on:'ਆਵਾਜ਼ ਚਾਲੂ ਹੈ',scheduled:'ਤੈਅ ਸਮਾਂ',started:'ਲਾਈਵ ਸ਼ੁਰੂ ਹੋਈ',liveLamp:'🔴 ਲਾਈਵ ਚੱਲ ਰਿਹਾ ਹੈ'},
-    hi:{currentTitle:'अभी लाइव',upcomingTitle:'आने वाले लाइव',replayTitle:'हो चुके लाइव',noUpcoming:'अभी कोई लाइव तय नहीं है।',noReplays:'रिकॉर्डिंग YouTube पर देखें।',allStreams:'YouTube पर सभी लाइव',idle:'अभी कोई लाइव समागम नहीं है।',waiting:'लाइव की स्थिति की पुष्टि बाकी है।',channel:'YouTube Live खोलें',live:'● अभी लाइव',upcoming:'आगामी लाइव',go:'YouTube पर देखें',sound:'🔊 आवाज़ चालू करें',on:'आवाज़ चालू है',scheduled:'निर्धारित समय',started:'लाइव शुरू हुआ',liveLamp:'🔴 लाइव चल रहा है'},
-    en:{currentTitle:'Live now',upcomingTitle:'Upcoming livestreams',replayTitle:'Past livestreams',noUpcoming:'No livestream is scheduled yet.',noReplays:'Browse recordings on YouTube.',allStreams:'All livestreams on YouTube',idle:'No livestream is active right now.',waiting:'Waiting for a live status update.',channel:'Open YouTube Live',live:'● Currently live',upcoming:'Upcoming livestream',go:'Watch on YouTube',sound:'🔊 Enable sound',on:'Sound on',scheduled:'Scheduled for',started:'Live started',liveLamp:'🔴 LIVE AVAILABLE'}
+    pa:{currentTitle:'ਹੁਣ ਲਾਈਵ',upcomingTitle:'ਆਉਣ ਵਾਲੇ ਲਾਈਵ',replayTitle:'ਸਭ ਤੋਂ ਨਵਾਂ ਹੋ ਚੁੱਕਿਆ ਲਾਈਵ',noUpcoming:'ਹਾਲੇ ਕੋਈ ਲਾਈਵ ਤੈਅ ਨਹੀਂ ਹੈ।',noReplays:'ਹਾਲੇ ਕੋਈ ਰਿਕਾਰਡਿੰਗ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।',idle:'ਇਸ ਵੇਲੇ ਕੋਈ ਲਾਈਵ ਸਮਾਗਮ ਨਹੀਂ ਹੈ।',waiting:'ਲਾਈਵ ਦੀ ਸਥਿਤੀ ਦੀ ਪੁਸ਼ਟੀ ਬਾਕੀ ਹੈ।',channel:'YouTube ਲਾਈਵ ਖੋਲ੍ਹੋ',live:'● ਇਸ ਵੇਲੇ ਲਾਈਵ',upcoming:'ਆਉਣ ਵਾਲਾ ਲਾਈਵ',go:'YouTube ’ਤੇ ਵੇਖੋ',sound:'🔊 ਆਵਾਜ਼ ਚਾਲੂ ਕਰੋ',on:'ਆਵਾਜ਼ ਚਾਲੂ ਹੈ',scheduled:'ਤੈਅ ਸਮਾਂ',started:'ਲਾਈਵ ਸ਼ੁਰੂ ਹੋਈ',liveLamp:'🔴 ਲਾਈਵ ਚੱਲ ਰਿਹਾ ਹੈ'},
+    hi:{currentTitle:'अभी लाइव',upcomingTitle:'आने वाले लाइव',replayTitle:'सबसे हाल का पूरा हुआ लाइव',noUpcoming:'अभी कोई लाइव तय नहीं है।',noReplays:'अभी कोई रिकॉर्डिंग उपलब्ध नहीं है।',idle:'अभी कोई लाइव समागम नहीं है।',waiting:'लाइव की स्थिति की पुष्टि बाकी है।',channel:'YouTube Live खोलें',live:'● अभी लाइव',upcoming:'आगामी लाइव',go:'YouTube पर देखें',sound:'🔊 आवाज़ चालू करें',on:'आवाज़ चालू है',scheduled:'निर्धारित समय',started:'लाइव शुरू हुआ',liveLamp:'🔴 लाइव चल रहा है'},
+    en:{currentTitle:'Live now',upcomingTitle:'Upcoming livestreams',replayTitle:'Latest completed livestream',noUpcoming:'No livestream is scheduled yet.',noReplays:'No recording is available yet.',idle:'No livestream is active right now.',waiting:'Waiting for a live status update.',channel:'Open YouTube Live',live:'● Currently live',upcoming:'Upcoming livestream',go:'Watch on YouTube',sound:'🔊 Enable sound',on:'Sound on',scheduled:'Scheduled for',started:'Live started',liveLamp:'🔴 LIVE AVAILABLE'}
   };
   const language=()=>$('lang')?.value||'pa';
   const valid=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{11}$/.test(x);
@@ -42,14 +42,15 @@
     $('liveCurrentTitle').textContent=l.currentTitle;
     $('liveUpcomingTitle').textContent=l.upcomingTitle;
     $('liveReplayTitle').textContent=l.replayTitle;
-    $('liveArchiveLink').textContent=l.allStreams;
     const upcoming=(data?.upcomingStreams||[data?.upcoming]).filter(stream=>{
       const start=Date.parse(stream?.date);
       return stream?.videoId!==endedVideoId&&(Number.isFinite(start)?start>Date.now():currentStatus());
     });
-    const replays=data?.recordings||[data?.recorded];
+    const latestReplay=(data?.recordings||[data?.recorded]).find(stream=>
+      valid(stream?.videoId)&&stream.videoId!==liveId
+    );
     renderList(upcomingList,upcoming,currentStatus()?l.noUpcoming:l.waiting,liveId);
-    renderList(replayList,replays,l.noReplays,liveId);
+    renderList(replayList,[latestReplay],l.noReplays,liveId);
   }
   function renderList(list,streams,empty,liveId){
     const seen=new Set([liveId]);
