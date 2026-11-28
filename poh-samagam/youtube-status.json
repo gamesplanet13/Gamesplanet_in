@@ -1,10 +1,39 @@
 {
-  "checkedAt": "2026-11-28T16:27:58.362Z",
-  "live": {
-    "videoId": "jh_Br__uzgg",
-    "title": "🔴 LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. JAIDEEP SINGH JI DE GHAR VIKHEY | 28 NOV 2026",
-    "date": "2026-11-28T15:29:41Z"
-  },
+  "checkedAt": "2026-11-28T17:54:47.280Z",
+  "live": null,
   "upcoming": null,
-  "status": "ok"
+  "status": "ok",
+  "upcomingStreams": [],
+  "recordings": [
+    {
+      "videoId": "jh_Br__uzgg",
+      "title": "Poh Mahina Samagam · Jaideep Singh Ji de ghar · 28 Nov 2026 · Audio only",
+      "date": "2026-11-28T15:29:41Z"
+    },
+    {
+      "videoId": "OmsLNsZgBQg",
+      "title": "Shaheedi Purab · Sri Guru Teg Bahadur Sahib Ji · Gurdwara Sant Bhai Ji Baba · 27 Nov 2026",
+      "date": null
+    },
+    {
+      "videoId": "90xcmijYz2U",
+      "title": "Poh Mahina Samagam · Gurjeet Singh Ahuja Ji de ghar · 26 Nov 2026 · Audio only",
+      "date": null
+    },
+    {
+      "videoId": "UiOOMEZBLss",
+      "title": "Kirtan Darbar · Prakash Purab Guru Nanak Dev Ji · Gurdwara Sant Bhai Ji Baba · 24 Nov 2026",
+      "date": null
+    },
+    {
+      "videoId": "XOJf6Ynh-NM",
+      "title": "Kirtan Darbar · Prakash Purab Guru Nanak Dev Ji · Gurdwara Sant Bhai Ji Baba · 24 Nov 2026",
+      "date": null
+    },
+    {
+      "videoId": "sBDH45tl99k",
+      "title": "Kirtan Darbar · Prakash Purab Guru Nanak Dev Ji · Gurdwara Sant Bhai Ji Baba · 23 Nov 2026",
+      "date": null
+    }
+  ]
 }
