@@ -1,15 +1,11 @@
 'use strict';
 
 (() => {
- const WIDTH = 1080, HEIGHT = 1440;
+ const WIDTH = 1080, HEIGHT = 1920;
  const theme = {
-  'gurdwara': ['#f9e7aa', '#e5b956', '#3c2509', '#8b5b13', '#fff2c9'],
-  'rain-sabai': ['#a91931', '#700e26', '#fff5e4', '#f4cf7d', '#6e1025'],
-  'amrit-vela': ['#e8f8ff', '#a9dbf7', '#12394f', '#9a671b', '#f7fbff'],
-  'shaheedi': ['#672233', '#38111e', '#fff5e4', '#efc979', '#4c1426'],
-  'outside-rampur': ['#393125', '#191714', '#fff2cd', '#e7bc68', '#252019'],
-  'regular': ['#fff4df', '#eedbc7', '#492338', '#835126', '#fffbef'],
-  'kavi': ['#f2e7fc', '#d5bce9', '#381e51', '#754779', '#f9f1ff'],
+  'amrit-vela': { file:'poh-poster-amrit.webp', ink:'#d8efff', accent:'#edcc87' },
+  'gurdwara': { file:'poh-poster-gurdwara.webp', ink:'#fff5df', accent:'#efcb81' },
+  'home': { file:'poh-poster-home.webp', ink:'#fff5e9', accent:'#efc483' },
  };
  const labels = {
   pa: {download:'ਪੋਸਟਰ ਡਾਊਨਲੋਡ ਕਰੋ',error:'ਪੋਸਟਰ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋਇਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',series:'ਪੋਹ ਮਹੀਨੇ ਦੇ ਗੁਰਮਤਿ ਸਮਾਗਮ',venue:'ਸਥਾਨ',gurdwara:'ਗੁਰਦੁਆਰਾ ਸਾਹਿਬ',diwan:'ਵਿਸ਼ੇਸ਼ ਕੀਰਤਨ ਦੀਵਾਨ',kavi:'ਕਵੀ ਦਰਬਾਰ',shaheedi:'ਸ਼ਹੀਦੀ ਪੁਰਬ',shukrana:'ਸ਼ੁਕਰਾਨਾ ਸਮਾਗਮ'},
@@ -22,14 +18,20 @@
   'poster2026-1127-2':'diwan', 'poster2026-1213-18':'shaheedi', 'poster2026-1214-19':'shaheedi',
   'poster2026-1227-34':'kavi', 'poster2026-1230-38':'shukrana',
  };
- let artwork;
- function image(url) {
-  return new Promise(resolve => {
+ const artwork = new Map();
+ function image(file) {
+  if (artwork.has(file)) return artwork.get(file);
+  const pending = new Promise((resolve, reject) => {
    const img = new Image();
    img.onload = () => resolve(img);
-   img.onerror = () => resolve(null);
-   img.src = url;
+   img.onerror = () => {
+    artwork.delete(file);
+    reject(new Error('Poster artwork could not be loaded'));
+   };
+   img.src = './assets/' + file + '?v=venue-20261129';
   });
+  artwork.set(file, pending);
+  return pending;
  }
  function size(ctx, px, weight) {
   ctx.font = weight + ' ' + px + 'px ' + fonts;
@@ -48,7 +50,7 @@
   return result;
  }
  function fit(ctx, value, max, min, width, count, weight) {
-  for (let px = max; px >= min; px -= 2) {
+  for (let px = max; ; px = Math.max(min, px - 2)) {
    size(ctx, px, weight);
    const rows = lines(ctx, value, width);
    if (px === min || rows.length <= count) return {rows, px, weight};
@@ -95,62 +97,53 @@
   const type = knownOccasion[event.id];
   const occasion = t[type] || options.occasion || t.series;
   const date = dateText(event.date, lang);
-  const fontSample = [t.series, title, address, time, t.venue, date, occasion, gurdwara ? t.gurdwara : ''].join(' ');
+  const fontSample = [t.series, title, address, time, date, occasion, gurdwara ? t.gurdwara : ''].join(' ');
   const fontLoad = document.fonts ? Promise.all([400, 700].flatMap(w =>
    ['Noto Sans Gurmukhi','Noto Sans Devanagari','Inter'].map(f => document.fonts.load(w + ' 38px "' + f + '"', fontSample))
   )).catch(() => {}) : Promise.resolve();
-  artwork ||= Promise.all([image('./assets/poh-poster-winter.webp'),image('./assets/safare-sarsa-2026.webp?v=20261125-sarsa-collage4')]);
-  const [[backdrop, banner]] = await Promise.all([artwork, fontLoad]);
+  const design = theme[plate === 'amrit-vela' ? 'amrit-vela' : gurdwara ? 'gurdwara' : 'home'];
+  const [backdrop] = await Promise.all([image(design.file), fontLoad]);
   const canvas = document.createElement('canvas');
   canvas.width = WIDTH;
   canvas.height = HEIGHT;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Poster canvas is unavailable');
-  const [start,end,ink,accent,tag] = theme[type==='shaheedi'||type==='kavi'?type:plate] || theme.regular;
-  const fill = ctx.createLinearGradient(0, 425, WIDTH, HEIGHT);
-  fill.addColorStop(0, start);
-  fill.addColorStop(1, end);
-  ctx.fillStyle = fill;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  ctx.fillStyle = '#111d34';
-  ctx.fillRect(0, 0, WIDTH, 468);
-  if (backdrop) cover(ctx, backdrop, 0, 0, WIDTH, 468);
-  if (banner) {
-   const width = 728, height = 410, x = (WIDTH - width) / 2, y = 29;
-   ctx.fillStyle = '#d2ab65';
-   ctx.fillRect(x - 2, y - 2, width + 4, height + 4);
-   cover(ctx, banner, x, y, width, height);
-  }
-  ctx.strokeStyle = '#d3a457';
-  ctx.lineWidth = 3;
-  ctx.strokeRect(19, 19, WIDTH - 38, HEIGHT - 38);
-  ctx.fillStyle = '#d3a457';
-  ctx.fillRect(20, 465, WIDTH - 40, 3);
+  cover(ctx, backdrop, 0, 0, WIDTH, HEIGHT);
+  const shade = ctx.createLinearGradient(0, 970, 0, 1435);
+  shade.addColorStop(0, 'rgba(8, 15, 28, 0)');
+  shade.addColorStop(0.53, 'rgba(8, 15, 28, 0.85)');
+  shade.addColorStop(1, '#080f1c');
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 970, WIDTH, HEIGHT - 970);
+  ctx.strokeStyle = design.accent;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(32, 32, WIDTH - 64, HEIGHT - 64);
+  ctx.strokeStyle = 'rgba(241, 201, 127, 0.33)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(42, 42, WIDTH - 84, HEIGHT - 84);
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
-  const titleBlock = fit(ctx, title, 64, 40, 872, 3, 700);
-  const addressBlock = address ? fit(ctx, address, 43, 31, 858, 3, 400) : null;
-  const heightOf = block => block.rows.length * Math.ceil(block.px * 1.26);
-  const bodyHeight = 102 + heightOf(titleBlock) + 110 +
-   (addressBlock ? heightOf(addressBlock) + 86 : 0) + (gurdwara ? 58 : 0) + (time ? 57 : 0);
-  let y = 483 + Math.max(18, Math.min(95, (879 - bodyHeight) / 2));
-  y = write(ctx, fit(ctx, t.series, 32, 28, 872, 1, 700), y, ink) + 20;
-  ctx.fillStyle = tag;
-  ctx.fillRect(162, y - 2, 756, 59);
-  y = write(ctx, fit(ctx, occasion, 35, 29, 700, 1, 700), y + 4, ink) + 33;
-  y = write(ctx, titleBlock, y, ink) + 21;
-  ctx.fillStyle = accent;
-  ctx.fillRect(460, y, 160, 3);
-  y += 24;
-  y = write(ctx, fit(ctx, date, 46, 34, 872, 1, 700), y, ink);
-  if (time) y = write(ctx, fit(ctx, time, 38, 28, 872, 1, 600), y + 4, ink);
-  if (gurdwara) y = write(ctx, fit(ctx, t.gurdwara, 34, 26, 872, 1, 700), y + 8, ink);
-  if (addressBlock) {
-   y = write(ctx, fit(ctx, t.venue, 29, 25, 872, 1, 700), y + 19, ink);
-   y = write(ctx, addressBlock, y + 2, ink);
-  }
-  if (y > 1395) throw new Error('Poster information does not fit');
+  const seriesBlock = fit(ctx, t.series, 33, 27, 872, 1, 700);
+  const occasionBlock = fit(ctx, occasion, 72, 48, 872, 1, 700);
+  const titleBlock = fit(ctx, title, 55, 39, 872, 3, 700);
+  const dateBlock = fit(ctx, date, 40, 31, 872, 1, 700);
+  const timeBlock = time ? fit(ctx, time, 35, 28, 872, 2, 700) : null;
+  const addressBlock = address ? fit(ctx, address, 36, 28, 872, 3, 400) : null;
+  const height = block => block ? block.rows.length * Math.ceil(block.px * 1.26) : 0;
+  const bodyHeight = height(seriesBlock) + 19 + height(occasionBlock) + 45 +
+   height(titleBlock) + 26 + height(dateBlock) +
+   (timeBlock ? height(timeBlock) + 10 : 0) +
+   (addressBlock ? height(addressBlock) + 34 : 0);
+  let y = 1838 - bodyHeight;
+  y = write(ctx, seriesBlock, y, design.accent) + 19;
+  y = write(ctx, occasionBlock, y, design.accent);
+  ctx.fillStyle = design.accent;
+  ctx.fillRect(447, y + 13, 186, 2);
+  y = write(ctx, titleBlock, y + 45, design.ink) + 26;
+  y = write(ctx, dateBlock, y, design.accent);
+  if (timeBlock) y = write(ctx, timeBlock, y + 10, design.ink);
+  if (addressBlock) write(ctx, addressBlock, y + 34, design.ink);
   return new Promise((resolve,reject) => canvas.toBlob(
    blob => blob ? resolve(blob) : reject(new Error('PNG could not be created')), 'image/png'
   ));
