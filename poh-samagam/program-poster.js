@@ -17,12 +17,13 @@
  };
  const fonts = '"Noto Sans Gurmukhi","Noto Sans Devanagari",Inter,sans-serif';
  const local = {pa:'pa-IN',hi:'hi-IN',en:'en-IN'};
- const sacredHeader = 'ਦੀਨ ਦਇਆਲ ਭਰੋਸੇ ਤੇਰੇ ॥ ਸਭੁ ਪਰਵਾਰੁ ਚੜਾਇਆ ਬੇੜੇ ॥੧॥ ਰਹਾਉ ॥';
+ const sacredHeader = 'ਦੀਨ ਦਇਆਲ ਭਰੋਸੇ ਤੇਰੇ ॥ ਸਭੁ ਪਰਵਾਰੁ ਚੜਾਇਆ ਬੇੜੇ ॥';
  const pamphletCopy = {
-  pa:{heading:'ਗੁਰਮਤਿ ਸਮਾਗਮ',invitation:'ਸਮੂਹ ਸੰਗਤ ਨੇ ਸਮੇਂ ਸਿਰ ਪਹੁੰਚ ਕੇ ਗੁਰਬਾਣੀ ਅਤੇ ਨਾਮ ਸਿਮਰਨ ਦਾ ਲਾਹਾ ਲੈਣਾ ਹੈ ਜੀ ਅਤੇ ਗੁਰੂ ਸਾਹਿਬ ਜੀ ਦੀਆਂ ਖ਼ੁਸ਼ੀਆਂ ਪ੍ਰਾਪਤ ਕਰਨੀਆਂ ਹਨ ਜੀ।',prasad:'ਉਪਰੰਤ ਚਾਹ ਜਾਂ ਦੁੱਧ ਅਤੇ ਸੁੱਕੇ ਪ੍ਰਸ਼ਾਦ ਦੀ ਸੇਵਾ ਹੋਵੇਗੀ ਜੀ।'},
-  hi:{heading:'गुरमत समागम',invitation:'समूह संगत समय पर पहुँचकर गुरबाणी और नाम सिमरन का लाभ प्राप्त करे जी और गुरु साहिब जी की खुशियाँ प्राप्त करे जी।',prasad:'उपरांत चाय या दूध और सूखे प्रसाद की सेवा होगी जी।'},
-  en:{heading:'Gurmat Samagam',invitation:'All sangat is requested to arrive on time to partake in Gurbani and Naam Simran and receive Guru Sahib Ji’s blessings.',prasad:'Tea or milk and dry prasad will be served afterwards.'}
+  pa:{dedication:'ਧੰਨ ਧੰਨ ਚਾਰ ਸਾਹਿਬਜ਼ਾਦੇ, ਧੰਨ ਧੰਨ ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਅਤੇ ਪੋਹ ਮਹੀਨੇ ਦੇ ਸਮੂਹ ਸ਼ਹੀਦਾਂ ਦੀ ਪਾਵਨ ਪਵਿੱਤਰ ਯਾਦ ਨੂੰ ਸਮਰਪਿਤ।',journey:'ਸਫ਼ਰ-ਏ-ਸ਼ਹਾਦਤ 2026',heading:'ਗੁਰਮਤਿ ਸਮਾਗਮ',prasad:'ਉਪਰੰਤ ਚਾਹ ਜਾਂ ਦੁੱਧ ਅਤੇ ਸੁੱਕੇ ਪ੍ਰਸ਼ਾਦ ਦੀ ਸੇਵਾ ਹੋਵੇਗੀ ਜੀ।',jatha:'ਰਾਮਪੁਰ ਕੀਰਤਨੀ ਜੱਥਾ',contact:'ਸੰਪਰਕ: 9758331313, 9758211313'},
+  hi:{dedication:'धन्य धन्य चार साहिबज़ादों, धन्य धन्य माता गुजरी जी और पोह महीने के समस्त शहीदों की पावन पवित्र स्मृति को समर्पित।',journey:'सफ़र-ए-शहादत 2026',heading:'गुरमत समागम',prasad:'उपरांत चाय या दूध और सूखे प्रसाद की सेवा होगी जी।',jatha:'रामपुर कीर्तनी जत्था',contact:'संपर्क: 9758331313, 9758211313'},
+  en:{dedication:'Dedicated to the sacred memory of the four Sahibzade, Mata Gujri Ji and all the martyrs of the month of Poh.',journey:'Safar-e-Shahadat 2026',heading:'Gurmat Samagam',prasad:'Tea or milk and dry prasad will be served afterwards.',jatha:'Rampur Kirtani Jatha',contact:'Contact: 9758331313, 9758211313'}
  };
+ const liveFooter = 'AKAAL JI SAHAI TV LIVE · YouTube';
  const artwork = new Map();
  function posterDesign(plate, gurdwara) {
   return theme[plate === 'amrit-vela' ? 'amrit-vela' : gurdwara ? 'gurdwara' : 'home'];
@@ -108,7 +109,7 @@
   const t = labels[lang] || labels.pa;
   const copy = pamphletCopy[lang] || pamphletCopy.pa;
   const date = dateText(event.date, lang);
-  const fontSample = [sacredHeader, copy.heading, title, organizer, address, time, date, copy.invitation, copy.prasad].join(' ');
+  const fontSample = [sacredHeader, copy.dedication, copy.journey, copy.heading, title, organizer, address, time, date, copy.prasad, copy.jatha, copy.contact, liveFooter].join(' ');
   const fontLoad = document.fonts ? Promise.all([400, 700].flatMap(w =>
    ['Noto Sans Gurmukhi','Noto Sans Devanagari','Inter'].map(f => document.fonts.load(w + ' 38px "' + f + '"', fontSample))
   )).catch(() => {}) : Promise.resolve();
@@ -126,17 +127,19 @@
   // Never move text up into the Guru Granth Sahib Ji / canopy region.
   const isAmrit = design === theme['amrit-vela'];
   const clean = value => String(value || '').trim();
-  const head = [
-   [copy.heading,76,700,design.accent,14],
-   [date,64,700,design.ink,8],
-   [time,58,700,design.ink,20],
-  ];
   const details = [
-   [title,57,700,design.accent,7],
-   [clean(organizer) === clean(title) ? '' : organizer,54,700,design.ink,8],
-   [address,38,400,design.ink,24],
-   [copy.invitation,35,400,design.ink,12],
-   [copy.prasad,35,700,design.accent,0],
+   [copy.dedication,35,500,design.ink,9],
+   [copy.journey,57,700,design.accent,4],
+   [copy.heading,66,700,design.accent,8],
+   [date,60,700,design.ink,4],
+   [time,56,700,design.ink,12],
+   [title,53,700,design.accent,4],
+   [clean(organizer) === clean(title) ? '' : organizer,50,700,design.ink,4],
+   [address,35,400,design.ink,10],
+   [copy.prasad,35,500,design.ink,12],
+   [copy.jatha,42,700,design.accent,4],
+   [copy.contact,31,500,design.ink,4],
+   [liveFooter,30,700,design.accent,0],
   ];
   function layout(specs, top, bottom) {
    const active = specs.filter(([value]) => clean(value));
@@ -183,13 +186,10 @@
   ctx.fillText(sacredHeader,WIDTH/2,57,954);
   ctx.shadowBlur = 0;
   ctx.shadowColor = 'transparent';
-  if (isAmrit) {
-   // The forest image has a clear sky above and a clear lower area below the sangat.
-   paintBand(layout(head,125,815));
-   paintBand(layout(details,1440,1840));
-  } else {
-   paintBand(layout([...head,...details],1110,1840));
-  }
+  // Keep all program details below the illustration, never in the sacred area.
+  // Forest artwork places the sacred scene lower than the indoor artwork.
+  const lowerTextTop = isAmrit ? 1300 : gurdwara ? 1110 : 1060;
+  paintBand(layout(details,lowerTextTop,1858));
   return new Promise((resolve,reject) => canvas.toBlob(
    blob => blob ? resolve(blob) : reject(new Error('PNG could not be created')), 'image/png'
   ));
