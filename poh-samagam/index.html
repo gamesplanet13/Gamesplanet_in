@@ -497,16 +497,18 @@ header .compact-nav .menu-panel,header .compact-nav .dropdown{background:#fff2e2
 .stream-group li a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .stream-group li small{display:block;margin-top:4px;color:#655051}
 @media(max-width:640px){.stream-groups{grid-template-columns:1fr;gap:10px}}
-/* The existing artwork covers the plate, with an unobstructed scene above its details. */
+/* Keep the illustration inside the compact plate and leave its strip clear of text. */
 #events .event[data-plate-art],#nextBody.upcoming[data-plate-art]{
  --plate-ink:#fff4df;--plate-wash:#223043;--plate-accent:#dfbb7a;
- background:var(--plate-art) center top / 100% auto no-repeat #101928!important;
+ --plate-scene-width:clamp(72px,19vw,106px);
+ background:var(--plate-art) right var(--plate-art-y,38%) / var(--plate-scene-width) auto no-repeat #101928!important;
+ padding-inline-end:calc(var(--plate-scene-width) + 10px);
  color:#fff4df;
 }
-#events .event[data-plate-art]::before,#nextBody.upcoming[data-plate-art]::before{
- content:"";display:block;grid-column:1/-1;flex:none;width:100%;aspect-ratio:1.08;pointer-events:none;
+#nextBody.upcoming[data-plate-art]{--plate-scene-width:clamp(72px,20vw,140px)}
+@media(max-width:420px){
+ #events .event[data-plate-art],#nextBody.upcoming[data-plate-art]{--plate-scene-width:clamp(56px,18vw,74px)}
 }
-#events .event[data-plate-art="amrit"]::before,#nextBody.upcoming[data-plate-art="amrit"]::before{aspect-ratio:.79}
 #events .event[data-plate-art] h3,#nextBody.upcoming[data-plate-art] h3,
 #events .event[data-plate-art] .meta,#nextBody.upcoming[data-plate-art] .meta{color:#fff4df!important;text-shadow:0 1px 5px #07101e}
 #events .event[data-plate-art] .chip,#nextBody.upcoming[data-plate-art] .chip,
@@ -594,11 +596,13 @@ function setProgramBackground(container,event,plate){
  if(!event||event.noProgram||!window.PohPoster?.artwork){
   delete container.dataset.plateArt;
   container.style.removeProperty('--plate-art');
+  container.style.removeProperty('--plate-art-y');
   return;
  }
- const {file}=window.PohPoster.artwork(plate,isGurdwaraProgram(event));
+ const {file,position}=window.PohPoster.artwork(plate,isGurdwaraProgram(event));
  container.dataset.plateArt=plate==='amrit-vela'?'amrit':'diwan';
  container.style.setProperty('--plate-art','url("'+file+'")');
+ container.style.setProperty('--plate-art-y',position);
 }
 function programPoster(event,plate){
  if(event.noProgram||!window.PohPoster)return null;
