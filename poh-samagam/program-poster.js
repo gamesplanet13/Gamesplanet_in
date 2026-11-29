@@ -17,9 +17,10 @@
  };
  const fonts = '"Noto Sans Gurmukhi","Noto Sans Devanagari",Inter,sans-serif';
  const local = {pa:'pa-IN',hi:'hi-IN',en:'en-IN'};
- const knownOccasion = {
-  'poster2026-1127-2':'diwan', 'poster2026-1213-18':'shaheedi', 'poster2026-1214-19':'shaheedi',
-  'poster2026-1227-34':'kavi', 'poster2026-1230-38':'shukrana',
+ const pamphletCopy = {
+  pa:{heading:'ਗੁਰਮਤਿ ਸਮਾਗਮ',invitation:'ਸਮੂਹ ਸੰਗਤ ਨੇ ਸਮੇਂ ਸਿਰ ਪਹੁੰਚ ਕੇ ਗੁਰਬਾਣੀ ਅਤੇ ਨਾਮ ਸਿਮਰਨ ਦਾ ਲਾਹਾ ਲੈਣਾ ਹੈ ਜੀ ਅਤੇ ਗੁਰੂ ਸਾਹਿਬ ਜੀ ਦੀਆਂ ਖ਼ੁਸ਼ੀਆਂ ਪ੍ਰਾਪਤ ਕਰਨੀਆਂ ਹਨ ਜੀ।',prasad:'ਉਪਰੰਤ ਚਾਹ ਜਾਂ ਦੁੱਧ ਅਤੇ ਸੁੱਕੇ ਪ੍ਰਸ਼ਾਦ ਦੀ ਸੇਵਾ ਹੋਵੇਗੀ ਜੀ।'},
+  hi:{heading:'गुरमत समागम',invitation:'समूह संगत समय पर पहुँचकर गुरबाणी और नाम सिमरन का लाभ प्राप्त करे जी और गुरु साहिब जी की खुशियाँ प्राप्त करे जी।',prasad:'उपरांत चाय या दूध और सूखे प्रसाद की सेवा होगी जी।'},
+  en:{heading:'Gurmat Samagam',invitation:'All sangat is requested to arrive on time to partake in Gurbani and Naam Simran and receive Guru Sahib Ji’s blessings.',prasad:'Tea or milk and dry prasad will be served afterwards.'}
  };
  const artwork = new Map();
  function posterDesign(plate, gurdwara) {
@@ -104,10 +105,9 @@
   const {lang, plate, title, organizer, address, gurdwara} = options;
   const time = localTime(options.time, lang);
   const t = labels[lang] || labels.pa;
-  const type = knownOccasion[event.id];
-  const occasion = t[type] || options.occasion || t.series;
+  const copy = pamphletCopy[lang] || pamphletCopy.pa;
   const date = dateText(event.date, lang);
-  const fontSample = [t.series, title, organizer, address, time, date, occasion, gurdwara ? t.gurdwara : ''].join(' ');
+  const fontSample = [copy.heading, title, organizer, address, time, date, copy.invitation, copy.prasad].join(' ');
   const fontLoad = document.fonts ? Promise.all([400, 700].flatMap(w =>
    ['Noto Sans Gurmukhi','Noto Sans Devanagari','Inter'].map(f => document.fonts.load(w + ' 38px "' + f + '"', fontSample))
   )).catch(() => {}) : Promise.resolve();
@@ -121,41 +121,61 @@
   if (!ctx) throw new Error('Poster canvas is unavailable');
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
-  const seriesBlock = fit(ctx, t.series, 33, 27, 872, 1, 700);
-  const occasionBlock = fit(ctx, occasion, 72, 48, 872, 1, 700);
-  const titleBlock = fit(ctx, title, 55, 39, 872, 3, 700);
-  const organizerBlock = organizer ? fit(ctx, organizer, 55, 41, 872, 3, 700) : null;
-  const dateBlock = fit(ctx, date, 40, 31, 872, 1, 700);
-  const timeBlock = time ? fit(ctx, time, 35, 28, 872, 2, 700) : null;
-  const addressBlock = address ? fit(ctx, address, 33, 26, 872, 3, 400) : null;
-  const height = block => block ? block.rows.length * Math.ceil(block.px * 1.26) : 0;
-  const bodyHeight = height(seriesBlock) + 19 + height(occasionBlock) + 45 +
-   height(titleBlock) + (organizerBlock ? height(organizerBlock) + 8 : 0) + 26 + height(dateBlock) +
-   (timeBlock ? height(timeBlock) + 10 : 0) +
-   (addressBlock ? height(addressBlock) + 34 : 0);
-  let y = 1838 - bodyHeight;
+  // Fit the complete text into safe bands measured from the original artwork.
+  // Never move text up into the Guru Granth Sahib Ji / canopy region.
+  const isAmrit = design === theme['amrit-vela'];
+  const clean = value => String(value || '').trim();
+  const head = [
+   [copy.heading,76,700,design.accent,14],
+   [date,64,700,design.ink,8],
+   [time,58,700,design.ink,20],
+  ];
+  const details = [
+   [title,57,700,design.accent,7],
+   [clean(organizer) === clean(title) ? '' : organizer,54,700,design.ink,8],
+   [address,38,400,design.ink,24],
+   [copy.invitation,35,400,design.ink,12],
+   [copy.prasad,35,700,design.accent,0],
+  ];
+  function layout(specs, top, bottom) {
+   const active = specs.filter(([value]) => clean(value));
+   for (let factor = 1; factor >= 0.22; factor -= 0.025) {
+    const blocks = active.map(([value,px,weight,color,gap]) => {
+     const font = Math.max(10,Math.round(px*factor));
+     const block = fit(ctx,clean(value),font,font,872,99,weight);
+     return {block,color,gap:Math.round(gap*factor)};
+    });
+    const height = blocks.reduce((sum,item) => sum+item.block.rows.length*Math.ceil(item.block.px*1.26)+item.gap,0);
+    if (height <= bottom-top) return {blocks,height,top,bottom};
+   }
+   throw new Error('Pamphlet text exceeds safe artwork area');
+  }
+  function paintBand(band) {
+   let y = band.top + Math.round((band.bottom-band.top-band.height)/2);
+   for (const item of band.blocks) y = write(ctx,item.block,y,item.color)+item.gap;
+  }
   cover(ctx, backdrop, 0, 0, WIDTH, HEIGHT);
-  const shade = ctx.createLinearGradient(0, 970, 0, 1435);
-  shade.addColorStop(0, 'rgba(8, 15, 28, 0)');
-  shade.addColorStop(0.53, 'rgba(8, 15, 28, 0.85)');
-  shade.addColorStop(1, '#080f1c');
-  ctx.fillStyle = shade;
-  ctx.fillRect(0, 970, WIDTH, HEIGHT - 970);
+  if (!isAmrit) {
+   const shade = ctx.createLinearGradient(0, 970, 0, 1435);
+   shade.addColorStop(0, 'rgba(8, 15, 28, 0)');
+   shade.addColorStop(0.53, 'rgba(8, 15, 28, 0.85)');
+   shade.addColorStop(1, '#080f1c');
+   ctx.fillStyle = shade;
+   ctx.fillRect(0, 970, WIDTH, HEIGHT - 970);
+  }
   ctx.strokeStyle = design.accent;
   ctx.lineWidth = 2;
   ctx.strokeRect(32, 32, WIDTH - 64, HEIGHT - 64);
   ctx.strokeStyle = 'rgba(241, 201, 127, 0.33)';
   ctx.lineWidth = 1;
   ctx.strokeRect(42, 42, WIDTH - 84, HEIGHT - 84);
-  y = write(ctx, seriesBlock, y, design.accent) + 19;
-  y = write(ctx, occasionBlock, y, design.accent);
-  ctx.fillStyle = design.accent;
-  ctx.fillRect(447, y + 13, 186, 2);
-  y = write(ctx, titleBlock, y + 45, design.ink);
-  if (organizerBlock) y = write(ctx, organizerBlock, y + 8, design.ink);
-  y = write(ctx, dateBlock, y + 26, design.accent);
-  if (timeBlock) y = write(ctx, timeBlock, y + 10, design.ink);
-  if (addressBlock) write(ctx, addressBlock, y + 34, design.ink);
+  if (isAmrit) {
+   // The forest image has a clear sky above and a clear lower area below the sangat.
+   paintBand(layout(head,100,815));
+   paintBand(layout(details,1440,1840));
+  } else {
+   paintBand(layout([...head,...details],1110,1840));
+  }
   return new Promise((resolve,reject) => canvas.toBlob(
    blob => blob ? resolve(blob) : reject(new Error('PNG could not be created')), 'image/png'
   ));
