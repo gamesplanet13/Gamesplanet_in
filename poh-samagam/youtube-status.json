@@ -1,13 +1,18 @@
 {
-  "checkedAt": "2026-11-29T09:41:23.901405Z",
+  "checkedAt": "2026-11-29T16:17:30.091270Z",
   "live": {
-    "videoId": "L11M4MsToDE",
-    "title": "🔴LIVE | PRAKASH PURAB GURU NANAK DEV JI || GURUDWARA SIKH SANGAT ( MORADABAD )  || 29.NOV.2026 || 🔴",
+    "videoId": "FFjCWV8UVwE",
+    "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. JASMEET SINGH RUBAL VEERJI DE GHAR | 29.NOV.2026 || 🔴",
     "date": null
   },
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "L11M4MsToDE",
+      "title": "🔴LIVE | PRAKASH PURAB GURU NANAK DEV JI || GURUDWARA SIKH SANGAT ( MORADABAD )  || 29.NOV.2026 || 🔴",
+      "date": null
+    },
     {
       "videoId": "jh_Br__uzgg",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. JAIDEEP SINGH JI DE GHAR VIKHEY | 28.NOV.2026 || 🔴",
@@ -61,11 +66,6 @@
     {
       "videoId": "DpH-7BixSrc",
       "title": "🔴LIVE | PRAKASH PURAB GURU NANAK DEV JI || GURUDWARA NANAK PIAO SAHIB || 20.NOV.2026 || 🔴",
-      "date": null
-    },
-    {
-      "videoId": "6vdutlu0ho8",
-      "title": "🔴LIVE || KATHA VICHA || GURUDWARA SANT BHAI JI BABA (RAMPUR) || 20.NOV.2026 || 🔴",
       "date": null
     }
   ],
