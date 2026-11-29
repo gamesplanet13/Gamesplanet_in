@@ -75,10 +75,10 @@
   }
   return y;
  }
- function cover(ctx, img, x, y, width, height, position) {
+ function cover(ctx, img, x, y, width, height) {
   const scale = Math.max(width / img.width, height / img.height);
   const w = width / scale, h = height / scale;
-  ctx.drawImage(img, (img.width - w) / 2, (img.height - h) * position, w, h, x, y, width, height);
+  ctx.drawImage(img, (img.width - w) / 2, (img.height - h) / 2, w, h, x, y, width, height);
  }
  function localTime(time, lang) {
   if (!time || lang === 'en') return time;
@@ -112,7 +112,7 @@
    ['Noto Sans Gurmukhi','Noto Sans Devanagari','Inter'].map(f => document.fonts.load(w + ' 38px "' + f + '"', fontSample))
   )).catch(() => {}) : Promise.resolve();
   const design = posterDesign(plate,gurdwara);
-  const {file,position} = artworkFor(plate,gurdwara);
+  const {file} = artworkFor(plate,gurdwara);
   const [backdrop] = await Promise.all([image(file), fontLoad]);
   const canvas = document.createElement('canvas');
   canvas.width = WIDTH;
@@ -134,13 +134,19 @@
    (timeBlock ? height(timeBlock) + 10 : 0) +
    (addressBlock ? height(addressBlock) + 34 : 0);
   let y = 1838 - bodyHeight;
-  const artBottom = Math.min(1220, y - 36);
-  ctx.fillStyle = '#080f1c';
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  cover(ctx, backdrop, 0, 0, WIDTH, artBottom, parseFloat(position)/100);
+  cover(ctx, backdrop, 0, 0, WIDTH, HEIGHT);
+  const shade = ctx.createLinearGradient(0, 970, 0, 1435);
+  shade.addColorStop(0, 'rgba(8, 15, 28, 0)');
+  shade.addColorStop(0.53, 'rgba(8, 15, 28, 0.85)');
+  shade.addColorStop(1, '#080f1c');
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 970, WIDTH, HEIGHT - 970);
   ctx.strokeStyle = design.accent;
   ctx.lineWidth = 2;
   ctx.strokeRect(32, 32, WIDTH - 64, HEIGHT - 64);
+  ctx.strokeStyle = 'rgba(241, 201, 127, 0.33)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(42, 42, WIDTH - 84, HEIGHT - 84);
   y = write(ctx, seriesBlock, y, design.accent) + 19;
   y = write(ctx, occasionBlock, y, design.accent);
   ctx.fillStyle = design.accent;
