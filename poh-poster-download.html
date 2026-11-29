@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pa">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ਪੋਹ ਸਮਾਗਮ · ਪੈਂਪਲੈਟ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap">
+<style>
+body{margin:0;background:#101928;color:#fff4df;font:16px system-ui,"Noto Sans Gurmukhi","Noto Sans Devanagari",sans-serif}
+main{width:min(420px,calc(100% - 28px));margin:20px auto}h1{font-size:22px}a{display:inline-block;background:#f2c981;color:#171c26;padding:12px 16px;font-weight:bold;border-radius:8px;text-decoration:none}a[hidden]{display:none}img{display:block;width:100%;height:auto;margin-top:14px;border-radius:8px}
+</style>
+<main>
+<h1 id="name">ਪੋਹ ਸਮਾਗਮ</h1>
+<p id="status" role="status">ਪੈਂਪਲੈਟ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ…</p>
+<a id="save" hidden>ਪੈਂਪਲੈਟ ਸੇਵ ਕਰੋ</a>
+<div id="preview"></div>
+</main>
+<script src="./poh-samagam/program-poster.js?v=20261129-save-png2"></script>
+<script>
+(async()=>{
+ const status=document.getElementById('status'),save=document.getElementById('save');
+ let labels=['ਪੈਂਪਲੈਟ ਸੇਵ ਕਰੋ','ਪੈਂਪਲੈਟ ਤਿਆਰ ਨਹੀਂ ਹੋਇਆ। ਸਮਾਗਮ ਪੇਜ ਤੋਂ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।'];
+ try {
+  const {event,options}=JSON.parse(new URLSearchParams(location.hash.slice(1)).get('poster'));
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(event.date)||typeof options.title!=='string')throw new Error('Missing program');
+  labels=({hi:['पैंपलेट सेव करें','पैंपलेट तैयार नहीं हुआ। समागम पेज से दोबारा खोलें।'],en:['Save pamphlet','Could not prepare the pamphlet. Open it again from the program page.']})[options.lang]||labels;
+  document.documentElement.lang=options.lang;
+  document.getElementById('name').textContent=options.title;
+  const url=URL.createObjectURL(await PohPoster.makePoster(event,options));
+  save.href=url;
+  save.download=PohPoster.fileName(event);
+  save.textContent=labels[0];
+  save.hidden=false;
+  const image=document.createElement('img');
+  image.src=url;
+  image.alt=options.title;
+  document.getElementById('preview').append(image);
+  status.hidden=true;
+ }catch(error){status.textContent=labels[1];}
+})();
+</script>
+</html>

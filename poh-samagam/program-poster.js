@@ -2,6 +2,9 @@
 
 (() => {
  const WIDTH = 1080, HEIGHT = 1920;
+ const moduleUrl = document.currentScript.src;
+ const posterRoot = new URL('.', moduleUrl);
+ const androidWebView = /\bwv\b/i.test(navigator.userAgent);
  const theme = {
   'amrit-vela': { file:'poh-poster-amrit.webp', position:'57%', ink:'#d8efff', accent:'#edcc87' },
   'gurdwara': { file:'poh-poster-gurdwara.webp', position:'37%', ink:'#fff5df', accent:'#efcb81' },
@@ -24,7 +27,7 @@
  }
  function artworkFor(plate, gurdwara) {
   const {file, position} = posterDesign(plate, gurdwara);
-  return {file:'./assets/' + file + '?v=venue-20261129', position};
+  return {file:new URL('assets/' + file + '?v=venue-20261129', posterRoot).href, position};
  }
  function image(file) {
   if (artwork.has(file)) return artwork.get(file);
@@ -151,6 +154,46 @@
    blob => blob ? resolve(blob) : reject(new Error('PNG could not be created')), 'image/png'
   ));
  }
+ function fileName(event) {
+  const suffix = String(event.id || event.time || 'samagam').replace(/[^a-z0-9-]+/gi,'-');
+  return 'Poh-Samagam-' + event.date + '-' + suffix + '.png';
+ }
+ function openInBrowser(event, options) {
+  const url = new URL('../poh-poster-download.html', posterRoot);
+  url.hash = new URLSearchParams({poster:JSON.stringify({event:{id:event.id,date:event.date},options})}).toString();
+  location.assign(url.href);
+ }
+ function presentPoster(blob, event, lang) {
+  const copy = {
+   pa:['ਪੈਂਪਲੈਟ ਸੇਵ ਕਰੋ','ਬੰਦ ਕਰੋ'],
+   hi:['पैंपलेट सेव करें','बंद करें'],
+   en:['Save pamphlet','Close'],
+  }[lang] || ['ਪੈਂਪਲੈਟ ਸੇਵ ਕਰੋ','ਬੰਦ ਕਰੋ'];
+  const url = URL.createObjectURL(blob);
+  const dialog = document.createElement('dialog');
+  dialog.className = 'poster-save-dialog';
+  const toolbar = document.createElement('div');
+  const save = document.createElement('a');
+  save.href = url;
+  save.download = fileName(event);
+  save.textContent = copy[0];
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = copy[1];
+  close.addEventListener('click',() => dialog.close());
+  toolbar.append(save,close);
+  const preview = document.createElement('img');
+  preview.src = url;
+  preview.alt = '';
+  dialog.append(toolbar,preview);
+  dialog.addEventListener('close',() => {
+   dialog.remove();
+   setTimeout(() => URL.revokeObjectURL(url), 30000);
+  },{once:true});
+  document.body.append(dialog);
+  dialog.showModal();
+  save.click();
+ }
  function button(event, options) {
   const t = labels[options.lang] || labels.pa;
   const control = document.createElement('button');
@@ -164,19 +207,14 @@
   icon.textContent = '↓';
   control.append(icon);
   control.addEventListener('click',async () => {
+   if (androidWebView) {
+    openInBrowser(event,options);
+    return;
+   }
    control.disabled = true;
    control.setAttribute('aria-busy','true');
    try {
-    const blob = await makePoster(event, options);
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    const suffix = String(event.id || event.time || 'samagam').replace(/[^a-z0-9-]+/gi,'-');
-    link.href = url;
-    link.download = 'Poh-Samagam-' + event.date + '-' + suffix + '.png';
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    presentPoster(await makePoster(event,options),event,options.lang);
    } catch (error) {
     console.warn('Could not download program poster',error);
     window.alert(t.error);
@@ -187,5 +225,5 @@
   });
   return control;
  }
- window.PohPoster = {button, artwork:artworkFor};
+ window.PohPoster = {button, artwork:artworkFor, makePoster, fileName};
 })();

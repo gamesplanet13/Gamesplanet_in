@@ -500,8 +500,9 @@ header .compact-nav .menu-panel,header .compact-nav .dropdown{background:#fff2e2
 /* Keep the illustration inside the compact plate and leave its strip clear of text. */
 #events .event[data-plate-art],#nextBody.upcoming[data-plate-art]{
  --plate-ink:#fff4df;--plate-wash:#223043;--plate-accent:#dfbb7a;
- --plate-scene-width:clamp(72px,19vw,106px);
- background:var(--plate-art) right var(--plate-art-y,38%) / var(--plate-scene-width) auto no-repeat #101928!important;
+ --plate-scene-width:clamp(70px,18vw,106px);
+ background:linear-gradient(90deg,#101928 0%,#101928ad 24%,transparent 53%) right center / var(--plate-scene-width) 100% no-repeat,
+  var(--plate-art) right var(--plate-art-y,38%) / var(--plate-scene-width) auto no-repeat #101928!important;
  padding-inline-end:calc(var(--plate-scene-width) + 10px);
  color:#fff4df;
 }
@@ -516,6 +517,11 @@ header .compact-nav .menu-panel,header .compact-nav .dropdown{background:#fff2e2
 #events .event h3,#nextBody.upcoming h3,#events .event .program-organizer,#nextBody .program-organizer{font-size:clamp(21px,2.35vw,30px);font-weight:850;line-height:1.36;overflow-wrap:anywhere}
 #events .event .program-organizer,#nextBody .program-organizer{margin-top:2px}
 #events .event .program-address,#nextBody .program-address{font-size:clamp(14px,1.32vw,17px);font-weight:500;line-height:1.5;margin-top:4px;overflow-wrap:anywhere}
+ .poster-save-dialog{width:min(420px,calc(100% - 24px));max-height:92dvh;overflow:auto;border:1px solid #ba9557;border-radius:14px;background:#101928;color:#fff4df;padding:12px}
+ .poster-save-dialog::backdrop{background:#07101cba}
+ .poster-save-dialog>div{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+ .poster-save-dialog a,.poster-save-dialog button{font:inherit;font-weight:700;color:#171c26;background:#f2c981;border:0;border-radius:7px;padding:9px 11px;cursor:pointer}
+ .poster-save-dialog img{display:block;width:100%;height:auto;border-radius:6px}
 </style></head>
 <body>
 <div class="notice-rail top" aria-label="Upcoming samagams"><div class="notice-main"><span class="notice-label">NEXT</span><div class="notice-current-window"><div class="notice-current" id="noticeTop">Next Samagam</div></div></div><div class="notice-sub"><span class="notice-sub-label">UPCOMING</span><div class="ticker-window"><div class="ticker-track" id="noticeTopTrack"></div></div></div></div>
@@ -543,7 +549,7 @@ header .compact-nav .menu-panel,header .compact-nav .dropdown{background:#fff2e2
 <script src="./ticker.js?v=20261125-venue-corrections2" defer></script>
 <script src="./youtube-player.js?v=20261128-latest-replay" defer></script>
 <script src="./engagement.js?v=20261126-app-subscribe" defer></script>
-<script src="./program-poster.js?v=20261129-plate-art" defer></script>
+<script src="./program-poster.js?v=20261129-save-png2" defer></script>
 <script type="module">
 const $=id=>document.getElementById(id),channel='https://www.youtube.com/@akaaljisahaitv1313',words={
 pa:{navTitle:'ਪੋਹ ਸਮਾਗਮ',languageLabel:'ਭਾਸ਼ਾ',sangatLink:'ਸੰਗਤ ਵਿਊ ↗',programs:'ਸਮਾਗਮ',live:'ਲਾਈਵ',suggest:'ਸੁਝਾਅ',admin:'ਪ੍ਰਬੰਧਕ',dedication:'ਸਫ਼ਰ-ਏ-ਸ਼ਹਾਦਤ ਦੀ ਪਾਵਨ ਯਾਦ ਵਿੱਚ',title:'ਪੋਹ ਮਹੀਨੇ ਦੇ ਗੁਰਮਤਿ ਸਮਾਗਮ',tribute:'ਧੰਨ ਧੰਨ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦੇ ਪਰਿਵਾਰ ਦੇ ਵਿਛੋੜੇ, ਚਾਰ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਅਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਦੀ ਲਾਸਾਨੀ ਸ਼ਹਾਦਤ ਨੂੰ ਸਮਰਪਿਤ।',see:'ਸਮਾਗਮ ਵੇਖੋ',watch:'ਲਾਈਵ ਕੀਰਤਨ',next:'ਅਗਲਾ ਸਮਾਗਮ',nextSub:'ਆਉਣ ਵਾਲੇ ਸਮਾਗਮ ਦੀ ਜਾਣਕਾਰੀ',soon:'ਅਗਲੇ ਸਮਾਗਮ ਦੀ ਮਿਤੀ ਜਲਦੀ ਸਾਂਝੀ ਕੀਤੀ ਜਾਵੇਗੀ।',liveTitle:'ਲਾਈਵ ਗੁਰਬਾਣੀ ਕੀਰਤਨ',schedule:'ਸਮਾਗਮਾਂ ਦੀ ਸੂਚੀ',scheduleSub:'ਮਿਤੀ, ਸਮਾਂ, ਮੌਕਾ ਅਤੇ Google Maps ’ਤੇ ਰਸਤਾ',suggestTitle:'ਆਪਣਾ ਸੁਝਾਅ ਸਾਂਝਾ ਕਰੋ',suggestText:'ਸਮਾਗਮਾਂ ਦੀ ਜਾਣਕਾਰੀ ਜਾਂ ਪ੍ਰਬੰਧਾਂ ਲਈ ਆਪਣਾ ਸੁਝਾਅ ਭੇਜੋ।',name:'ਤੁਹਾਡਾ ਨਾਮ',contact:'ਮੋਬਾਈਲ ਨੰਬਰ (ਆਪਸ਼ਨਲ)',message:'ਤੁਹਾਡਾ ਸੁਝਾਅ',send:'ਸੁਝਾਅ ਭੇਜੋ',contactUs:'ਸੰਪਰਕ',callNow:'📞 ਕਾਲ ਕਰੋ',whatsapp:'WhatsApp',contactNote:'WhatsApp ਸੰਪਰਕ ਲਈ ਪ੍ਰਬੰਧਕ ਦਾ ਨੰਬਰ ਲੋੜੀਂਦਾ ਹੈ।',adminTitle:'ਪ੍ਰਬੰਧਕ ਡੈਸ਼ਬੋਰਡ',map:'Google Maps ’ਤੇ ਰਸਤਾ',noEvents:'ਹਾਲੇ ਕੋਈ ਸਮਾਗਮ ਦਰਜ ਨਹੀਂ ਕੀਤਾ ਗਿਆ।',address:'ਸਥਾਨ',occasion:'ਮੌਕਾ'},
