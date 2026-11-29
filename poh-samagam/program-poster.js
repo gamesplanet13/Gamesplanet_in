@@ -91,13 +91,13 @@
   }).format(new Date(date + 'T12:00:00+05:30'));
  }
  async function makePoster(event, options) {
-  const {lang, plate, title, address, gurdwara} = options;
+  const {lang, plate, title, organizer, address, gurdwara} = options;
   const time = localTime(options.time, lang);
   const t = labels[lang] || labels.pa;
   const type = knownOccasion[event.id];
   const occasion = t[type] || options.occasion || t.series;
   const date = dateText(event.date, lang);
-  const fontSample = [t.series, title, address, time, date, occasion, gurdwara ? t.gurdwara : ''].join(' ');
+  const fontSample = [t.series, title, organizer, address, time, date, occasion, gurdwara ? t.gurdwara : ''].join(' ');
   const fontLoad = document.fonts ? Promise.all([400, 700].flatMap(w =>
    ['Noto Sans Gurmukhi','Noto Sans Devanagari','Inter'].map(f => document.fonts.load(w + ' 38px "' + f + '"', fontSample))
   )).catch(() => {}) : Promise.resolve();
@@ -127,12 +127,13 @@
   const seriesBlock = fit(ctx, t.series, 33, 27, 872, 1, 700);
   const occasionBlock = fit(ctx, occasion, 72, 48, 872, 1, 700);
   const titleBlock = fit(ctx, title, 55, 39, 872, 3, 700);
+  const organizerBlock = organizer ? fit(ctx, organizer, 38, 29, 872, 2, 700) : null;
   const dateBlock = fit(ctx, date, 40, 31, 872, 1, 700);
   const timeBlock = time ? fit(ctx, time, 35, 28, 872, 2, 700) : null;
   const addressBlock = address ? fit(ctx, address, 36, 28, 872, 3, 400) : null;
   const height = block => block ? block.rows.length * Math.ceil(block.px * 1.26) : 0;
   const bodyHeight = height(seriesBlock) + 19 + height(occasionBlock) + 45 +
-   height(titleBlock) + 26 + height(dateBlock) +
+   height(titleBlock) + (organizerBlock ? height(organizerBlock) + 8 : 0) + 26 + height(dateBlock) +
    (timeBlock ? height(timeBlock) + 10 : 0) +
    (addressBlock ? height(addressBlock) + 34 : 0);
   let y = 1838 - bodyHeight;
@@ -140,8 +141,9 @@
   y = write(ctx, occasionBlock, y, design.accent);
   ctx.fillStyle = design.accent;
   ctx.fillRect(447, y + 13, 186, 2);
-  y = write(ctx, titleBlock, y + 45, design.ink) + 26;
-  y = write(ctx, dateBlock, y, design.accent);
+  y = write(ctx, titleBlock, y + 45, design.ink);
+  if (organizerBlock) y = write(ctx, organizerBlock, y + 8, design.ink);
+  y = write(ctx, dateBlock, y + 26, design.accent);
   if (timeBlock) y = write(ctx, timeBlock, y + 10, design.ink);
   if (addressBlock) write(ctx, addressBlock, y + 34, design.ink);
   return new Promise((resolve,reject) => canvas.toBlob(
