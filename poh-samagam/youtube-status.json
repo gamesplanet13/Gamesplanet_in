@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-11-29T17:55:49.710029Z",
-  "live": {
-    "videoId": "FFjCWV8UVwE",
-    "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. JASMEET SINGH RUBAL VEERJI DE GHAR | 29.NOV.2026 || 🔴",
-    "date": null
-  },
+  "checkedAt": "2026-11-29T18:00:59.134376Z",
+  "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "FFjCWV8UVwE",
+      "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. JASMEET SINGH RUBAL VEERJI DE GHAR | 29.NOV.2026 || 🔴",
+      "date": null
+    },
     {
       "videoId": "L11M4MsToDE",
       "title": "🔴LIVE | PRAKASH PURAB GURU NANAK DEV JI || GURUDWARA SIKH SANGAT ( MORADABAD )  || 29.NOV.2026 || 🔴",
@@ -61,11 +62,6 @@
     {
       "videoId": "fTgysezU2mQ",
       "title": "🔴LIVE || KIRTAN SAMAGAM || GURUDWARA GURU NANAK DARBAR (RAMPUR) || 21.NOV.2026 || 🔴",
-      "date": null
-    },
-    {
-      "videoId": "DpH-7BixSrc",
-      "title": "🔴LIVE | PRAKASH PURAB GURU NANAK DEV JI || GURUDWARA NANAK PIAO SAHIB || 20.NOV.2026 || 🔴",
       "date": null
     }
   ],
