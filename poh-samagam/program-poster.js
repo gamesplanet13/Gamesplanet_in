@@ -3,9 +3,9 @@
 (() => {
  const WIDTH = 1080, HEIGHT = 1920;
  const theme = {
-  'amrit-vela': { file:'poh-poster-amrit.webp', ink:'#d8efff', accent:'#edcc87' },
-  'gurdwara': { file:'poh-poster-gurdwara.webp', ink:'#fff5df', accent:'#efcb81' },
-  'home': { file:'poh-poster-home.webp', ink:'#fff5e9', accent:'#efc483' },
+  'amrit-vela': { file:'poh-poster-amrit.webp', position:'57%', ink:'#d8efff', accent:'#edcc87' },
+  'gurdwara': { file:'poh-poster-gurdwara.webp', position:'37%', ink:'#fff5df', accent:'#efcb81' },
+  'home': { file:'poh-poster-home.webp', position:'38%', ink:'#fff5e9', accent:'#efc483' },
  };
  const labels = {
   pa: {download:'ਪੋਸਟਰ ਡਾਊਨਲੋਡ ਕਰੋ',error:'ਪੋਸਟਰ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋਇਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',series:'ਪੋਹ ਮਹੀਨੇ ਦੇ ਗੁਰਮਤਿ ਸਮਾਗਮ',venue:'ਸਥਾਨ',gurdwara:'ਗੁਰਦੁਆਰਾ ਸਾਹਿਬ',diwan:'ਵਿਸ਼ੇਸ਼ ਕੀਰਤਨ ਦੀਵਾਨ',kavi:'ਕਵੀ ਦਰਬਾਰ',shaheedi:'ਸ਼ਹੀਦੀ ਪੁਰਬ',shukrana:'ਸ਼ੁਕਰਾਨਾ ਸਮਾਗਮ'},
@@ -19,6 +19,13 @@
   'poster2026-1227-34':'kavi', 'poster2026-1230-38':'shukrana',
  };
  const artwork = new Map();
+ function posterDesign(plate, gurdwara) {
+  return theme[plate === 'amrit-vela' ? 'amrit-vela' : gurdwara ? 'gurdwara' : 'home'];
+ }
+ function artworkFor(plate, gurdwara) {
+  const {file, position} = posterDesign(plate, gurdwara);
+  return {file:'./assets/' + file + '?v=venue-20261129', position};
+ }
  function image(file) {
   if (artwork.has(file)) return artwork.get(file);
   const pending = new Promise((resolve, reject) => {
@@ -28,7 +35,7 @@
     artwork.delete(file);
     reject(new Error('Poster artwork could not be loaded'));
    };
-   img.src = './assets/' + file + '?v=venue-20261129';
+   img.src = file;
   });
   artwork.set(file, pending);
   return pending;
@@ -65,10 +72,10 @@
   }
   return y;
  }
- function cover(ctx, img, x, y, width, height) {
+ function cover(ctx, img, x, y, width, height, position) {
   const scale = Math.max(width / img.width, height / img.height);
   const w = width / scale, h = height / scale;
-  ctx.drawImage(img, (img.width - w) / 2, (img.height - h) / 2, w, h, x, y, width, height);
+  ctx.drawImage(img, (img.width - w) / 2, (img.height - h) * position, w, h, x, y, width, height);
  }
  function localTime(time, lang) {
   if (!time || lang === 'en') return time;
@@ -101,42 +108,36 @@
   const fontLoad = document.fonts ? Promise.all([400, 700].flatMap(w =>
    ['Noto Sans Gurmukhi','Noto Sans Devanagari','Inter'].map(f => document.fonts.load(w + ' 38px "' + f + '"', fontSample))
   )).catch(() => {}) : Promise.resolve();
-  const design = theme[plate === 'amrit-vela' ? 'amrit-vela' : gurdwara ? 'gurdwara' : 'home'];
-  const [backdrop] = await Promise.all([image(design.file), fontLoad]);
+  const design = posterDesign(plate,gurdwara);
+  const {file,position} = artworkFor(plate,gurdwara);
+  const [backdrop] = await Promise.all([image(file), fontLoad]);
   const canvas = document.createElement('canvas');
   canvas.width = WIDTH;
   canvas.height = HEIGHT;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Poster canvas is unavailable');
-  cover(ctx, backdrop, 0, 0, WIDTH, HEIGHT);
-  const shade = ctx.createLinearGradient(0, 970, 0, 1435);
-  shade.addColorStop(0, 'rgba(8, 15, 28, 0)');
-  shade.addColorStop(0.53, 'rgba(8, 15, 28, 0.85)');
-  shade.addColorStop(1, '#080f1c');
-  ctx.fillStyle = shade;
-  ctx.fillRect(0, 970, WIDTH, HEIGHT - 970);
-  ctx.strokeStyle = design.accent;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(32, 32, WIDTH - 64, HEIGHT - 64);
-  ctx.strokeStyle = 'rgba(241, 201, 127, 0.33)';
-  ctx.lineWidth = 1;
-  ctx.strokeRect(42, 42, WIDTH - 84, HEIGHT - 84);
-
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
   const seriesBlock = fit(ctx, t.series, 33, 27, 872, 1, 700);
   const occasionBlock = fit(ctx, occasion, 72, 48, 872, 1, 700);
   const titleBlock = fit(ctx, title, 55, 39, 872, 3, 700);
-  const organizerBlock = organizer ? fit(ctx, organizer, 38, 29, 872, 2, 700) : null;
+  const organizerBlock = organizer ? fit(ctx, organizer, 55, 41, 872, 3, 700) : null;
   const dateBlock = fit(ctx, date, 40, 31, 872, 1, 700);
   const timeBlock = time ? fit(ctx, time, 35, 28, 872, 2, 700) : null;
-  const addressBlock = address ? fit(ctx, address, 36, 28, 872, 3, 400) : null;
+  const addressBlock = address ? fit(ctx, address, 33, 26, 872, 3, 400) : null;
   const height = block => block ? block.rows.length * Math.ceil(block.px * 1.26) : 0;
   const bodyHeight = height(seriesBlock) + 19 + height(occasionBlock) + 45 +
    height(titleBlock) + (organizerBlock ? height(organizerBlock) + 8 : 0) + 26 + height(dateBlock) +
    (timeBlock ? height(timeBlock) + 10 : 0) +
    (addressBlock ? height(addressBlock) + 34 : 0);
   let y = 1838 - bodyHeight;
+  const artBottom = Math.min(1220, y - 36);
+  ctx.fillStyle = '#080f1c';
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  cover(ctx, backdrop, 0, 0, WIDTH, artBottom, parseFloat(position)/100);
+  ctx.strokeStyle = design.accent;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(32, 32, WIDTH - 64, HEIGHT - 64);
   y = write(ctx, seriesBlock, y, design.accent) + 19;
   y = write(ctx, occasionBlock, y, design.accent);
   ctx.fillStyle = design.accent;
@@ -186,5 +187,5 @@
   });
   return control;
  }
- window.PohPoster = {button};
+ window.PohPoster = {button, artwork:artworkFor};
 })();
