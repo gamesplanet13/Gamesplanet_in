@@ -497,23 +497,23 @@ header .compact-nav .menu-panel,header .compact-nav .dropdown{background:#fff2e2
 .stream-group li a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .stream-group li small{display:block;margin-top:4px;color:#655051}
 @media(max-width:640px){.stream-groups{grid-template-columns:1fr;gap:10px}}
-/* Preserve each plate color, reserving a narrow artwork area on the right. */
+/* Wide scene artwork fills the plate. The gradient keeps the program text legible. */
 #events .event[data-plate-art],#nextBody.upcoming[data-plate-art]{
- --plate-scene-width:clamp(66px,17vw,100px);
+ --plate-surface:#f8ecdb;
  background:
-  linear-gradient(90deg,var(--plate-scene-edge,#f5e8d5),transparent 38%) right center / var(--plate-scene-width) 100% no-repeat,
-  var(--plate-art) right var(--plate-art-y,38%) / var(--plate-scene-width) auto no-repeat,
-  var(--plate-bg,linear-gradient(120deg,#fffdf8,#f5e8d5))!important;
- padding-inline-end:calc(var(--plate-scene-width) + 11px);
+  linear-gradient(90deg,var(--plate-surface) 0%,var(--plate-surface) 43%,color-mix(in srgb,var(--plate-surface) 87%,transparent) 54%,transparent 71%),
+  var(--plate-art) center center / cover no-repeat,
+  var(--plate-surface)!important;
+ padding-inline-end:35%;
 }
-#nextBody.upcoming[data-plate-art]{--plate-scene-width:clamp(66px,18vw,124px)}
-[data-program-plate="gurdwara"]{--plate-scene-edge:#e4b360}
-[data-program-plate="rain-sabai"]{--plate-scene-edge:#921026}
-[data-program-plate="amrit-vela"]{--plate-scene-edge:#c3e7fa}
-[data-program-plate="shaheedi"]{--plate-scene-edge:#f7d4d5}
-[data-program-plate="outside-rampur"]{--plate-scene-edge:#3b3529;--plate-bg:linear-gradient(120deg,#171614,#25211a 59%,#493b25)}
-@media(max-width:420px){
- #events .event[data-plate-art],#nextBody.upcoming[data-plate-art]{--plate-scene-width:clamp(52px,16vw,66px)}
+#events .event[data-program-plate="gurdwara"],#nextBody[data-program-plate="gurdwara"]{--plate-surface:#f7df9a}
+#events .event[data-program-plate="rain-sabai"],#nextBody[data-program-plate="rain-sabai"]{--plate-surface:#921229}
+#events .event[data-program-plate="amrit-vela"],#nextBody[data-program-plate="amrit-vela"]{--plate-surface:#d3ebfa}
+#events .event[data-program-plate="shaheedi"],#nextBody[data-program-plate="shaheedi"]{--plate-surface:#f7d4d5}
+#events .event[data-program-plate="outside-rampur"],#nextBody[data-program-plate="outside-rampur"]{--plate-surface:#30281f}
+@media(max-width:480px){
+ #nextBody.upcoming[data-plate-art]{grid-template-columns:minmax(0,1fr)}
+ #nextBody.upcoming[data-plate-art] .datebox{min-height:0;width:fit-content;display:flex;align-items:center;gap:6px;padding:4px 8px}
 }
 #events .event h3,#nextBody.upcoming h3,#events .event .program-organizer,#nextBody .program-organizer{font-size:clamp(21px,2.35vw,30px);font-weight:850;line-height:1.36;overflow-wrap:anywhere}
 #events .event .program-organizer,#nextBody .program-organizer{margin-top:2px}
@@ -600,16 +600,14 @@ function appendOrganizer(container,event){
  if(organizer)container.append(node('div','meta program-organizer',organizer));
 }
 function setProgramBackground(container,event,plate){
- if(!event||event.noProgram||!window.PohPoster?.artwork){
+ if(!event||event.noProgram){
   delete container.dataset.plateArt;
   container.style.removeProperty('--plate-art');
-  container.style.removeProperty('--plate-art-y');
   return;
  }
- const {file,position}=window.PohPoster.artwork(plate,isGurdwaraProgram(event));
- container.dataset.plateArt=plate==='amrit-vela'?'amrit':'diwan';
- container.style.setProperty('--plate-art','url("'+file+'")');
- container.style.setProperty('--plate-art-y',position);
+ const scene=plate==='amrit-vela'?'amrit':isGurdwaraProgram(event)?'gurdwara':'home';
+ container.dataset.plateArt=scene;
+ container.style.setProperty('--plate-art','url("./assets/poh-plate-'+scene+'-wide.webp")');
 }
 function programPoster(event,plate){
  if(event.noProgram||!window.PohPoster)return null;
