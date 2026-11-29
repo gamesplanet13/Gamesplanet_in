@@ -17,6 +17,7 @@
  };
  const fonts = '"Noto Sans Gurmukhi","Noto Sans Devanagari",Inter,sans-serif';
  const local = {pa:'pa-IN',hi:'hi-IN',en:'en-IN'};
+ const sacredHeader = 'ਦੀਨ ਦਇਆਲ ਭਰੋਸੇ ਤੇਰੇ ॥ ਸਭੁ ਪਰਵਾਰੁ ਚੜਾਇਆ ਬੇੜੇ ॥੧॥ ਰਹਾਉ ॥';
  const pamphletCopy = {
   pa:{heading:'ਗੁਰਮਤਿ ਸਮਾਗਮ',invitation:'ਸਮੂਹ ਸੰਗਤ ਨੇ ਸਮੇਂ ਸਿਰ ਪਹੁੰਚ ਕੇ ਗੁਰਬਾਣੀ ਅਤੇ ਨਾਮ ਸਿਮਰਨ ਦਾ ਲਾਹਾ ਲੈਣਾ ਹੈ ਜੀ ਅਤੇ ਗੁਰੂ ਸਾਹਿਬ ਜੀ ਦੀਆਂ ਖ਼ੁਸ਼ੀਆਂ ਪ੍ਰਾਪਤ ਕਰਨੀਆਂ ਹਨ ਜੀ।',prasad:'ਉਪਰੰਤ ਚਾਹ ਜਾਂ ਦੁੱਧ ਅਤੇ ਸੁੱਕੇ ਪ੍ਰਸ਼ਾਦ ਦੀ ਸੇਵਾ ਹੋਵੇਗੀ ਜੀ।'},
   hi:{heading:'गुरमत समागम',invitation:'समूह संगत समय पर पहुँचकर गुरबाणी और नाम सिमरन का लाभ प्राप्त करे जी और गुरु साहिब जी की खुशियाँ प्राप्त करे जी।',prasad:'उपरांत चाय या दूध और सूखे प्रसाद की सेवा होगी जी।'},
@@ -107,7 +108,7 @@
   const t = labels[lang] || labels.pa;
   const copy = pamphletCopy[lang] || pamphletCopy.pa;
   const date = dateText(event.date, lang);
-  const fontSample = [copy.heading, title, organizer, address, time, date, copy.invitation, copy.prasad].join(' ');
+  const fontSample = [sacredHeader, copy.heading, title, organizer, address, time, date, copy.invitation, copy.prasad].join(' ');
   const fontLoad = document.fonts ? Promise.all([400, 700].flatMap(w =>
    ['Noto Sans Gurmukhi','Noto Sans Devanagari','Inter'].map(f => document.fonts.load(w + ' 38px "' + f + '"', fontSample))
   )).catch(() => {}) : Promise.resolve();
@@ -169,9 +170,22 @@
   ctx.strokeStyle = 'rgba(241, 201, 127, 0.33)';
   ctx.lineWidth = 1;
   ctx.strokeRect(42, 42, WIDTH - 84, HEIGHT - 84);
+  // Gurbani stays in its original Gurmukhi, on one line above all content.
+  // All three source artworks have clear space at the top.
+  let headerPx = 38;
+  size(ctx,headerPx,700);
+  while (ctx.measureText(sacredHeader).width > 954 && headerPx > 12) {
+   size(ctx,--headerPx,700);
+  }
+  ctx.fillStyle = '#f5d995';
+  ctx.shadowColor = 'rgba(0,0,0,0.9)';
+  ctx.shadowBlur = 5;
+  ctx.fillText(sacredHeader,WIDTH/2,57,954);
+  ctx.shadowBlur = 0;
+  ctx.shadowColor = 'transparent';
   if (isAmrit) {
    // The forest image has a clear sky above and a clear lower area below the sangat.
-   paintBand(layout(head,100,815));
+   paintBand(layout(head,125,815));
    paintBand(layout(details,1440,1840));
   } else {
    paintBand(layout([...head,...details],1110,1840));
