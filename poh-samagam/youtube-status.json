@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-11-30T17:57:37.525288Z",
-  "live": {
-    "videoId": "Ww5mqwxp0sc",
-    "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. BALJEET SINGH ( BABLU ) VEERJI DE GHAR | 30.NOV.2026 ||",
-    "date": null
-  },
+  "checkedAt": "2026-11-30T18:01:45.466516Z",
+  "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "Ww5mqwxp0sc",
+      "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. BALJEET SINGH ( BABLU ) VEERJI DE GHAR | 30.NOV.2026 ||",
+      "date": null
+    },
     {
       "videoId": "FFjCWV8UVwE",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. JASMEET SINGH RUBAL VEERJI DE GHAR | 29.NOV.2026 || 🔴",
@@ -61,11 +62,6 @@
     {
       "videoId": "Qn6O233pzmY",
       "title": "🔴LIVE | PRAKASH PURAB GURU NANAK DEV JI || GURUDWARA NANAK PIAO SAHIB || 21.NOV.2026 || 🔴",
-      "date": null
-    },
-    {
-      "videoId": "fTgysezU2mQ",
-      "title": "🔴LIVE || KIRTAN SAMAGAM || GURUDWARA GURU NANAK DARBAR (RAMPUR) || 21.NOV.2026 || 🔴",
       "date": null
     }
   ],
