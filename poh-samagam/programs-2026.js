@@ -93,10 +93,10 @@ window.POH_INITIAL_PROGRAMS=[
     "id": "poster2026-1130-5",
     "date": "2026-11-30",
     "time": "21:00",
-    "titleEn": "At Bablu Veer Ji’s home, at Nimana Veer Ji’s home",
-    "titlePa": "ਬਬਲੂ ਵੀਰ ਜੀ ਦੇ ਘਰ, ਨਿਮਾਣਾ ਵੀਰ ਜੀ ਦੇ ਘਰ",
-    "titleHi": "बबलू वीर जी के घर, निमाणा वीर जी के घर",
-    "address": "ਜਗਮੋਹਨ ਸਿੰਘ ਨਿਮਾਣਾ ਵੀਰ ਜੀ ਦੇ ਘਰ, ਅਰੋੜਾ ਸਵੀਟਸ ਵਾਲੀ ਗਲੀ",
+    "titleEn": "At Bablu Veer Ji’s home",
+    "titlePa": "ਬਬਲੂ ਵੀਰ ਜੀ ਦੇ ਘਰ",
+    "titleHi": "बबलू वीर जी के घर",
+    "address": "ਜਗਮੋਹਨ ਸਿੰਘ ਨਿਮਾਣਾ ਵੀਰ ਜੀ ਦੀ ਗਲੀ",
     "timeNote": "9:00–11:00 PM",
     "map": "https://maps.app.goo.gl/BGrWcxm8mnmhDEqg7",
     "occasionEn": "Gurmat Samagam",
@@ -104,9 +104,9 @@ window.POH_INITIAL_PROGRAMS=[
     "occasionHi": "गुरमत समागम",
     "source": "schedule2026",
     "venueKnown": true,
-    "addressPa": "ਜਗਮੋਹਨ ਸਿੰਘ ਨਿਮਾਣਾ ਵੀਰ ਜੀ ਦੇ ਘਰ, ਅਰੋੜਾ ਸਵੀਟਸ ਵਾਲੀ ਗਲੀ",
-    "addressHi": "जगमोहन सिंह निमाणा वीर जी के घर, अरोड़ा स्वीट्स वाली गली",
-    "addressEn": "At Jagmohan Singh Nimana Veer Ji’s home, Arora Sweets lane"
+    "addressPa": "ਜਗਮੋਹਨ ਸਿੰਘ ਨਿਮਾਣਾ ਵੀਰ ਜੀ ਦੀ ਗਲੀ",
+    "addressHi": "जगमोहन सिंह निमाणा वीर जी की गली",
+    "addressEn": "Jagmohan Singh Nimana Veer Ji’s lane"
   },
   {
     "id": "poster2026-1201-6",
