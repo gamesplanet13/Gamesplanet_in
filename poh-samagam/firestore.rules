@@ -5,6 +5,9 @@ service cloud.firestore {
       return request.auth != null &&
         exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
+    function canBroadcast() {
+      return isAdmin() && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin';
+    }
     match /admins/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
@@ -12,16 +15,29 @@ service cloud.firestore {
     match /events/{eventId} {
       allow read: if true;
       allow create, update: if isAdmin()
-        && request.resource.data.keys().hasOnly(['date','time','address','map','titlePa','titleHi','titleEn','occasionPa','occasionHi','occasionEn'])
+        && request.resource.data.keys().hasOnly(['date','time','endTime','address','map','titlePa','titleHi','titleEn','occasionPa','occasionHi','occasionEn'])
         && request.resource.data.date is string
         && request.resource.data.date.size() <= 10
         && request.resource.data.time is string
         && request.resource.data.time.size() <= 5
+        && (!('endTime' in request.resource.data) || request.resource.data.endTime.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$'))
         && request.resource.data.address is string
         && request.resource.data.address.size() <= 1000
         && request.resource.data.titlePa is string
         && request.resource.data.titlePa.size() <= 250;
       allow delete: if isAdmin();
+    }
+    match /radio/current {
+      allow get: if true;
+      allow create, update: if canBroadcast()
+        && request.resource.data.keys().hasOnly(['peerId','title','updatedAt'])
+        && request.resource.data.peerId is string
+        && request.resource.data.peerId.matches('^poh-radio-[a-f0-9-]{36}$')
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 150
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if canBroadcast();
     }
     match /settings/{docId} {
       allow read: if docId == 'public';

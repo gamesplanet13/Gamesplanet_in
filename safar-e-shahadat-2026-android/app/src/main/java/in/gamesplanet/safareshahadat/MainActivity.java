@@ -3,6 +3,9 @@ package in.gamesplanet.safareshahadat;
 import android.app.Activity;
 import android.os.Bundle;
 import android.content.Intent;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import java.util.Arrays;
 import android.net.Uri;
 import android.graphics.Color;
 import android.view.View;
@@ -20,7 +23,10 @@ import android.webkit.PermissionRequest;
 public final class MainActivity extends Activity {
   private static final String HOME = "https://gamesplanet13.github.io/Gamesplanet_in/poh-samagam/";
   private static final String SANGAT = "https://gamesplanet13.github.io/gurbanisearch/sangat.html";
+  private static final String CONTROL = HOME + "?control=1";
+  private static final int REQUEST_MIC = 819;
   private WebView web;
+  private PermissionRequest microphoneRequest;
   private TextView homeTab, sangatTab;
   private boolean inSangat = false;
   private Updater updater;
@@ -37,7 +43,7 @@ public final class MainActivity extends Activity {
     top.setPadding(dp(12),dp(10),dp(12),dp(10));
     top.setBackgroundColor(Color.rgb(17,52,61));
     TextView title = new TextView(this);
-    title.setText("ੴ  Safar-e-Shahadat 2026");
+    title.setText(BuildConfig.IS_CONTROL ? "ਪੋਹ ਸਮਾਗਮ ਕੰਟਰੋਲ" : "ੴ  Safar-e-Shahadat 2026");
     title.setTextColor(Color.WHITE);
     title.setTextSize(20);
     title.setTypeface(null,1);
@@ -48,8 +54,12 @@ public final class MainActivity extends Activity {
     updateButton.setTextSize(14);
     updateButton.setPadding(dp(12),dp(8),dp(4),dp(8));
     top.addView(updateButton);
-    updater = new Updater(this);
-    updateButton.setOnClickListener(v -> updater.check(true));
+    if (BuildConfig.IS_CONTROL) {
+      updateButton.setVisibility(View.GONE);
+    } else {
+      updater = new Updater(this);
+      updateButton.setOnClickListener(v -> updater.check(true));
+    }
     root.addView(top);
 
     web = new WebView(this);
@@ -63,7 +73,27 @@ public final class MainActivity extends Activity {
     CookieManager.getInstance().setAcceptCookie(true);
     CookieManager.getInstance().setAcceptThirdPartyCookies(web,true);
     web.setWebChromeClient(new WebChromeClient(){
-      @Override public void onPermissionRequest(PermissionRequest req) { req.deny(); }
+      @Override public void onPermissionRequest(PermissionRequest req) {
+        runOnUiThread(() -> {
+          Uri origin = req.getOrigin();
+          if (!trustedMicrophonePage()
+              || !"https".equals(origin.getScheme()) || !"gamesplanet13.github.io".equals(origin.getHost())
+              || origin.getPort() != -1
+              || !Arrays.asList(req.getResources()).contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) {
+            req.deny();
+          } else if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+          } else if (microphoneRequest == null) {
+            microphoneRequest = req;
+            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQUEST_MIC);
+          } else {
+            req.deny();
+          }
+        });
+      }
+      @Override public void onPermissionRequestCanceled(PermissionRequest req) {
+        if (microphoneRequest == req) microphoneRequest = null;
+      }
     });
     web.setWebViewClient(new WebViewClient(){
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {
@@ -88,12 +118,26 @@ public final class MainActivity extends Activity {
     setContentView(root);
     homeTab.setOnClickListener(v->showPage(false));
     sangatTab.setOnClickListener(v->showPage(true));
-    showPage(false);
-    SamagamNotifications.start(this);
+    if (BuildConfig.IS_CONTROL) {
+      bottom.setVisibility(View.GONE);
+      web.loadUrl(CONTROL);
+    } else {
+      showPage(false);
+      SamagamNotifications.start(this);
+    }
   }
 
   @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] results){
     super.onRequestPermissionsResult(requestCode,permissions,results);
+    if (requestCode == REQUEST_MIC && microphoneRequest != null) {
+      PermissionRequest request = microphoneRequest;
+      microphoneRequest = null;
+      if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED && trustedMicrophonePage()) {
+        request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+      } else {
+        request.deny();
+      }
+    }
     if(requestCode==2026&&results.length>0&&results[0]==android.content.pm.PackageManager.PERMISSION_GRANTED){
       new Thread(()->SamagamNotifications.refresh(getApplicationContext()),"samagam-permission-granted").start();
     }
@@ -121,17 +165,27 @@ public final class MainActivity extends Activity {
     updateTabs();
     web.loadUrl(sangat?SANGAT:HOME);
   }
+  private boolean trustedMicrophonePage() {
+    return BuildConfig.IS_CONTROL && web != null && CONTROL.equals(web.getUrl());
+  }
   private boolean navigate(Uri uri){
     if(uri==null)return true;
     String url=uri.toString();
+    if (BuildConfig.IS_CONTROL && !CONTROL.equals(url)) {
+      openExternal(uri);
+      return true;
+    }
     if(url.startsWith(SANGAT)){showPage(true);return true;}
     if(url.startsWith(HOME)){inSangat=false;updateTabs();return false;}
     if("https".equals(uri.getScheme()) && "gamesplanet13.github.io".equals(uri.getHost())) return false;
+    openExternal(uri);
+    return true;
+  }
+  private void openExternal(Uri uri) {
     try {
       Intent intent=new Intent(Intent.ACTION_VIEW,uri);
       startActivity(intent);
     }catch(Exception ignored){}
-    return true;
   }
   @Override public void onBackPressed(){
     if(inSangat){showPage(false);return;}

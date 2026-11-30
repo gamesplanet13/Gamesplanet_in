@@ -10,5 +10,19 @@ android {
         versionCode Integer.parseInt(project.findProperty('appVersionCode') ?: '1')
         versionName '1.0.' + (project.findProperty('appVersionCode') ?: '1')
     }
+    flavorDimensions 'audience'
+    productFlavors {
+        sangat {
+            dimension 'audience'
+            buildConfigField 'boolean', 'IS_CONTROL', 'false'
+            manifestPlaceholders = [appLabel: 'Safar-e-Shahadat 2026']
+        }
+        control {
+            dimension 'audience'
+            applicationIdSuffix '.control'
+            buildConfigField 'boolean', 'IS_CONTROL', 'true'
+            manifestPlaceholders = [appLabel: 'Poh Samagam Control']
+        }
+    }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
