@@ -1,9 +1,14 @@
 {
-  "checkedAt": "2026-12-01T05:00:55.954800Z",
+  "checkedAt": "2026-12-01T23:42:59.322118Z",
   "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "rEDmMZwvkmY",
+      "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. MANNU VEERJI DE GHAR | 01.DEC.2026 ||",
+      "date": null
+    },
     {
       "videoId": "Ww5mqwxp0sc",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. BALJEET SINGH ( BABLU ) VEERJI DE GHAR | 30.NOV.2026 ||",
@@ -57,11 +62,6 @@
     {
       "videoId": "MIWCaHjGtDY",
       "title": "LIVE | NAGAR KIRTAN | PRAKASH PURAB GURU NANAK DEV JI || GURUDWARA SANT BHAI JI BABA|| 22.NOV.2026 |",
-      "date": null
-    },
-    {
-      "videoId": "Qn6O233pzmY",
-      "title": "🔴LIVE | PRAKASH PURAB GURU NANAK DEV JI || GURUDWARA NANAK PIAO SAHIB || 21.NOV.2026 || 🔴",
       "date": null
     }
   ],
