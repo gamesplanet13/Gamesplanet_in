@@ -1,9 +1,14 @@
 {
-  "checkedAt": "2026-12-01T23:42:59.322118Z",
+  "checkedAt": "2026-12-02T18:33:48.150586Z",
   "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "P60kKQoI-Po",
+      "title": "LIVE | AUDIO ONLY  POH MAHINA SAMAGAM  S. AMARDEEP SINGH JI WALLO G. GURU NANAK DARBAR 02.DEC.2026 |",
+      "date": null
+    },
     {
       "videoId": "rEDmMZwvkmY",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. MANNU VEERJI DE GHAR | 01.DEC.2026 ||",
@@ -57,11 +62,6 @@
     {
       "videoId": "IIHPbLposHQ",
       "title": "🔴LIVE | PRAKASH PURAB GURU NANAK DEV JI || GURUDWARA NANAK PIAO SAHIB || 22.NOV.2026 || 🔴",
-      "date": null
-    },
-    {
-      "videoId": "MIWCaHjGtDY",
-      "title": "LIVE | NAGAR KIRTAN | PRAKASH PURAB GURU NANAK DEV JI || GURUDWARA SANT BHAI JI BABA|| 22.NOV.2026 |",
       "date": null
     }
   ],
