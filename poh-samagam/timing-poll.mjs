@@ -1,4 +1,5 @@
 const votePrefix = 'poh-2026-timing-';
+const choices = ['current', 'shorter', 'custom'];
 const options = {
   current: ['21:00', '23:00'],
   shorter: ['21:00', '22:45'],
@@ -8,6 +9,7 @@ const mobilePattern = /^[0-9]{10}$/;
 const byId = id => document.getElementById(id);
 const copy = {
   pa: {
+    results:'ਹੁਣ ਤੱਕ ਦੀ ਵੋਟਿੰਗ', total:'ਕੁੱਲ ਵੋਟਾਂ', loading:'ਵੋਟਾਂ ਦੀ ਗਿਣਤੀ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…', unavailable:'ਵੋਟਾਂ ਦੀ ਗਿਣਤੀ ਹਾਲੇ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ।',
     title:'ਪੋਹ ਸਮਾਗਮ ਦੇ ਸਮੇਂ ਲਈ ਵੋਟ', skip:'ਛੱਡੋ (Skip)', choose:'ਆਪਣੀ ਪਸੰਦ ਦਾ ਸਮਾਂ ਚੁਣੋ',
     current:'ਰਾਤ 9:00 ਤੋਂ 11:00 ਵਜੇ', shorter:'ਰਾਤ 9:00 ਤੋਂ 10:45 ਵਜੇ', custom:'ਆਪਣੀ ਪਸੰਦ ਦਾ ਸਮਾਂ ਦੱਸੋ',
     start:'ਕਿੰਨੇ ਵਜੇ ਤੋਂ', end:'ਕਿੰਨੇ ਵਜੇ ਤੱਕ', name:'ਤੁਹਾਡਾ ਨਾਮ', mobile:'ਮੋਬਾਈਲ ਨੰਬਰ (10 ਅੰਕ)',
@@ -20,6 +22,7 @@ const copy = {
     storage:'ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਵੋਟ ਪਾਉਣ ਲਈ ਸਾਈਟ ਡਾਟਾ ਸੇਵ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ।',
   },
   hi: {
+    results:'अब तक की वोटिंग', total:'कुल वोट', loading:'वोटों की गिनती लोड हो रही है…', unavailable:'वोटों की गिनती अभी लोड नहीं हो सकी।',
     title:'पोह समागम के समय के लिए वोट', skip:'छोड़ें (Skip)', choose:'अपनी पसंद का समय चुनें',
     current:'रात 9:00 से 11:00 बजे', shorter:'रात 9:00 से 10:45 बजे', custom:'अपनी पसंद का समय बताएं',
     start:'कितने बजे से', end:'कितने बजे तक', name:'आपका नाम', mobile:'मोबाइल नंबर (10 अंक)',
@@ -32,6 +35,7 @@ const copy = {
     storage:'वोट देने के लिए इस ब्राउज़र में साइट डेटा सेव करने की अनुमति दें।',
   },
   en: {
+    results:'Voting so far', total:'Total votes', loading:'Loading the vote count…', unavailable:'The vote count is temporarily unavailable.',
     title:'Vote on the Poh Samagam timings', skip:'Skip', choose:'Choose your preferred time',
     current:'9:00–11:00 PM', shorter:'9:00–10:45 PM', custom:'Suggest your own time',
     start:'Start time', end:'End time', name:'Your name', mobile:'Mobile number (10 digits)',
@@ -50,6 +54,13 @@ export function setupTimingPoll(getBackend, language) {
   const form = byId('timingPollForm');
   const launch = byId('timingPollLaunch');
   const skip = byId('timingPollSkip');
+  const results = byId('timingPollResults');
+  const resultsTitle = byId('timingPollResultsTitle');
+  const resultsStatus = byId('timingPollResultsStatus');
+  const resultRows = [...results.querySelectorAll('[data-slot]')];
+  let counts = null;
+  let watching = false;
+  let resultsFailed = false;
   const status = byId('timingPollStatus');
   const submit = byId('timingPollSubmit');
   const nameInput = byId('timingPollName');
@@ -66,12 +77,55 @@ export function setupTimingPoll(getBackend, language) {
     catch { return null; }
   }
 
-  function markRecorded() {
+  function renderResults() {
+    const labels = strings();
+    resultsTitle.textContent = labels.results;
+    byId('timingPollConfirmation').textContent = labels.sent;
+    if (!counts) {
+      resultsStatus.textContent = resultsFailed ? labels.unavailable : labels.loading;
+      return;
+    }
+
+    const total = choices.reduce((sum, choice) => sum + counts[choice], 0);
+    const integer = new Intl.NumberFormat(language());
+    const percent = new Intl.NumberFormat(language(), { style: 'percent', maximumFractionDigits: 1 });
+    resultsStatus.textContent = `${labels.total} · ${integer.format(total)}`;
+    for (const row of resultRows) {
+      const slot = row.dataset.slot;
+      const count = counts[slot];
+      const share = total ? count / total : 0;
+      row.querySelector('span').textContent = labels[slot];
+      row.querySelector('strong').textContent = `${integer.format(count)} · ${percent.format(share)}`;
+      row.querySelector('i').style.width = `${share * 100}%`;
+      row.hidden = false;
+    }
+  }
+
+  function watchResults() {
+    const { db, store } = getBackend();
+    if (results.hidden || watching || !db) return;
+    watching = true;
+    store.onSnapshot(store.doc(db, 'timingPolls', 'poh-2026'), snapshot => {
+      const data = snapshot.data() || {};
+      counts = Object.fromEntries(choices.map(slot => [slot,
+        Number.isSafeInteger(data[slot]) && data[slot] >= 0 ? data[slot] : 0
+      ]));
+      renderResults();
+    }, () => {
+      resultsFailed = true;
+      renderResults();
+    });
+  }
+
+  function markRecorded(focusResults = false) {
     if (dialog.open) dialog.close();
     form.reset();
-    launch.textContent = strings().sent;
+    launch.hidden = true;
     launch.disabled = true;
-    if (!location.hash || location.hash === '#home') byId('timingPollEntry').focus();
+    results.hidden = false;
+    renderResults();
+    watchResults();
+    if (focusResults) resultsTitle.focus();
   }
 
   function translate() {
@@ -79,7 +133,8 @@ export function setupTimingPoll(getBackend, language) {
     dialog.querySelectorAll('[data-poll-text]').forEach(element => {
       element.textContent = labels[element.dataset.pollText];
     });
-    launch.textContent = launch.disabled ? labels.sent : labels.title;
+    launch.textContent = labels.title;
+    if (!results.hidden) renderResults();
   }
 
   function dismiss() {
@@ -109,14 +164,19 @@ export function setupTimingPoll(getBackend, language) {
     } catch {
       return 'storage';
     }
-    // Existing private submissions accept creates and deny updates. The
-    // browser-specific document ID makes a repeated write target the same vote.
-    await store.setDoc(store.doc(db, 'suggestions', votePrefix + browserId), {
+    const voteId = votePrefix + browserId;
+    const totals = { lastVote: voteId };
+    for (const choice of choices) totals[choice] = store.increment(vote.slot === choice ? 1 : 0);
+    const batch = store.writeBatch(db);
+    batch.set(store.doc(db, 'suggestions', voteId), {
       name: vote.name,
       contact: vote.mobile,
+      slot: vote.slot,
       message: [vote.slot, vote.start, vote.end].join('|'),
       createdAt: store.serverTimestamp(),
     });
+    batch.set(store.doc(db, 'timingPolls', 'poh-2026'), totals, { merge: true });
+    await batch.commit();
     try { localStorage.setItem(recordedKey, '1'); } catch {}
     return 'sent';
   }
@@ -153,7 +213,7 @@ export function setupTimingPoll(getBackend, language) {
       const result = navigator.locks
         ? await navigator.locks.request(votePrefix, () => saveVote(vote))
         : await saveVote(vote);
-      if (result === 'sent') markRecorded();
+      if (result === 'sent') markRecorded(true);
       else status.textContent = strings()[result];
     } catch {
       status.textContent = strings().failed;
@@ -178,11 +238,11 @@ export function setupTimingPoll(getBackend, language) {
   updateTimes();
   if (document.documentElement.classList.contains('poh-control')) return;
   if (read('localStorage', recordedKey)) {
-    launch.disabled = true;
-    translate();
+    markRecorded();
   } else if (!read('sessionStorage', skippedKey)) {
     dialog.showModal();
   }
+  return watchResults;
 }
 
 export function renderTimingVotes(documents) {
