@@ -56,42 +56,9 @@ service cloud.firestore {
         && request.resource.data.announcementEn is string
         && request.resource.data.announcementEn.size() <= 350;
     }
-    function timingVoteId(id) {
-      return id.matches('^poh-2026-timing-[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$');
-    }
-    function timingTotalsPath() {
-      return /databases/$(database)/documents/timingPolls/poh-2026;
-    }
-    function validTimingChoice(data) {
-      return (data.slot == 'current' && data.message == 'current|21:00|23:00')
-        || (data.slot == 'shorter' && data.message == 'shorter|21:00|22:45')
-        || (data.slot == 'custom'
-          && data.message.matches('^custom[|]([01][0-9]|2[0-3]):[0-5][0-9][|]([01][0-9]|2[0-3]):[0-5][0-9]$')
-          && data.message[7:12] != data.message[13:18]);
-    }
-    function validTimingVote(id, data) {
-      return data.keys().hasOnly(['name','contact','message','createdAt','slot'])
-        && data.contact.matches('^[0-9]{10}$')
-        && validTimingChoice(data)
-        && getAfter(timingTotalsPath()).data.lastVote == id;
-    }
-    function updatedTimingCount(previous, next) {
-      let vote = /databases/$(database)/documents/suggestions/$(next.lastVote);
-      let slot = getAfter(vote).data.slot;
-      return next.keys().hasOnly(['current','shorter','custom','lastVote'])
-        && timingVoteId(next.lastVote)
-        && !exists(vote)
-        && next.current == previous.current + (slot == 'current' ? 1 : 0)
-        && next.shorter == previous.shorter + (slot == 'shorter' ? 1 : 0)
-        && next.custom == previous.custom + (slot == 'custom' ? 1 : 0);
-    }
-    match /timingPolls/poh-2026 {
-      allow get: if true;
-      allow create: if updatedTimingCount({'current': 0, 'shorter': 0, 'custom': 0}, request.resource.data);
-      allow update: if updatedTimingCount(resource.data, request.resource.data);
-    }
     match /suggestions/{suggestionId} {
-      allow create: if request.resource.data.keys().hasAll(['name','contact','message','createdAt'])
+      allow create: if request.resource.data.keys().hasOnly(['name','contact','message','createdAt'])
+        && request.resource.data.keys().hasAll(['name','contact','message','createdAt'])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 100
@@ -100,11 +67,9 @@ service cloud.firestore {
         && request.resource.data.message is string
         && request.resource.data.message.size() > 0
         && request.resource.data.message.size() <= 2000
-        && request.resource.data.createdAt == request.time
-        && (timingVoteId(suggestionId) ? validTimingVote(suggestionId, request.resource.data)
-          : request.resource.data.keys().hasOnly(['name','contact','message','createdAt']));
-      allow read: if isAdmin();
-      allow delete: if isAdmin() && !timingVoteId(suggestionId);
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+      allow update: if false;
     }
     match /{document=**} { allow read, write: if false; }
   }
