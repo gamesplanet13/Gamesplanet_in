@@ -1,9 +1,14 @@
 {
-  "checkedAt": "2026-12-04T10:09:55.840669Z",
+  "checkedAt": "2026-12-04T19:03:26.662677Z",
   "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "o-YGiGf5LoU",
+      "title": "LIVE | AUDIO ONLY POH MAHINA SAMAGAM  | S NIRVER SINGH JI DE GHAR VIKHEY | 04.DEC.2026 |",
+      "date": null
+    },
     {
       "videoId": "eVUlbNuSjKg",
       "title": "LIVE | AUDIO ONLY POH MAHINA SAMAGAM  | ROKY VEERJI ATEY SHERU VEERJI DE GHAR VIKHEY | 03.DEC.2026 |",
@@ -57,11 +62,6 @@
     {
       "videoId": "XOJf6Ynh-NM",
       "title": "LIVE | KIRTAN DARBAR | PRAKASH PURAB GURU NANAK DEV JI || GURUDWARA SANT BHAI JI BABA|| 24.NOV.2026",
-      "date": null
-    },
-    {
-      "videoId": "sBDH45tl99k",
-      "title": "LIVE | KIRTAN DARBAR | PRAKASH PURAB GURU NANAK DEV JI || GURUDWARA SANT BHAI JI BABA|| 23.NOV.2026",
       "date": null
     }
   ],
