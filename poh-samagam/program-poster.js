@@ -123,17 +123,17 @@
   if (!ctx) throw new Error('Poster canvas is unavailable');
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
-  // Fit the complete text into safe bands measured from the original artwork.
-  // Never move text up into the Guru Granth Sahib Ji / canopy region.
   const isAmrit = design === theme['amrit-vela'];
   const clean = value => String(value || '').trim();
-  const details = [
+  const introduction = [
    [copy.dedication,35,500,design.ink,9],
    [copy.journey,57,700,design.accent,4],
    [copy.heading,66,700,design.accent,8],
    [date,60,700,design.ink,4],
    [time,56,700,design.ink,12],
-   [title,53,700,design.accent,4],
+  ];
+  const details = [
+   [title,isAmrit ? 60 : 53,700,design.accent,4],
    [clean(organizer) === clean(title) ? '' : organizer,50,700,design.ink,4],
    [address,35,400,design.ink,10],
    [copy.prasad,35,500,design.ink,12],
@@ -186,10 +186,18 @@
   ctx.fillText(sacredHeader,WIDTH/2,57,954);
   ctx.shadowBlur = 0;
   ctx.shadowColor = 'transparent';
-  // Keep all program details below the illustration, never in the sacred area.
-  // Forest artwork places the sacred scene lower than the indoor artwork.
-  const lowerTextTop = isAmrit ? 1300 : gurdwara ? 1110 : 1060;
-  paintBand(layout(details,lowerTextTop,1858));
+  // The forest artwork has open sky above the congregation and room for
+  // venue details below it. The other scenes fill the upper area.
+  if (isAmrit) {
+   ctx.shadowColor = 'rgba(0,0,0,0.72)';
+   ctx.shadowBlur = 6;
+   paintBand(layout(introduction,157,850));
+   ctx.shadowBlur = 0;
+   ctx.shadowColor = 'transparent';
+   paintBand(layout(details,1300,1858));
+  } else {
+   paintBand(layout([...introduction,...details],gurdwara ? 1110 : 1060,1858));
+  }
   return new Promise((resolve,reject) => canvas.toBlob(
    blob => blob ? resolve(blob) : reject(new Error('PNG could not be created')), 'image/png'
   ));
