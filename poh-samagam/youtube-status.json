@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-12-06T17:57:26.280920Z",
-  "live": {
-    "videoId": "QPirXz9cGzs",
-    "title": "LIVE | AUDIO ONLY POH MAHINA SAMAGAM  | S BHUPINDER SINGH JI DE GHAR VIKHEY | 06.DEC.2026 |",
-    "date": null
-  },
+  "checkedAt": "2026-12-06T18:01:34.165918Z",
+  "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "QPirXz9cGzs",
+      "title": "LIVE | AUDIO ONLY POH MAHINA SAMAGAM  | S BHUPINDER SINGH JI DE GHAR VIKHEY | 06.DEC.2026 |",
+      "date": null
+    },
     {
       "videoId": "VQM4RBOKAbE",
       "title": "LIVE AUDIO ONLY POH MAHINA SAMAGAM S. NARINDER SINGH JI ATEY BHEN MONIYA JI DE GHAR VIKHEY |05.12.26",
@@ -61,11 +62,6 @@
     {
       "videoId": "90xcmijYz2U",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. GURJEET SINGH AHUJA JI DE GHAR | 26.NOV.2026 || 🔴",
-      "date": null
-    },
-    {
-      "videoId": "UiOOMEZBLss",
-      "title": "LIVE | KIRTAN DARBAR | PRAKASH PURAB GURU NANAK DEV JI || GURUDWARA SANT BHAI JI BABA|| 24.NOV.2026",
       "date": null
     }
   ],
