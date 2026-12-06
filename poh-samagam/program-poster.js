@@ -17,7 +17,10 @@
  };
  const fonts = '"Noto Sans Gurmukhi","Noto Sans Devanagari",Inter,sans-serif';
  const local = {pa:'pa-IN',hi:'hi-IN',en:'en-IN'};
- const sacredHeader = 'ਦੀਨ ਦਇਆਲ ਭਰੋਸੇ ਤੇਰੇ ॥ ਸਭੁ ਪਰਵਾਰੁ ਚੜਾਇਆ ਬੇੜੇ ॥';
+ const sacredHeader = [
+  'ਦੀਨ ਦਇਆਲ ਭਰੋਸੇ ਤੇਰੇ ॥',
+  'ਸਭੁ ਪਰਵਾਰੁ ਚੜਾਇਆ ਬੇੜੇ ॥',
+ ];
  const pamphletCopy = {
   pa:{dedication:'ਧੰਨ ਧੰਨ ਚਾਰ ਸਾਹਿਬਜ਼ਾਦੇ, ਧੰਨ ਧੰਨ ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਅਤੇ ਪੋਹ ਮਹੀਨੇ ਦੇ ਸਮੂਹ ਸ਼ਹੀਦਾਂ ਦੀ ਪਾਵਨ ਪਵਿੱਤਰ ਯਾਦ ਨੂੰ ਸਮਰਪਿਤ।',journey:'ਸਫ਼ਰ-ਏ-ਸ਼ਹਾਦਤ 2026',heading:'ਗੁਰਮਤਿ ਸਮਾਗਮ',prasad:'ਉਪਰੰਤ ਚਾਹ ਜਾਂ ਦੁੱਧ ਅਤੇ ਸੁੱਕੇ ਪ੍ਰਸ਼ਾਦ ਦੀ ਸੇਵਾ ਹੋਵੇਗੀ ਜੀ।',jatha:'ਰਾਮਪੁਰ ਕੀਰਤਨੀ ਜੱਥਾ',contact:'ਸੰਪਰਕ: 9758331313, 9758211313'},
   hi:{dedication:'धन्य धन्य चार साहिबज़ादों, धन्य धन्य माता गुजरी जी और पोह महीने के समस्त शहीदों की पावन पवित्र स्मृति को समर्पित।',journey:'सफ़र-ए-शहादत 2026',heading:'गुरमत समागम',prasad:'उपरांत चाय या दूध और सूखे प्रसाद की सेवा होगी जी।',jatha:'रामपुर कीर्तनी जत्था',contact:'संपर्क: 9758331313, 9758211313'},
@@ -109,7 +112,7 @@
   const t = labels[lang] || labels.pa;
   const copy = pamphletCopy[lang] || pamphletCopy.pa;
   const date = dateText(event.date, lang);
-  const fontSample = [sacredHeader, copy.dedication, copy.journey, copy.heading, title, organizer, address, time, date, copy.prasad, copy.jatha, copy.contact, liveFooter].join(' ');
+  const fontSample = [...sacredHeader, copy.dedication, copy.journey, copy.heading, title, organizer, address, time, date, copy.prasad, copy.jatha, copy.contact, liveFooter].join(' ');
   const fontLoad = document.fonts ? Promise.all([400, 700].flatMap(w =>
    ['Noto Sans Gurmukhi','Noto Sans Devanagari','Inter'].map(f => document.fonts.load(w + ' 38px "' + f + '"', fontSample))
   )).catch(() => {}) : Promise.resolve();
@@ -173,17 +176,14 @@
   ctx.strokeStyle = 'rgba(241, 201, 127, 0.33)';
   ctx.lineWidth = 1;
   ctx.strokeRect(42, 42, WIDTH - 84, HEIGHT - 84);
-  // Gurbani stays in its original Gurmukhi, on one line above all content.
-  // All three source artworks have clear space at the top.
-  let headerPx = 38;
+  let headerPx = 72;
   size(ctx,headerPx,700);
-  while (ctx.measureText(sacredHeader).width > 954 && headerPx > 12) {
+  while (sacredHeader.some(line => ctx.measureText(line).width > 872) && headerPx > 12) {
    size(ctx,--headerPx,700);
   }
-  ctx.fillStyle = '#f5d995';
-  ctx.shadowColor = 'rgba(0,0,0,0.9)';
-  ctx.shadowBlur = 5;
-  ctx.fillText(sacredHeader,WIDTH/2,57,954);
+  ctx.shadowColor = 'rgba(0,0,0,0.95)';
+  ctx.shadowBlur = 10;
+  write(ctx,{rows:sacredHeader,px:headerPx,weight:700},57,'#f5d995');
   ctx.shadowBlur = 0;
   ctx.shadowColor = 'transparent';
   // The forest artwork has open sky above the congregation and room for
@@ -191,7 +191,7 @@
   if (isAmrit) {
    ctx.shadowColor = 'rgba(0,0,0,0.72)';
    ctx.shadowBlur = 6;
-   paintBand(layout(introduction,157,850));
+   paintBand(layout(introduction,250,850));
    ctx.shadowBlur = 0;
    ctx.shadowColor = 'transparent';
    paintBand(layout(details,1300,1858));
