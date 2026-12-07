@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b35">
+<title>ਗੁਪਤ ਦਸਵੰਧ · ਪੋਹ ਸਮਾਗਮ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4ed;color:#15323e;font:16px/1.65 system-ui,"Noto Sans Gurmukhi","Noto Sans Devanagari",sans-serif}
+main{width:min(100% - 28px,480px);margin:24px auto 36px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+nav a{color:inherit;text-decoration:none;font-weight:700}
+select{font:inherit;color:inherit;background:#fffdf5;border:1px solid #ba9557;border-radius:8px;padding:6px 8px}
+.payment{border:1px solid #a58049;border-radius:18px;background:#102b35;color:#fff5df;padding:18px;text-align:center}
+h1{font-size:clamp(24px,6vw,33px);margin:0;color:#f1cf8e}
+.amount{font-size:34px;font-weight:800;margin:0}
+.account,.scan{margin:4px 0 12px}
+.scan{font-size:14px}
+.qr{display:block;width:min(100%,240px);height:auto;margin:12px auto;border-radius:8px}
+.pay{display:block;border-radius:10px;background:#f3cf8a;color:#162b33;font-weight:800;text-decoration:none;padding:12px;margin:8px auto 0;max-width:275px}
+.request{margin-top:20px;padding:16px 18px;border:1px solid #deccb0;border-radius:14px;background:#fffdf5}
+h2{font-size:21px;margin:0 0 8px}
+.request p{margin:0 0 8px}
+.request p:last-child{margin:0}
+</style>
+</head>
+<body>
+<main>
+ <nav><a href="../" data-copy="back">← ਪੋਹ ਸਮਾਗਮ</a><select id="language" aria-label="ਭਾਸ਼ਾ"><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="hi" lang="hi">हिन्दी</option><option value="en" lang="en">English</option></select></nav>
+ <section class="payment" aria-labelledby="heading">
+  <h1 id="heading" data-copy="heading">ਗੁਪਤ ਦਸਵੰਧ</h1>
+  <p class="amount">₹13</p>
+  <p class="account" data-copy="account">ਰਜਿੰਦਰ ਸਿੰਘ · HDFC ਬੈਂਕ</p>
+  <img id="qr" class="qr" width="360" height="360" alt="₹13 ਦੇ ਦਸਵੰਧ ਲਈ UPI QR" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQAAAABSnlx4AAACgUlEQVR4nO2bwY7jMAxDyUX//5e5B4lWAuylgJO1a7XTItO8A6FqZMryUPji8ecbuOmmm2666QfpDwAwrkURYjyhuKFx92ElZ9AfABFLEBFd+koR/Lq7kO5d6Yh3JDIQwaVAgCKASvOnlRxICyQIkBJBOczvK/lZ+nP9hRlegYjspngN+Tq6d6Uz3vI7JURea4S/snwd3bvSkFRh/fezwHV070rfykWskYr364L5hpIz6PDfNtmiQGiYbgFkRr799wyaN+sdAVeuku56atVcR/fWdCySdtkiAJJA2EJUwi+me0M6Ezc6eZsSwpkNytWm68kMOvdPBBvurCKZ2LlmvqHkIFog03YrkpkQR9DhPZTVdG9LSyApgC7iUUGUvaa3EFfTvSvNTG5IEAVIFOhaQiCaotV070e7v4yKkS9f+uP4oPvLeXR4E9HlQxrfQFx2fs+h7QerpeRlzpP36c2rdXTvStd+rFtK0Tuxw5yg18tZdEYZHuJ4lMbsfMp/d35Po0U7EHu/MU9LX66XlJxBexgfe4GCl8fofBjt0CtKDqFFEMrxDgCQnvKkK39Lya/TLt05s/S8IW0hvFB2PZlM+4BPWECR8rA+es72J1NpeYoTXU+muyBKHH8D6+nelJbXzIg18yfWS1fzV5QcQldUWT1lBRw5UFtO93b0bT7PsfEK5GkUVu4/rOQM+nY+tg7KZrTDKcq7WAvp3pW+n4/1spmbsRcv2PV7Kk16ejnGaNHiE6SPKC+oe3dalzT3l4CaJi+re09amdLj0Ld82IovK/lZ+nY+1vvfGv9Houwxu55Moqt3tMn2CR8Nf5hbKw8rOYO+n4/9n0qabrrpppv+5vEX6yhUqh5F1YcAAAAASUVORK5CYII=">
+  <p class="scan" data-copy="scan">QR ਸਕੈਨ ਕਰੋ ਜਾਂ UPI ਐਪ ਖੋਲ੍ਹਣ ਲਈ ਹੇਠਾਂ ਦਿੱਤਾ ਬਟਨ ਦਬਾਓ।</p>
+  <a class="pay" href="upi://pay?pa=gnsl.khalsa-1%40okhdfcbank&amp;pn=RAJINDER%20SINGH&amp;am=13&amp;cu=INR" data-copy="pay">UPI ਨਾਲ ₹13 ਭੇਟ ਕਰੋ</a>
+ </section>
+ <section class="request" aria-labelledby="request-heading">
+  <h2 id="request-heading" data-copy="title">ਸੰਗਤ ਜੀ ਨੂੰ ਨਿਮਰ ਬੇਨਤੀ</h2>
+  <p data-copy="request">ਪੋਹ ਸਮਾਗਮ ਐਪ ਬਣਾਉਣ, ਇਸ ਨੂੰ ਨਿਯਮਿਤ ਚਾਲੂ ਰੱਖਣ ਦੇ ਮਹੀਨਾਵਾਰ ਖ਼ਰਚੇ ਪੂਰੇ ਕਰਨ ਅਤੇ ਇਸ ਨੂੰ Google Play Store ’ਤੇ ਪਾਉਣ ਲਈ ਮਾਇਆ ਦੀ ਲੋੜ ਹੈ ਜੀ। ਜੇ ਆਪ ਜੀ ਇਸ ਸੇਵਾ ਵਿੱਚ ਸਹਿਯੋਗ ਦੇਣਾ ਚਾਹੁੰਦੇ ਹੋ ਤਾਂ ਆਪਣੀ ਇੱਛਾ ਨਾਲ ₹13 ਦਸਵੰਧ ਵਜੋਂ ਭੇਟ ਕਰ ਸਕਦੇ ਹੋ ਜੀ।</p>
+  <p data-copy="thanks">ਸਮੂਹ ਸੰਗਤ ਦਾ ਧੰਨਵਾਦ ਜੀ।</p>
+ </section>
+</main>
+<script>
+const copy={"pa":{"back":"← ਪੋਹ ਸਮਾਗਮ","language":"ਭਾਸ਼ਾ","heading":"ਗੁਪਤ ਦਸਵੰਧ","qr":"₹13 ਦੇ ਦਸਵੰਧ ਲਈ UPI QR","pay":"UPI ਨਾਲ ₹13 ਭੇਟ ਕਰੋ","account":"ਰਜਿੰਦਰ ਸਿੰਘ · HDFC ਬੈਂਕ","scan":"QR ਸਕੈਨ ਕਰੋ ਜਾਂ UPI ਐਪ ਖੋਲ੍ਹਣ ਲਈ ਹੇਠਾਂ ਦਿੱਤਾ ਬਟਨ ਦਬਾਓ।","title":"ਸੰਗਤ ਜੀ ਨੂੰ ਨਿਮਰ ਬੇਨਤੀ","request":"ਪੋਹ ਸਮਾਗਮ ਐਪ ਬਣਾਉਣ, ਇਸ ਨੂੰ ਨਿਯਮਿਤ ਚਾਲੂ ਰੱਖਣ ਦੇ ਮਹੀਨਾਵਾਰ ਖ਼ਰਚੇ ਪੂਰੇ ਕਰਨ ਅਤੇ ਇਸ ਨੂੰ Google Play Store ’ਤੇ ਪਾਉਣ ਲਈ ਮਾਇਆ ਦੀ ਲੋੜ ਹੈ ਜੀ। ਜੇ ਆਪ ਜੀ ਇਸ ਸੇਵਾ ਵਿੱਚ ਸਹਿਯੋਗ ਦੇਣਾ ਚਾਹੁੰਦੇ ਹੋ ਤਾਂ ਆਪਣੀ ਇੱਛਾ ਨਾਲ ₹13 ਦਸਵੰਧ ਵਜੋਂ ਭੇਟ ਕਰ ਸਕਦੇ ਹੋ ਜੀ।","thanks":"ਸਮੂਹ ਸੰਗਤ ਦਾ ਧੰਨਵਾਦ ਜੀ।"},"hi":{"back":"← पोह समागम","language":"भाषा","heading":"गुप्त दसवंध","qr":"₹13 दसवंध के लिए UPI QR","pay":"UPI से ₹13 भेंट करें","account":"रजिंदर सिंह · HDFC बैंक","scan":"QR स्कैन करें या UPI ऐप खोलने के लिए नीचे दिया बटन दबाएँ।","title":"संगत जी से विनम्र विनती","request":"पोह समागम ऐप बनाने, उसे नियमित रूप से चालू रखने के मासिक खर्च पूरे करने और उसे Google Play Store पर प्रकाशित करने के लिए माया की आवश्यकता है जी। यदि आप इस सेवा में सहयोग देना चाहते हैं, तो अपनी इच्छा से ₹13 दसवंध के रूप में भेंट कर सकते हैं।","thanks":"समस्त संगत का धन्यवाद जी।"},"en":{"back":"← Poh Samagam","language":"Language","heading":"Dasvandh","qr":"UPI QR for ₹13 Dasvandh","pay":"Offer ₹13 via UPI","account":"Rajinder Singh · HDFC Bank","scan":"Scan the QR code or tap below to open your UPI app.","title":"A humble request to the Sangat","request":"Your support helps cover the cost of developing the Poh Samagam app, keeping it running each month, and publishing it on the Google Play Store. If you would like to support this seva, you can offer ₹13 as Dasvandh.","thanks":"Thank you to the entire Sangat."}};
+const select=document.getElementById('language');
+function showLanguage(lang){
+ const labels=copy[lang];
+ document.documentElement.lang=lang;
+ document.title=labels.heading+' · '+labels.back.slice(2);
+ document.querySelectorAll('[data-copy]').forEach(el=>{el.textContent=labels[el.dataset.copy]});
+ document.getElementById('qr').alt=labels.qr;
+ select.setAttribute('aria-label',labels.language);
+}
+try{
+ const saved=localStorage.getItem('poh-lang');
+ if(Object.hasOwn(copy,saved))select.value=saved;
+}catch{}
+showLanguage(select.value);
+select.addEventListener('change',()=>{
+ showLanguage(select.value);
+ try{localStorage.setItem('poh-lang',select.value)}catch{}
+});
+</script>
+</body>
+</html>
