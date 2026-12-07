@@ -754,6 +754,13 @@ window.POH_PROGRAM_CLOCK = (() => {
     if (!Number.isFinite(end)) return startOfDay + day;
     return startOfDay + end * 60000 + (end < start || /next\s+day/i.test(program.timeNote || '') && !program.endTime ? day : 0);
   }
+  function upcomingUntil(program) {
+    const start = clockTime(program.time);
+    return Number.isFinite(start) ? midnight(program.date) + start * 60000 : endsAt(program);
+  }
+  function isUpcoming(program, now = Date.now()) {
+    return upcomingUntil(program) > now;
+  }
   function isActive(program, now = Date.now()) {
     return endsAt(program) > now;
   }
@@ -761,5 +768,5 @@ window.POH_PROGRAM_CLOCK = (() => {
     if (!program.endTime) return program.timeNote || program.time;
     return [program.time, program.endTime].filter(Boolean).join('–');
   }
-  return {endsAt, isActive, timeLabel};
+  return {endsAt, upcomingUntil, isUpcoming, isActive, timeLabel};
 })();
