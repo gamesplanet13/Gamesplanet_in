@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-07T17:35:58.224611Z",
+  "checkedAt": "2026-12-07T17:39:06.114397Z",
   "live": {
     "videoId": "MNPg61SP2aI",
     "title": "Akaal Ji Sahai Tv is live",
@@ -8,6 +8,11 @@
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "bW-07c7l2mM",
+      "title": "🔴LIVE | PRAKASH PURAB GURU NANAK DEV JI || G. BUDDA DAL , GAGAN, MORADABAD || 07.12.2026 || 🔴",
+      "date": null
+    },
     {
       "videoId": "g9A2XZu14w0",
       "title": "Akaal Ji Sahai Tv is live",
@@ -62,11 +67,6 @@
       "videoId": "jh_Br__uzgg",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. JAIDEEP SINGH JI DE GHAR VIKHEY | 28.NOV.2026 || 🔴",
       "date": "2026-11-28T15:29:41Z"
-    },
-    {
-      "videoId": "OmsLNsZgBQg",
-      "title": "🔴LIVE || SHAHEEDI PURAB | SHRI GURU TEG BHADUR SAHIB JI || G. SANT BHAI JI BABA || 27-11-2026 🔴",
-      "date": null
     }
   ],
   "status": "ok"
