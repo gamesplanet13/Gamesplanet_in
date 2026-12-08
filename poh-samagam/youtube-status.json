@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-12-08T17:53:15.869606Z",
-  "live": {
-    "videoId": "9zo5z6mZPpw",
-    "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. TARANJEET SINGH JI  DE GHAR | 08.DEC.2026 || 🔴",
-    "date": null
-  },
+  "checkedAt": "2026-12-08T17:58:24.072862Z",
+  "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "9zo5z6mZPpw",
+      "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. TARANJEET SINGH JI  DE GHAR | 08.DEC.2026 || 🔴",
+      "date": null
+    },
     {
       "videoId": "MNPg61SP2aI",
       "title": "Akaal Ji Sahai Tv is live",
@@ -61,11 +62,6 @@
     {
       "videoId": "FFjCWV8UVwE",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. JASMEET SINGH RUBAL VEERJI DE GHAR | 29.NOV.2026 || 🔴",
-      "date": null
-    },
-    {
-      "videoId": "L11M4MsToDE",
-      "title": "🔴LIVE | PRAKASH PURAB GURU NANAK DEV JI || GURUDWARA SIKH SANGAT ( MORADABAD )  || 29.NOV.2026 || 🔴",
       "date": null
     }
   ],
