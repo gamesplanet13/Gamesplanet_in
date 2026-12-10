@@ -1,9 +1,14 @@
 {
-  "checkedAt": "2026-12-10T04:40:36.584988Z",
+  "checkedAt": "2026-12-10T20:17:07.358260Z",
   "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "dNkPXmQg5uU",
+      "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | ASHA AUNTY , S. TEJVEER SINGH JI DE GHAR | 10.DEC.2026 ||",
+      "date": null
+    },
     {
       "videoId": "FUPo8yNUw_c",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. GURBACHAN SINGH JI PARDESI JI DE GHAR | 09.DEC.2026 ||",
@@ -57,11 +62,6 @@
     {
       "videoId": "rEDmMZwvkmY",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. MANNU VEERJI DE GHAR | 01.DEC.2026 ||",
-      "date": null
-    },
-    {
-      "videoId": "Ww5mqwxp0sc",
-      "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. BALJEET SINGH ( BABLU ) VEERJI DE GHAR | 30.NOV.2026 ||",
       "date": null
     }
   ],
