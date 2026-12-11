@@ -31,7 +31,7 @@
  const liveFooter = 'AKAAL JI SAHAI TV LIVE · YouTube';
  const artwork = new Map();
  function posterDesign(plate, gurdwara) {
-  return theme[plate] || theme[gurdwara ? 'gurdwara' : 'home'];
+  return theme[plate === 'rain-sabai' ? (gurdwara ? 'gurdwara' : 'home') : plate] || theme[gurdwara ? 'gurdwara' : 'home'];
  }
  function artworkFor(plate, gurdwara) {
   const {file, position} = posterDesign(plate, gurdwara);
