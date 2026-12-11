@@ -635,7 +635,7 @@ if (new URLSearchParams(location.search).get('control') === '1') document.docume
 <script src="./ticker.js?v=20261207-start-time" defer></script>
 <script src="./youtube-player.js?v=20261128-latest-replay" defer></script>
 <script src="./engagement.js?v=20261126-app-subscribe" defer></script>
-<script src="./program-poster.js?v=20261206-large-gurbani" defer></script>
+<script src="./program-poster.js?v=20261212-event-art" defer></script>
 <script type="module">
 import { connectRadioControls } from './radio-broadcast.mjs';
 import { watchRadio } from './radio-listener.mjs';
@@ -686,6 +686,11 @@ function appendOrganizer(container,event){
  const organizer=translated(event,'organizerLine');
  if(organizer)container.append(node('div','meta program-organizer',organizer));
 }
+function posterPlate(event,plate){
+ if(plate==='amrit-vela' && isGurdwaraProgram(event) &&
+   [event.titleEn,event.titlePa,event.titleHi,event.addressEn].some(value=>/kalgi\s*dhar|ਕਲਗੀ\s*ਧਰ|कलगी\s*धर/i.test(value||'')))return 'kalgidhar-sahib';
+ return plate;
+}
 function setProgramBackground(container,event,plate){
  if(!event||event.noProgram){
   delete container.dataset.plateArt;
@@ -694,11 +699,14 @@ function setProgramBackground(container,event,plate){
  }
  const scene=plate==='amrit-vela'?'amrit':isGurdwaraProgram(event)?'gurdwara':'home';
  container.dataset.plateArt=scene;
- container.style.setProperty('--plate-art','url("./assets/poh-plate-'+scene+'-wide.webp")');
+ const art=posterPlate(event,plate);
+ const special=art==='rain-sabai'||art==='kalgidhar-sahib';
+ const url=special?'https://gamesplanet13.github.io/gurbanisearch/assets/poh/'+art+'.webp':'./assets/poh-plate-'+scene+'-wide.webp';
+ container.style.setProperty('--plate-art','url("'+url+'")');
 }
 function programPoster(event,plate){
  if(event.noProgram||!window.PohPoster)return null;
- return window.PohPoster.button(event,{lang,plate,title:programHeading(event),organizer:translated(event,'organizerLine'),address:venueFor(event),
+ return window.PohPoster.button(event,{lang,plate:posterPlate(event,plate),title:programHeading(event),organizer:translated(event,'organizerLine'),address:venueFor(event),
   time:programClock.timeLabel(event),occasion:translated(event,'occasion'),gurdwara:isGurdwaraProgram(event)});
 }
 function programPlate(event){
