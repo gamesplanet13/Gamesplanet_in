@@ -8,6 +8,8 @@
  const theme = {
   'amrit-vela': { file:'poh-poster-amrit.webp', position:'57%', ink:'#d8efff', accent:'#edcc87' },
   'gurdwara': { file:'poh-poster-gurdwara.webp', position:'37%', ink:'#fff5df', accent:'#efcb81' },
+  'rain-sabai': { file:'https://gamesplanet13.github.io/gurbanisearch/assets/poh/rain-sabai.webp', position:'50%', ink:'#fff5df', accent:'#efcb81' },
+  'kalgidhar-sahib': { file:'https://gamesplanet13.github.io/gurbanisearch/assets/poh/kalgidhar-sahib.webp', position:'50%', ink:'#fff5df', accent:'#efcb81' },
   'home': { file:'poh-poster-home.webp', position:'38%', ink:'#fff5e9', accent:'#efc483' },
  };
  const labels = {
@@ -29,11 +31,11 @@
  const liveFooter = 'AKAAL JI SAHAI TV LIVE · YouTube';
  const artwork = new Map();
  function posterDesign(plate, gurdwara) {
-  return theme[plate === 'amrit-vela' ? 'amrit-vela' : gurdwara ? 'gurdwara' : 'home'];
+  return theme[plate] || theme[gurdwara ? 'gurdwara' : 'home'];
  }
  function artworkFor(plate, gurdwara) {
   const {file, position} = posterDesign(plate, gurdwara);
-  return {file:new URL('assets/' + file + '?v=venue-20261129', posterRoot).href, position};
+  return {file:new URL(file.startsWith('https://') ? file : 'assets/' + file + '?v=venue-20261129', posterRoot).href, position};
  }
  function image(file) {
   if (artwork.has(file)) return artwork.get(file);
@@ -44,6 +46,7 @@
     artwork.delete(file);
     reject(new Error('Poster artwork could not be loaded'));
    };
+   if (new URL(file).origin !== location.origin) img.crossOrigin = 'anonymous';
    img.src = file;
   });
   artwork.set(file, pending);
@@ -131,7 +134,7 @@
   const introduction = [
    [copy.dedication,35,500,design.ink,9],
    [copy.journey,57,700,design.accent,4],
-   [copy.heading,66,700,design.accent,8],
+   [['rain-sabai','amrit-vela','kalgidhar-sahib'].includes(plate) ? clean(options.occasion) || copy.heading : copy.heading,66,700,design.accent,8],
    [date,60,700,design.ink,4],
    [time,56,700,design.ink,12],
   ];
