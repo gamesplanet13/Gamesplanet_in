@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-12-13T08:47:40.425632Z",
-  "live": {
-    "videoId": "uM_-0P87ZGo",
-    "title": "Rampur Nagar Kirtan Live",
-    "date": null
-  },
+  "checkedAt": "2026-12-13T08:51:48.134481Z",
+  "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "uM_-0P87ZGo",
+      "title": "Rampur Nagar Kirtan Live",
+      "date": null
+    },
     {
       "videoId": "dNkPXmQg5uU",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | ASHA AUNTY , S. TEJVEER SINGH JI DE GHAR | 10.DEC.2026 ||",
@@ -61,11 +62,6 @@
     {
       "videoId": "P60kKQoI-Po",
       "title": "LIVE | AUDIO ONLY  POH MAHINA SAMAGAM  S. AMARDEEP SINGH JI WALLO G. GURU NANAK DARBAR 02.DEC.2026 |",
-      "date": null
-    },
-    {
-      "videoId": "rEDmMZwvkmY",
-      "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. MANNU VEERJI DE GHAR | 01.DEC.2026 ||",
       "date": null
     }
   ],
