@@ -142,6 +142,7 @@
    [title,isAmrit ? 60 : 53,700,design.accent,4],
    [clean(organizer) === clean(title) ? '' : organizer,50,700,design.ink,4],
    [address,35,400,design.ink,10],
+   ...(Array.isArray(options.agenda) ? options.agenda.map(line => [line,38,700,design.ink,5]) : []),
    [copy.prasad,35,500,design.ink,12],
    [copy.jatha,42,700,design.accent,4],
    [copy.contact,31,500,design.ink,4],
