@@ -1,9 +1,14 @@
 {
-  "checkedAt": "2026-12-13T23:15:50.250081Z",
+  "checkedAt": "2026-12-14T10:50:30.768552Z",
   "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "qV5eXVoA0oQ",
+      "title": "🔴351 SALA SHAHEEDI DIWAS | DHAN SHRI GURU TEG BHADUR SAHIB JI | G. SANT BHAI JI BABA | 14.DEC.2026🔴",
+      "date": null
+    },
     {
       "videoId": "uM_-0P87ZGo",
       "title": "Rampur Nagar Kirtan Live",
@@ -57,11 +62,6 @@
     {
       "videoId": "eVUlbNuSjKg",
       "title": "LIVE | AUDIO ONLY POH MAHINA SAMAGAM  | ROKY VEERJI ATEY SHERU VEERJI DE GHAR VIKHEY | 03.DEC.2026 |",
-      "date": null
-    },
-    {
-      "videoId": "P60kKQoI-Po",
-      "title": "LIVE | AUDIO ONLY  POH MAHINA SAMAGAM  S. AMARDEEP SINGH JI WALLO G. GURU NANAK DARBAR 02.DEC.2026 |",
       "date": null
     }
   ],
