@@ -2,7 +2,7 @@
 if(!window.GPSharedCatalog&&location.hostname==='gamesplanet13.github.io'){
  await new Promise(resolve=>{
   const script=document.createElement('script');
-  script.src='https://gamesplanet13.github.io/arcade-accessories-/category-data.js?v=20261215-mini-weight';
+  script.src='https://gamesplanet13.github.io/arcade-accessories-/category-data.js?v=20261215-batocera-parts';
   const timeout=setTimeout(resolve,3500);
   const done=()=>{clearTimeout(timeout);resolve();};
   script.addEventListener('load',done,{once:true});
@@ -11,6 +11,15 @@ if(!window.GPSharedCatalog&&location.hostname==='gamesplanet13.github.io'){
  });
 }
 if(window.GPSharedCatalog)window.GP_CATALOG=window.GPSharedCatalog.forGames();
+const gpBatoceraPack=(window.GP_CATALOG||[]).find(p=>p.id==='386c365859e7');
+if(gpBatoceraPack&&window.GPCPU){
+ const {usb,usbGames}=window.GPCPU.parts;
+ gpBatoceraPack.price=usb.price+usbGames.price;
+ gpBatoceraPack.features=['64GB USB 3.0 pendrive · ₹930','Batocera software · ₹500'];
+ const breakdown='64GB USB 3.0 pendrive ₹930 + Batocera software ₹500.';
+ gpBatoceraPack.description=breakdown;
+ gpBatoceraPack.fullDescription=breakdown;
+}
 const gpBrandImage=document.querySelector('.store-header .brand img');
 if(gpBrandImage)gpBrandImage.src='https://gamesplanet13.github.io/Gamesplanet_in/assets/gp-approved-logo.svg';
 const editionStyle=document.createElement('style');
