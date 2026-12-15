@@ -11,6 +11,8 @@ if(!window.GPSharedCatalog&&location.hostname==='gamesplanet13.github.io'){
  });
 }
 if(window.GPSharedCatalog)window.GP_CATALOG=window.GPSharedCatalog.forGames();
+const gpBrandImage=document.querySelector('.store-header .brand img');
+if(gpBrandImage)gpBrandImage.src='https://gamesplanet13.github.io/Gamesplanet_in/assets/gp-approved-logo.svg';
 const editionStyle=document.createElement('style');
 editionStyle.textContent='.gp-row-photo:has(.gp-edition-cover){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center;gap:4px}.gp-row-photo .gp-edition-cover{object-fit:contain;width:100%;height:auto}.gp-edition-gallery{display:flex;align-items:center;gap:10px}.gp-edition-gallery .product-main-image{width:68%}.gp-edition-gallery .gp-edition-cover{width:27%;height:auto;object-fit:contain}';
 document.head.append(editionStyle);
