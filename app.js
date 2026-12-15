@@ -262,11 +262,11 @@ function arcadeConfiguration(p, variant, tv, drive) {
  return rows;
 }
 
-function renderArcadeConfigurator(grid, initialBoxId) {
+function renderArcadeConfigurator(grid, initialBoxId, savedSelection) {
  const boxes = products.filter(p => p.arcadeType && p.systemModes && allowed(p) && variants(p).length);
  const options = (entries, selected) => entries.map(([value, name]) =>
   `<option value="${esc(value)}"${value === selected ? ' selected' : ''}>${esc(name)}</option>`).join('');
- const initial = boxes.find(p => p.id === initialBoxId) || boxes[0];
+ const initial = boxes.find(p => p.id === (savedSelection?.arcadeBoxChoice || initialBoxId)) || boxes[0];
  if (!initial) {
   grid.innerHTML = '<p>No arcade boxes are currently available.</p>';
   return;
@@ -371,10 +371,21 @@ function renderArcadeConfigurator(grid, initialBoxId) {
   status.textContent = qty + (qty === 1 ? ' setup added to cart.' : ' setups added to cart.');
  });
  updateBox();
+ if(savedSelection){
+  for(const el of [system,cpu,storage,tvSelect,quantityInput]){
+   const value=savedSelection[el.id];
+   if(value!=null&&(!el.options||Array.from(el.options).some(option=>option.value===value)))el.value=value;
+  }
+  updateSummary();
+ }
 }
 
 function renderShop(onlySaved=location.hash==='#wishlist'){
  const arcade = category === 'arcade-box' && !onlySaved;
+ const shopGrid=$('shopGrid');
+ const savedArcadeSelection=arcade&&shopGrid.dataset.arcadeRoute===location.hash&&$('arcadeBoxChoice')
+  ? Object.fromEntries(Array.from(shopGrid.querySelectorAll('.arcade-config-choices select,.arcade-config-choices input'),el=>[el.id,el.value])) : undefined;
+ shopGrid.dataset.arcadeRoute=arcade?location.hash:'';
  $('shopView').classList.toggle('arcade-config-shop', arcade);
  const mobileCategory=$('mobileCategorySelect');
  if(mobileCategory){if(!mobileCategory.options.length)mobileCategory.innerHTML=categories.map(([id,n])=>`<option value="${esc(id)}">${esc(n)}</option>`).join('');mobileCategory.value=category;}
@@ -388,7 +399,7 @@ function renderShop(onlySaved=location.hash==='#wishlist'){
   $('shopTitle').textContent='Build your Arcade Box';
   $('resultCount').textContent='';
   $('loadMore').hidden=true;
-  renderArcadeConfigurator($('shopGrid'),location.hash.split('/')[2]);
+  renderArcadeConfigurator(shopGrid,location.hash.split('/')[2],savedArcadeSelection);
  }
 }
 const tools=[['invoice1','Invoice workspace','Create and manage your existing invoices.'],['lablemaker','Shipping label maker','Prepare delivery labels using your existing tool.'],['delhiveryordermaker','Delhivery order maker','Open your delivery order workflow.'],['Dispatch','Dispatch workspace','Open dispatch processing.'],['ServiceReceipt','Service receipt','Prepare a service receipt.'],['msgtoorder','Message to order','Open your existing message-to-order tool.'],['ocrdtdc','DTDC OCR tool','Open your existing courier OCR utility.'],['Calco','Price calculator','Calculate product and order amounts.'],['Imageconverter','Image converter','Open your image conversion utility.'],['lablecombiner','Label combiner','Combine your shipping labels.'],['registerw','Registration workspace','Open your registration tool.'],['Deliveryinfo','Delivery information','Open the delivery details form.']];
