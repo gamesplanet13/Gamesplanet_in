@@ -80,7 +80,21 @@ const readyCpuProducts=(window.GP_SETUP_DATA?.cpu||[]).flatMap(d=>{
   }];
  }catch(err){return [];}
 });
-const products=[...(window.GP_CATALOG||[]),...readyCpuProducts].filter(p=>allowed(p));const byId=new Map(products.map(p=>[p.id,p]));for(const p of products)for(const id of p.aliases||[])byId.set(id,p);
+const catalog=window.GP_CATALOG||[];
+const fullArcade=catalog.find(p=>p.arcadeType==='full'&&p.includedTV);
+const fullArcadeTV=fullArcade&&window.GPCPU?.displays[fullArcade.includedTV.size];
+const fullArcadeWithoutTV=fullArcadeTV?{
+ ...fullArcade,
+ id:'gp-arcade-full-no-tv',
+ name:'Full-Size Arcade Box — Without TV',
+ price:fullArcade.price-fullArcadeTV.price,
+ variantPrices:Object.fromEntries(Object.entries(fullArcade.variantPrices).map(([name,price])=>[name,price-fullArcadeTV.price])),
+ excludedIncludedTV:true,
+ includedTV:null, tvOptions:[], aliases:[], pagePath:undefined, legacyPages:[],
+ weight:fullArcade.weight-fullArcadeTV.weight,
+ shipping:{...fullArcade.shipping,weight:fullArcade.shipping.weight-fullArcadeTV.weight}
+}:null;
+const products=[...catalog,...(fullArcadeWithoutTV?[fullArcadeWithoutTV]:[]),...readyCpuProducts].filter(p=>allowed(p));const byId=new Map(products.map(p=>[p.id,p]));for(const p of products)for(const id of p.aliases||[])byId.set(id,p);
 
 const PROMO_M88_ID='e56d6e74fdcc';
 function isM88(p){return p?.id===PROMO_M88_ID||/\bM88\b/i.test(p?.name||'')}
@@ -267,7 +281,7 @@ function arcadeConfiguration(p, variant, tv, drive) {
 }
 
 function renderArcadeConfigurator(grid, initialBoxId, savedSelection) {
- const boxes = products.filter(p => p.arcadeType && p.systemModes && allowed(p) && variants(p).length);
+ const boxes = ['mini','counter','full'].flatMap(type => products.filter(p => p.arcadeType===type && p.systemModes && allowed(p) && variants(p).length));
  const options = (entries, selected) => entries.map(([value, name]) =>
   `<option value="${esc(value)}"${value === selected ? ' selected' : ''}>${esc(name)}</option>`).join('');
  const initial = boxes.find(p => p.id === (savedSelection?.arcadeBoxChoice || initialBoxId)) || boxes[0];
@@ -372,6 +386,7 @@ function renderArcadeConfigurator(grid, initialBoxId, savedSelection) {
   $('arcadeBoxPreview').innerHTML = `<img src="${esc(p.images[0])}" alt="${esc(p.name)}">
    <div><strong>${esc(p.name)}</strong><p>${esc(p.dimensions.join(' × '))} cm · ${p.weight / 1000} kg${p.shipping?.packingWeight ? ' without packing' : ''}</p>
    ${p.shipping?.packingWeight ? '<p>Estimated packed cabinet weight: ' + (p.weight + p.shipping.packingWeight) / 1000 + ' kg, including ' + p.shipping.packingWeight / 1000 + ' kg of packing.</p>' : ''}
+   ${p.excludedIncludedTV ? '<p>TV shown in the sample photo is sold separately.</p>' : ''}
    <p><a href="https://wa.me/917983624797" target="_blank" rel="noopener">Discuss custom colour and artwork on WhatsApp</a></p></div>`;
   status.textContent = '';
   updateSummary();

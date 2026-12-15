@@ -50,14 +50,16 @@ function calculate(data,type,state){if(type==='cpu'&&state.buildVersion===2)retu
 if(type==='cpu'){const c=data.cpu.find(x=>x.id===state.cpu);if(!c)throw Error('Choose a CPU version');items.push(item(c.name,c.spec,c.price));const cable=root.GPCPU.parts[(state.hdmi||'1.5')==='2.2'?'hdmi22':'hdmi15'];items.push(item(cable.name,'Required HDMI cable',cable.price))}
 if(type==='arcade'){
  const a=data.arcade.find(x=>x.id===state.box);if(!a)throw Error('Choose a box');const mode=state.system||'base';
+ const fullTV=a.id==='full'?root.GPCPU.displays[a.includedTV||'32']:null;
+ const excludedTVPrice=state.excludeIncludedTV?(fullTV?.price||0):0;
  const cpuMatch=/^cpu-([1-6])$/.exec(mode);
  if(cpuMatch){
   const cpuState={...root.GPCPU.preset(cpuMatch[1]),hdmi:state.hdmi||'1.5'},cpu=root.GPCPU.calculate(cpuState);
-  items.push(item(a.name,'Prepared arcade box • CPU gaming system listed separately'+(a.id==='full'?' • TV included':''),a.base));
+  items.push(item(a.name,'Prepared arcade box • CPU gaming system listed separately'+(fullTV&&!state.excludeIncludedTV?' • TV included':''),a.base-excludedTVPrice));
   items.push(...cpu.items.map(x=>({...x,arcadeCpuVersion:cpuMatch[1]})));
  }else{
   if(!['base','gamebox','ps2'].includes(mode))throw Error('Choose a system');
-  items.push(item(a.name,mode==='base'?'Without game system':mode==='gamebox'?'GameBox with connectors':'PS2 gaming system',a[mode]));
+  items.push(item(a.name,mode==='base'?'Without game system':mode==='gamebox'?'GameBox with connectors':'PS2 gaming system',a[mode]-excludedTVPrice));
  }
 }
 if(type==='arcade'){
@@ -66,7 +68,7 @@ if(type==='arcade'){
  if(state.box!=='full'&&selectedTV!=='none'){
   const tv=root.GPCPU.displays[selectedTV];items.push({...item(tv.name,'Optional arcade TV • 1 Year Warranty',tv.price),unitWeight:tv.weight,lineWeight:tv.weight,dimensions:tv.dimensions,image:tv.image});
  }
- if(state.box==='full')items[0].variant+=' • 32 Inch TV included • 1 Year Warranty';
+ if(state.box==='full'&&!state.excludeIncludedTV)items[0].variant+=' • 32 Inch TV included • 1 Year Warranty';
 }
 if(type==='ps2'){
  if(state.ps2Mode==='set'){
