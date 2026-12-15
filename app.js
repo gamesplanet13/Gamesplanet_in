@@ -289,7 +289,10 @@ function renderArcadeConfigurator(grid, initialBoxId) {
  const tvSelect = $('arcadeTvChoice');
  const storage = $('arcadeStorageChoice');
  const usb = byId.get('386c365859e7');
- if(usb && allowed(usb))storage.innerHTML += options([[usb.id, usb.name + ' · ' + money(usb.price)]]);
+ if(usb && allowed(usb)){
+  const {usb: pendrive, usbGames: software} = window.GPCPU.parts;
+  storage.innerHTML += options([[usb.id, pendrive.name + ' ' + money(pendrive.price) + ' + Software ' + money(software.price)]]);
+ }
  const quantityInput = $('arcadeSetupQuantity');
  const status = $('arcadeCartStatus');
  const activeBox = () => byId.get(box.value);
