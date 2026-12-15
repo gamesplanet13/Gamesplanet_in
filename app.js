@@ -2,7 +2,7 @@
 if(!window.GPSharedCatalog&&location.hostname==='gamesplanet13.github.io'){
  await new Promise(resolve=>{
   const script=document.createElement('script');
-  script.src='https://gamesplanet13.github.io/arcade-accessories-/category-data.js?v=20261123-catalog-routing-photos';
+  script.src='https://gamesplanet13.github.io/arcade-accessories-/category-data.js?v=20261215-mini-weight';
   const timeout=setTimeout(resolve,3500);
   const done=()=>{clearTimeout(timeout);resolve();};
   script.addEventListener('load',done,{once:true});
@@ -217,7 +217,7 @@ function arcadeBoxUrl(p) { return '#shop/arcade-box' + (p ? '/' + p.id : ''); }
 const arcadeSummaryImage = path => /^https?:/.test(path || '')
  ? path : 'https://gamesplanet13.github.io/arcade-accessories-/' + (path || 'images/product-pending.svg');
 
-function arcadeConfiguration(p, variant, tv) {
+function arcadeConfiguration(p, variant, tv, drive) {
  const mode = p.systemModes[variant];
  const parts = window.GPCPU.parts;
  const rows = [{name: p.name, detail: 'Prepared arcade cabinet', image: p.images[0], price: p.price}];
@@ -238,14 +238,14 @@ function arcadeConfiguration(p, variant, tv) {
  if (mode.startsWith('cpu-')) {
   const version = Number(mode.slice(4));
   const preset = window.GPCPU.preset(version);
-  const usb = version === 1 || version === 3;
   const cable = parts.hdmi15;
   rows.push({name: 'CPU Box – Version ' + version, price: systemPrice - cable.price,
    image: parts.cabinetSmps.image, detail: 'CPU bundle'});
   const includedKeys = [preset.board, preset.processor, preset.ram, 'fan', 'cabinetSmps',
-   ...(preset.gpu ? ['gpu'] : []), ...(usb ? ['usb', 'usbGames'] : ['ssd', 'ssdGames']), 'assemble'];
+   ...(preset.gpu ? ['gpu'] : []), 'assemble'];
   includedKeys.forEach(key => include(parts[key]));
   rows.push({...cable, detail: 'Required HDMI cable'});
+  if(drive)rows.push({name:drive.name, price:drive.price, image:drive.images[0], detail:'Optional storage with games'});
  }
  if (p.includedTV) {
   include(window.GPCPU.displays[p.includedTV.size], 'Included with the Full-Size cabinet');
@@ -269,6 +269,7 @@ function renderArcadeConfigurator(grid, initialBoxId) {
    <label>Choose your arcade box<select id="arcadeBoxChoice">${options(boxes.map(p => [p.id, p.name + ' · From ' + money(p.price)]), initial.id)}</select></label>
    <label>Choose your game device<select id="arcadeSystemChoice"></select></label>
    <label id="arcadeCpuField" hidden>CPU configuration<select id="arcadeCpuChoice"></select></label>
+   <label id="arcadeStorageField" hidden>CPU storage<select id="arcadeStorageChoice"><option value="">Without storage</option></select></label>
    <label id="arcadeTvField" hidden>TV<select id="arcadeTvChoice"></select></label>
    <label>Number of setups<input id="arcadeSetupQuantity" type="number" value="1" min="1" step="1" max="999"></label>
   </div>
@@ -288,6 +289,9 @@ function renderArcadeConfigurator(grid, initialBoxId) {
  const system = $('arcadeSystemChoice');
  const cpu = $('arcadeCpuChoice');
  const tvSelect = $('arcadeTvChoice');
+ const storage = $('arcadeStorageChoice');
+ const usb = byId.get('386c365859e7');
+ if(usb && allowed(usb))storage.innerHTML += options([[usb.id, usb.name + ' · ' + money(usb.price)]]);
  const quantityInput = $('arcadeSetupQuantity');
  const status = $('arcadeCartStatus');
  const activeBox = () => byId.get(box.value);
@@ -295,16 +299,18 @@ function renderArcadeConfigurator(grid, initialBoxId) {
   variants(activeBox()).find(v => activeBox().systemModes[v] === system.value);
  const selectedTV = () => activeBox().includedTV ? undefined :
   activeBox().tvOptions?.find(tv => tv.id === tvSelect.value);
- const lines = () => [[activeBox().id, selectedVariant()], ...(selectedTV() ? [[selectedTV().id, '']] : [])];
+ const selectedDrive = () => system.value === 'cpu' && storage.value ? usb : undefined;
+ const lines = () => [[activeBox().id, selectedVariant()], ...(selectedDrive() ? [[selectedDrive().id, '']] : []), ...(selectedTV() ? [[selectedTV().id, '']] : [])];
  const available = () => Math.max(0, Math.min(...lines().map(([id, variant]) =>
   stockLimit(byId.get(id), variant) - (cart[key(id, variant)]?.qty || 0))));
  const quantity = () => Math.max(1, Math.min(Math.max(1, available()), Math.floor(Number(quantityInput.value) || 1)));
 
  function updateSummary() {
   const p = activeBox(), variant = selectedVariant();
-  const rows = arcadeConfiguration(p, variant, selectedTV());
+  const rows = arcadeConfiguration(p, variant, selectedTV(), selectedDrive());
   const qty = quantity();
   $('arcadeCpuField').hidden = system.value !== 'cpu';
+  $('arcadeStorageField').hidden = system.value !== 'cpu';
   quantityInput.max = Math.max(1, available());
   $('addArcadeSetup').disabled = available() < 1;
   $('arcadeSummaryRows').innerHTML = rows.map(row => `<tr>
@@ -314,12 +320,12 @@ function renderArcadeConfigurator(grid, initialBoxId) {
   </tr>`).join('');
   $('arcadeSummaryTotal').textContent = money(rows.reduce((total, row) => total + (row.price || 0), 0) * qty);
   $('arcadeConfigurationNote').textContent = system.value === 'cpu'
-   ? 'CPU controllers and arcade-to-PC connections are extra. Delivery is calculated at checkout.'
+   ? 'USB storage, CPU controllers and arcade-to-PC connections are extra. Delivery is calculated at checkout.'
    : 'Delivery is calculated at checkout.';
  }
  function updateBox() {
   const p = activeBox(), vs = variants(p);
-  const cpuVersions = vs.filter(v => p.systemModes[v].startsWith('cpu-'));
+  const cpuVersions = vs.filter(v => ['cpu-1','cpu-3','cpu-5','cpu-6'].includes(p.systemModes[v]));
   const previousSystem = system.value, previousCpu = cpu.value, previousTV = tvSelect.value;
   system.innerHTML = options(arcadeSystemChoices.filter(([id]) => id === 'cpu'
    ? cpuVersions.length : vs.some(v => p.systemModes[v] === id)), previousSystem);
@@ -328,13 +334,14 @@ function renderArcadeConfigurator(grid, initialBoxId) {
   tvSelect.innerHTML = options([['', 'No TV'], ...tvs.map(tv => [tv.id, tv.size + ' Inch TV · ' + money(tv.price)])], previousTV);
   $('arcadeTvField').hidden = !tvs.length;
   $('arcadeBoxPreview').innerHTML = `<img src="${esc(p.images[0])}" alt="${esc(p.name)}">
-   <div><strong>${esc(p.name)}</strong><p>${esc(p.dimensions.join(' × '))} cm · ${p.weight / 1000} kg</p>
+   <div><strong>${esc(p.name)}</strong><p>${esc(p.dimensions.join(' × '))} cm · ${p.weight / 1000} kg${p.shipping?.packingWeight ? ' without packing' : ''}</p>
+   ${p.shipping?.packingWeight ? '<p>Estimated packed cabinet weight: ' + (p.weight + p.shipping.packingWeight) / 1000 + ' kg, including ' + p.shipping.packingWeight / 1000 + ' kg of packing.</p>' : ''}
    <p><a href="https://wa.me/917983624797" target="_blank" rel="noopener">Discuss custom colour and artwork on WhatsApp</a></p></div>`;
   status.textContent = '';
   updateSummary();
  }
  box.addEventListener('change', updateBox);
- for (const field of [system, cpu, tvSelect, quantityInput]) {
+ for (const field of [system, cpu, storage, tvSelect, quantityInput]) {
   field.addEventListener(field === quantityInput ? 'input' : 'change', () => {
    status.textContent = '';
    updateSummary();
