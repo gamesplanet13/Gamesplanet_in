@@ -230,32 +230,36 @@ const arcadeSummaryImage = path => /^https?:/.test(path || '')
 
 function arcadeConfiguration(p, variant, tv, drive) {
  const mode = p.systemModes[variant];
- const parts = window.GPCPU.parts;
  const rows = [{name: p.name, detail: 'Prepared arcade cabinet', image: p.images[0], price: p.price}];
- const include = (part, detail = '') => rows.push({name: part.name, image: part.image, detail});
  const systemPrice = unit(p, variant) - p.price;
  if (mode === 'gamebox') {
-  rows.push({name: 'GameBox with connectors', detail: 'GameBox bundle', price: systemPrice});
+  rows.push({name: 'GameBox with connectors', price: systemPrice, parts: [
+   {name: 'GameBox'}, {name: 'Connectors'}
+  ]});
  }
  if (mode === 'ps2') {
-  rows.push({name: 'PS2 gaming system', detail: 'PS2 bundle', price: systemPrice, image: 'images/ps2-black-70000.jpg'});
   const ps2 = Object.fromEntries(window.GP_SETUP_DATA.ps2.map(part => [part.id, part]));
-  include({name: 'PS2 Black Slim 70000 Console', image: 'images/ps2-black-70000.jpg'});
-  include(ps2.adapter);
-  include(ps2.av);
-  include({...ps2.fmcb, name: '8MB FMCB Memory Card'});
-  include({name: '64GB USB with PS2 games', image: 'images/sandisk-ultra-user-photo.svg'});
+  const consoleImage = 'images/ps2-black-70000.jpg';
+  rows.push({name: 'PlayStation 2 gaming system', price: systemPrice, image: consoleImage, parts: [
+   {name: 'PS2 Black Slim 70000 Console', image: consoleImage},
+   ...[ps2.adapter, ps2.av, {...ps2.fmcb, name:'8MB FMCB Memory Card'}].map(({name,image}) => ({name,image})),
+   {name: '64GB USB with PS2 games', image: 'images/sandisk-ultra-user-photo.svg'}
+  ]});
  }
  if (mode.startsWith('cpu-')) {
   const version = Number(mode.slice(4));
   const preset = window.GPCPU.preset(version);
   const cpu = window.GPCPU.calculate({...preset, usbQty: drive ? 1 : 0});
-  for(const part of [...cpu.hardware, ...cpu.addons]){
-   rows.push({...part, detail: ['usb','usbGames'].includes(part.key) ? 'Optional CPU storage' : 'CPU Box component'});
-  }
+  const model = {1:1, 3:2, 5:3, 6:4}[version];
+  rows.push({name: 'Ready CPU ' + model, detail: window.GPCPU.title(preset).replace(/^CPU Box • /,''),
+   price: cpu.total, image: window.GPCPU.parts.cabinetSmps.image,
+   parts: [...cpu.hardware, ...cpu.addons].map(part => ({...part,
+    detail: ['usb','usbGames'].includes(part.key) ? 'Optional CPU storage' : ''
+   }))});
  }
  if (p.includedTV) {
-  include(window.GPCPU.displays[p.includedTV.size], 'Included with the Full-Size cabinet');
+  const {name,image} = window.GPCPU.displays[p.includedTV.size];
+  rows.push({name,image,detail:'Included with the Full-Size cabinet'});
  } else if (tv) {
   rows.push({...window.GPCPU.displays[tv.size], price: tv.price, detail: 'Optional TV'});
  }
@@ -315,19 +319,41 @@ function renderArcadeConfigurator(grid, initialBoxId, savedSelection) {
   stockLimit(byId.get(id), variant) - (cart[key(id, variant)]?.qty || 0))));
  const quantity = () => Math.max(1, Math.min(Math.max(1, available()), Math.floor(Number(quantityInput.value) || 1)));
 
+ const summary = $('arcadeSummaryRows');
+ let expandedVariant = savedSelection?.expandedVariant || '';
+ summary.addEventListener('click', event => {
+  const button = event.target.closest('[data-arcade-breakdown]');
+  if(!button)return;
+  const open = button.getAttribute('aria-expanded') !== 'true';
+  expandedVariant = open ? selectedVariant() : '';
+  button.setAttribute('aria-expanded', String(open));
+  $('arcadeDeviceParts').hidden = !open;
+ });
+ const summaryItem = row => `<span class="arcade-summary-item"><img src="${esc(arcadeSummaryImage(row.image))}" alt="" loading="lazy"><span>${esc(row.name)}${row.detail ? '<small>' + esc(row.detail) + '</small>' : ''}</span></span>`;
+ const amounts = (row, qty) => `<td>${qty}</td><td>${row.price == null ? 'Included' : money(row.price)}</td>
+  <td>${row.price == null ? '—' : money(row.price * qty)}</td>`;
  function updateSummary() {
   const p = activeBox(), variant = selectedVariant();
   const rows = arcadeConfiguration(p, variant, selectedTV(), selectedDrive());
-  const qty = quantity();
+  const qty = quantity(), open = expandedVariant === variant;
   $('arcadeCpuField').hidden = system.value !== 'cpu';
   $('arcadeStorageField').hidden = system.value !== 'cpu';
   quantityInput.max = Math.max(1, available());
   $('addArcadeSetup').disabled = available() < 1;
-  $('arcadeSummaryRows').innerHTML = rows.map(row => `<tr>
-   <th scope="row"><span class="arcade-summary-item"><img src="${esc(arcadeSummaryImage(row.image))}" alt="" loading="lazy"><span>${esc(row.name)}${row.detail ? '<small>' + esc(row.detail) + '</small>' : ''}</span></span></th>
-   <td>${qty}</td><td>${row.price == null ? 'Included' : money(row.price)}</td>
-   <td>${row.price == null ? '—' : money(row.price * qty)}</td>
-  </tr>`).join('');
+  summary.innerHTML = rows.map(row => {
+   const item = summaryItem(row);
+   if(!row.parts)return `<tr><th scope="row">${item}</th>${amounts(row,qty)}</tr>`;
+   return `<tr class="arcade-device-row"><th scope="row">
+    <button type="button" data-arcade-breakdown aria-expanded="${open}" aria-controls="arcadeDeviceParts">
+     ${item}<span class="arcade-breakdown-label">Price breakdown</span>
+    </button></th>${amounts(row,qty)}</tr>
+    <tr id="arcadeDeviceParts"${open?'':' hidden'}><td colspan="4">
+     <table class="arcade-parts-table" aria-label="${esc(row.name)} price breakdown">
+      <thead><tr><th scope="col">Part</th><th scope="col">Qty</th><th scope="col">Unit price</th><th scope="col">Amount</th></tr></thead>
+      <tbody>${row.parts.map(part => `<tr><th scope="row">${summaryItem(part)}</th>${amounts(part,qty*(part.quantity||1))}</tr>`).join('')}</tbody>
+     </table>
+    </td></tr>`;
+  }).join('');
   $('arcadeSummaryTotal').textContent = money(rows.reduce((total, row) => total + (row.price || 0), 0) * qty);
   $('arcadeConfigurationNote').textContent = system.value === 'cpu'
    ? 'USB storage, CPU controllers and arcade-to-PC connections are extra. Delivery is calculated at checkout.'
@@ -354,6 +380,7 @@ function renderArcadeConfigurator(grid, initialBoxId, savedSelection) {
  for (const field of [system, cpu, storage, tvSelect, quantityInput]) {
   field.addEventListener(field === quantityInput ? 'input' : 'change', () => {
    status.textContent = '';
+   if(field === system || field === cpu)expandedVariant = '';
    updateSummary();
   });
  }
@@ -385,6 +412,11 @@ function renderShop(onlySaved=location.hash==='#wishlist'){
  const shopGrid=$('shopGrid');
  const savedArcadeSelection=arcade&&shopGrid.dataset.arcadeRoute===location.hash&&$('arcadeBoxChoice')
   ? Object.fromEntries(Array.from(shopGrid.querySelectorAll('.arcade-config-choices select,.arcade-config-choices input'),el=>[el.id,el.value])) : undefined;
+ if(savedArcadeSelection&&shopGrid.querySelector('[data-arcade-breakdown][aria-expanded="true"]')){
+  const device=$('arcadeSystemChoice').value;
+  const active=byId.get($('arcadeBoxChoice').value);
+  savedArcadeSelection.expandedVariant=device==='cpu'?$('arcadeCpuChoice').value:variants(active).find(v=>active.systemModes[v]===device);
+ }
  shopGrid.dataset.arcadeRoute=arcade?location.hash:'';
  $('shopView').classList.toggle('arcade-config-shop', arcade);
  const mobileCategory=$('mobileCategorySelect');
