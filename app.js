@@ -118,7 +118,7 @@ const cpuManualUrl=CPU_HOME+'cpu-manual-setup.html';
 const cpuSelectorUrl=CPU_HOME+'cpu-setup.html';
 const PS2_SITE='https://gamesplanet13.github.io/ps2/';
 const PS2_COMPLETE_URL=PS2_SITE+'complete-setup.html';
-const productUrl=p=>p.customType==='ps2'?PS2_COMPLETE_URL:p.shopPage==='ps2'&&isConsoleDevice(p)?PS2_SITE:p.readyCpuVersion?cpuCompleteUrl(p.readyCpuVersion):p.customType==='cpu'?cpuSelectorUrl:p.url||(!window.GP_ASSET_BASE&&p.pagePath?asset(p.pagePath):'#product/'+p.id);
+const productUrl=p=>p.arcadeType?arcadeBoxUrl(p):p.customType==='ps2'?PS2_COMPLETE_URL:p.shopPage==='ps2'&&isConsoleDevice(p)?PS2_SITE:p.readyCpuVersion?cpuCompleteUrl(p.readyCpuVersion):p.customType==='cpu'?cpuSelectorUrl:p.url||(!window.GP_ASSET_BASE&&p.pagePath?asset(p.pagePath):'#product/'+p.id);
 const photo=(p,cls='')=>p.images?.length?`<img class="${cls}" src="${esc(asset(p.images[0]))}" alt="${esc(p.name)}" loading="lazy" data-product-photo-id="${esc(p.id)}">`:`<div class="no-photo"><span>G✦</span>Product photo coming soon</div>`;
 let cart={};
 try{
@@ -186,6 +186,7 @@ function consoleCard(p){
  </article>`;
 }
 function card(p){
+ if(p.arcadeType)return consoleCard(p).replace('gp-console-price">','gp-console-price">From ');
  if(isConsoleDevice(p))return consoleCard(p);
  const template=document.createElement('template');template.innerHTML=originalCard(p);
  const article=template.content.firstElementChild,title=article.querySelector('.product-title'),oldPhoto=article.querySelector('.product-photo'),oldRow=article.querySelector('.product-row');
@@ -208,15 +209,171 @@ function card(p){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-card-step]');if(!b)return;const id=b.dataset.cardId,v=b.dataset.cardVariant||'',k=key(id,v);if(Number(b.dataset.cardStep)>0)add(id,v);else if(cart[k]){if(--cart[k].qty<1)delete cart[k];persist()}syncCardQuantities()});
 
 let category='all',limit=24;const ui={search:'',sort:'featured'};
+
+const arcadeSystemChoices = [
+ ['base', 'Without Game Device'], ['gamebox', 'GameBox'], ['ps2', 'PlayStation 2'], ['cpu', 'CPU Box']
+];
+function arcadeBoxUrl(p) { return '#shop/arcade-box' + (p ? '/' + p.id : ''); }
+const arcadeSummaryImage = path => /^https?:/.test(path || '')
+ ? path : 'https://gamesplanet13.github.io/arcade-accessories-/' + (path || 'images/product-pending.svg');
+
+function arcadeConfiguration(p, variant, tv) {
+ const mode = p.systemModes[variant];
+ const parts = window.GPCPU.parts;
+ const rows = [{name: p.name, detail: 'Prepared arcade cabinet', image: p.images[0], price: p.price}];
+ const include = (part, detail = '') => rows.push({name: part.name, image: part.image, detail});
+ const systemPrice = unit(p, variant) - p.price;
+ if (mode === 'gamebox') {
+  rows.push({name: 'GameBox with connectors', detail: 'GameBox bundle', price: systemPrice});
+ }
+ if (mode === 'ps2') {
+  rows.push({name: 'PS2 gaming system', detail: 'PS2 bundle', price: systemPrice, image: 'images/ps2-black-70000.jpg'});
+  const ps2 = Object.fromEntries(window.GP_SETUP_DATA.ps2.map(part => [part.id, part]));
+  include({name: 'PS2 Black Slim 70000 Console', image: 'images/ps2-black-70000.jpg'});
+  include(ps2.adapter);
+  include(ps2.av);
+  include({...ps2.fmcb, name: '8MB FMCB Memory Card'});
+  include({name: '64GB USB with PS2 games', image: 'images/sandisk-ultra-user-photo.svg'});
+ }
+ if (mode.startsWith('cpu-')) {
+  const version = Number(mode.slice(4));
+  const preset = window.GPCPU.preset(version);
+  const usb = version === 1 || version === 3;
+  const cable = parts.hdmi15;
+  rows.push({name: 'CPU Box – Version ' + version, price: systemPrice - cable.price,
+   image: parts.cabinetSmps.image, detail: 'CPU bundle'});
+  const includedKeys = [preset.board, preset.processor, preset.ram, 'fan', 'cabinetSmps',
+   ...(preset.gpu ? ['gpu'] : []), ...(usb ? ['usb', 'usbGames'] : ['ssd', 'ssdGames']), 'assemble'];
+  includedKeys.forEach(key => include(parts[key]));
+  rows.push({...cable, detail: 'Required HDMI cable'});
+ }
+ if (p.includedTV) {
+  include(window.GPCPU.displays[p.includedTV.size], 'Included with the Full-Size cabinet');
+ } else if (tv) {
+  rows.push({...window.GPCPU.displays[tv.size], price: tv.price, detail: 'Optional TV'});
+ }
+ return rows;
+}
+
+function renderArcadeConfigurator(grid, initialBoxId) {
+ const boxes = products.filter(p => p.arcadeType && p.systemModes && allowed(p) && variants(p).length);
+ const options = (entries, selected) => entries.map(([value, name]) =>
+  `<option value="${esc(value)}"${value === selected ? ' selected' : ''}>${esc(name)}</option>`).join('');
+ const initial = boxes.find(p => p.id === initialBoxId) || boxes[0];
+ if (!initial) {
+  grid.innerHTML = '<p>No arcade boxes are currently available.</p>';
+  return;
+ }
+ grid.innerHTML = `<section class="arcade-configurator">
+  <div class="arcade-config-choices">
+   <label>Choose your arcade box<select id="arcadeBoxChoice">${options(boxes.map(p => [p.id, p.name + ' · From ' + money(p.price)]), initial.id)}</select></label>
+   <label>Choose your game device<select id="arcadeSystemChoice"></select></label>
+   <label id="arcadeCpuField" hidden>CPU configuration<select id="arcadeCpuChoice"></select></label>
+   <label id="arcadeTvField" hidden>TV<select id="arcadeTvChoice"></select></label>
+   <label>Number of setups<input id="arcadeSetupQuantity" type="number" value="1" min="1" step="1" max="999"></label>
+  </div>
+  <div id="arcadeBoxPreview" class="arcade-config-preview"></div>
+  <h2>Your setup summary</h2>
+  <div class="arcade-summary-scroll"><table class="arcade-summary">
+   <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Unit price</th><th scope="col">Amount</th></tr></thead>
+   <tbody id="arcadeSummaryRows"></tbody>
+   <tfoot><tr><th scope="row" colspan="3">Setup total</th><td id="arcadeSummaryTotal" aria-live="polite"></td></tr></tfoot>
+  </table></div>
+  <p id="arcadeConfigurationNote"></p>
+  <button type="button" class="trade-primary" id="addArcadeSetup">Add setup to cart</button>
+  <p aria-live="polite" id="arcadeCartStatus"></p>
+ </section>`;
+
+ const box = $('arcadeBoxChoice');
+ const system = $('arcadeSystemChoice');
+ const cpu = $('arcadeCpuChoice');
+ const tvSelect = $('arcadeTvChoice');
+ const quantityInput = $('arcadeSetupQuantity');
+ const status = $('arcadeCartStatus');
+ const activeBox = () => byId.get(box.value);
+ const selectedVariant = () => system.value === 'cpu' ? cpu.value :
+  variants(activeBox()).find(v => activeBox().systemModes[v] === system.value);
+ const selectedTV = () => activeBox().includedTV ? undefined :
+  activeBox().tvOptions?.find(tv => tv.id === tvSelect.value);
+ const lines = () => [[activeBox().id, selectedVariant()], ...(selectedTV() ? [[selectedTV().id, '']] : [])];
+ const available = () => Math.max(0, Math.min(...lines().map(([id, variant]) =>
+  stockLimit(byId.get(id), variant) - (cart[key(id, variant)]?.qty || 0))));
+ const quantity = () => Math.max(1, Math.min(Math.max(1, available()), Math.floor(Number(quantityInput.value) || 1)));
+
+ function updateSummary() {
+  const p = activeBox(), variant = selectedVariant();
+  const rows = arcadeConfiguration(p, variant, selectedTV());
+  const qty = quantity();
+  $('arcadeCpuField').hidden = system.value !== 'cpu';
+  quantityInput.max = Math.max(1, available());
+  $('addArcadeSetup').disabled = available() < 1;
+  $('arcadeSummaryRows').innerHTML = rows.map(row => `<tr>
+   <th scope="row"><span class="arcade-summary-item"><img src="${esc(arcadeSummaryImage(row.image))}" alt="" loading="lazy"><span>${esc(row.name)}${row.detail ? '<small>' + esc(row.detail) + '</small>' : ''}</span></span></th>
+   <td>${qty}</td><td>${row.price == null ? 'Included' : money(row.price)}</td>
+   <td>${row.price == null ? '—' : money(row.price * qty)}</td>
+  </tr>`).join('');
+  $('arcadeSummaryTotal').textContent = money(rows.reduce((total, row) => total + (row.price || 0), 0) * qty);
+  $('arcadeConfigurationNote').textContent = system.value === 'cpu'
+   ? 'CPU controllers and arcade-to-PC connections are extra. Delivery is calculated at checkout.'
+   : 'Delivery is calculated at checkout.';
+ }
+ function updateBox() {
+  const p = activeBox(), vs = variants(p);
+  const cpuVersions = vs.filter(v => p.systemModes[v].startsWith('cpu-'));
+  const previousSystem = system.value, previousCpu = cpu.value, previousTV = tvSelect.value;
+  system.innerHTML = options(arcadeSystemChoices.filter(([id]) => id === 'cpu'
+   ? cpuVersions.length : vs.some(v => p.systemModes[v] === id)), previousSystem);
+  cpu.innerHTML = options(cpuVersions.map(v => [v, (p.variantDetails?.[v]?.[1]?.split(' — ')[0] || v.replace(/^With /, '')) + ' · ' + money(unit(p, v) - p.price) + ' extra']), previousCpu);
+  const tvs = p.includedTV ? [] : (p.tvOptions || []).filter(tv => byId.has(tv.id) && allowed(byId.get(tv.id)));
+  tvSelect.innerHTML = options([['', 'No TV'], ...tvs.map(tv => [tv.id, tv.size + ' Inch TV · ' + money(tv.price)])], previousTV);
+  $('arcadeTvField').hidden = !tvs.length;
+  $('arcadeBoxPreview').innerHTML = `<img src="${esc(p.images[0])}" alt="${esc(p.name)}">
+   <div><strong>${esc(p.name)}</strong><p>${esc(p.dimensions.join(' × '))} cm · ${p.weight / 1000} kg</p>
+   <p><a href="https://wa.me/917983624797" target="_blank" rel="noopener">Discuss custom colour and artwork on WhatsApp</a></p></div>`;
+  status.textContent = '';
+  updateSummary();
+ }
+ box.addEventListener('change', updateBox);
+ for (const field of [system, cpu, tvSelect, quantityInput]) {
+  field.addEventListener(field === quantityInput ? 'input' : 'change', () => {
+   status.textContent = '';
+   updateSummary();
+  });
+ }
+ quantityInput.addEventListener('change', () => { quantityInput.value = quantity(); });
+ $('addArcadeSetup').addEventListener('click', () => {
+  if (!available()) return;
+  const qty = quantity();
+  for (const [id, variant] of lines()) {
+   const cartKey = key(id, variant);
+   cart[cartKey] = {id, variant, qty: (cart[cartKey]?.qty || 0) + qty};
+  }
+  persist();
+  toast('Added to your shopping bag');
+  updateSummary();
+  status.textContent = qty + (qty === 1 ? ' setup added to cart.' : ' setups added to cart.');
+ });
+ updateBox();
+}
+
 function renderShop(onlySaved=location.hash==='#wishlist'){
+ const arcade = category === 'arcade-box' && !onlySaved;
+ $('shopView').classList.toggle('arcade-config-shop', arcade);
  const mobileCategory=$('mobileCategorySelect');
  if(mobileCategory){if(!mobileCategory.options.length)mobileCategory.innerHTML=categories.map(([id,n])=>`<option value="${esc(id)}">${esc(n)}</option>`).join('');mobileCategory.value=category;}
  const cpuBanner=(category==='ready-cpu'||category==='cpu')?'<div class="gp-cpu-banner"><img class="gp-cpu-big-banner" src="assets/cpu-arcade-home-gaming-showcase.jpg" alt="Tekken Tag arcade parlour, TV CPU arcade box and PS4 controller, gaming PC racing wheel and PS4 controller" loading="eager"><a class="gp-picture-buy" href="'+cpuCompleteUrl(1)+'">Buy Now → Choose CPU Setup</a><h2>CPU Models · Complete & Manual Setup</h2><p>Choose from four different ready gaming CPU configurations. Motherboard, processor, RAM, fan, cabinet with SMPS, assembling and HDMI are pre-selected; USB and SSD are never included in the starting CPU price. Choose either only if required.</p><p><b>Optional:</b> Batocera storage with games: 64GB USB ₹1,999*, 128GB USB ₹3,899*, 500GB USB HDD ₹5,999* (each starts at quantity 0), extra SSD, game setup, Windows, graphics card, controllers, Wi-Fi/Bluetooth, Arcade Box, TV and shop pickup. Options and total change live inside the builder.</p><div class="gp-cpu-banner-actions"><a href="'+cpuCompleteUrl(1)+'">Choose from 4 Ready CPU Models →</a><a href="'+cpuManualUrl+'">Manual CPU setup ↗</a></div></div>':'';
- let list=products.filter(p=>allowed(p)&&(!onlySaved||saved.includes(p.id))&&inCategory(p,category)&&(`${p.name} ${p.category} ${(p.features||[]).join(' ')}`).toLowerCase().includes(ui.search.toLowerCase().trim()));if(category==='arcade'&&ui.sort==='featured')list.sort((a,b)=>arcadeRank(a.name)-arcadeRank(b.name));if(isConsoleCategory(category)&&ui.sort==='featured')list.sort(consoleGroupSort);if(ui.sort==='low')list.sort((a,b)=>a.price-b.price);if(ui.sort==='high')list.sort((a,b)=>b.price-a.price);if(ui.sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));$('shopTitle').textContent=onlySaved?'Saved products':label(category)+'.';$('activeLabel').textContent=label(category);$('resultCount').textContent=list.length+' products to explore';$('shopGrid').classList.toggle('gp-arcade-enlarged',category==='arcade');$('shopGrid').classList.toggle('gp-console-collection',isConsoleCategory(category));$('shopGrid').innerHTML=list.length?list.slice(0,limit).map((p,i,items)=>{
+ let list=products.filter(p=>allowed(p)&&(!onlySaved||saved.includes(p.id))&&inCategory(p,category)&&(`${p.name} ${p.category} ${(p.features||[]).join(' ')}`).toLowerCase().includes(ui.search.toLowerCase().trim()));if(category==='arcade'&&ui.sort==='featured')list.sort((a,b)=>arcadeRank(a.name)-arcadeRank(b.name));if(isConsoleCategory(category)&&ui.sort==='featured')list.sort(consoleGroupSort);if(ui.sort==='low')list.sort((a,b)=>a.price-b.price);if(ui.sort==='high')list.sort((a,b)=>b.price-a.price);if(ui.sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));$('shopTitle').textContent=onlySaved?'Saved products':label(category)+'.';$('activeLabel').textContent=label(category);$('resultCount').textContent=list.length+' products to explore';$('shopGrid').classList.toggle('gp-arcade-enlarged',category==='arcade');$('shopGrid').classList.toggle('gp-console-collection',isConsoleCategory(category));$('shopGrid').innerHTML=arcade?'':list.length?list.slice(0,limit).map((p,i,items)=>{
  const group=isConsoleCategory(category)&&ui.sort==='featured'&&consoleGroup(p,category);
  const heading=group&&(i===0||consoleGroup(items[i-1],category)!==group)?'<h2 class="console-group-heading" style="grid-column:1/-1">'+esc(group)+'</h2>':'';
  return heading+card(p);
-}).join(''):'<div class="empty"><h3>No products found</h3><p>Try another search or category.</p></div>';if(cpuBanner)$('shopGrid').insertAdjacentHTML('afterbegin',cpuBanner);$('loadMore').hidden=list.length<=limit;$('filters').innerHTML=categories.map(([id,n])=>`<a class="${category===id?'active':''}" href="#shop/${id}">${esc(n)}<small>${products.filter(p=>allowed(p)&&inCategory(p,id)).length}</small></a>`).join('')}
+}).join(''):'<div class="empty"><h3>No products found</h3><p>Try another search or category.</p></div>';if(cpuBanner)$('shopGrid').insertAdjacentHTML('afterbegin',cpuBanner);$('loadMore').hidden=list.length<=limit;$('filters').innerHTML=categories.map(([id,n])=>`<a class="${category===id?'active':''}" href="#shop/${id}">${esc(n)}<small>${products.filter(p=>allowed(p)&&inCategory(p,id)).length}</small></a>`).join('');
+ if(arcade){
+  $('shopTitle').textContent='Build your Arcade Box';
+  $('resultCount').textContent='';
+  $('loadMore').hidden=true;
+  renderArcadeConfigurator($('shopGrid'),location.hash.split('/')[2]);
+ }
+}
 const tools=[['invoice1','Invoice workspace','Create and manage your existing invoices.'],['lablemaker','Shipping label maker','Prepare delivery labels using your existing tool.'],['delhiveryordermaker','Delhivery order maker','Open your delivery order workflow.'],['Dispatch','Dispatch workspace','Open dispatch processing.'],['ServiceReceipt','Service receipt','Prepare a service receipt.'],['msgtoorder','Message to order','Open your existing message-to-order tool.'],['ocrdtdc','DTDC OCR tool','Open your existing courier OCR utility.'],['Calco','Price calculator','Calculate product and order amounts.'],['Imageconverter','Image converter','Open your image conversion utility.'],['lablecombiner','Label combiner','Combine your shipping labels.'],['registerw','Registration workspace','Open your registration tool.'],['Deliveryinfo','Delivery information','Open the delivery details form.']];
 const hubs=[['gameselector/PS2GAMESELECTOR.html','PS2 game selector','Explore your PS2 game selection page.'],['PCGAMESELECTOR','PC game selector','Choose from your existing PC game list.'],['gameselector','Game selector','Open your original game selection tool.'],['gamelist','Game lists','Browse the existing game list.'],['ps2fmcb','FMCB & memory cards','Explore compatible memory card and USB options.'],['Renewedconsole','Renewed consoles','Explore your dedicated renewed-console page.']];
 function hub(isTools,selector){$('hubTitle').textContent=isTools?'Your shop workspace.':'More ways to play.';$('hubIntro').textContent=isTools?'A directory of your existing Games Planet tools. Each opens its original page in a new tab. Access and data remain managed by the original tool.':'Your game selectors, lists and specialist pages, together. These open the existing Games Planet pages in a new tab.';$('hubGrid').innerHTML=(isTools?tools:selector?hubs.filter(([route])=>route===selector):hubs).map(([r,n,d],i)=>`<a href="https://gamesplanet13.github.io/${esc(r)}${r.endsWith('.html')?'':'/'}" target="_blank" rel="noopener"><span>${String(i+1).padStart(2,'0')} / ${isTools?'WORKSPACE':'EXPLORE'}</span><h3>${esc(n)}</h3><p>${esc(d)}</p><b>Open ${isTools?'tool':'page'} ↗</b></a>`).join('')}
@@ -231,7 +388,7 @@ function policyAccordion(){return `<div class="inline-store-policies"><h3>Store 
 function showPolicy(key){const policy=window.GP_POLICIES?.[key]||window.GP_POLICIES?.terms;if(!policy)return;$('policyPageContent').innerHTML=`<div class="breadcrumb"><a href="#home">Home</a> / Store policies</div><h1>${esc(policy.title)}</h1><p>Product-specific terms on the relevant product page take priority. Read those terms together with this general policy.</p><nav class="policy-tabs">${Object.entries(window.GP_POLICIES).map(([k,p])=>`<a href="#policies/${k}">${esc(p.title)}</a>`).join('')}</nav><div class="policy-copy">${policy.html}</div>`;document.title=policy.title+' | Games Planet';}
 function arcadeDetails(p,v){return `<h3>Selected game device</h3><ul>${(p.variantDetails?.[v]||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${p.systemModes?.[v]?.startsWith('cpu-')?'<p>CPU controllers and arcade-to-PC connections are extra.</p>':''}`;}
 function showProduct(id){
- const p=byId.get(id);if(!p||!allowed(p)){location.hash='#shop/all';return}if(p.customType==='ps2'){location.assign(PS2_COMPLETE_URL);return}if(p.readyCpuVersion||p.customType==='cpu'){location.assign(productUrl(p));return}currentProduct=p;const vs=variants(p),preferred=window.GP_INITIAL_PRODUCT===id?window.GP_INITIAL_VARIANT:p.aliasVariants?.[id],v=vs.includes(preferred)?preferred:vs[0]||'';
+ const p=byId.get(id);if(!p||!allowed(p)){location.hash='#shop/all';return}if(p.arcadeType){location.replace(arcadeBoxUrl(p));return}if(p.customType==='ps2'){location.assign(PS2_COMPLETE_URL);return}if(p.readyCpuVersion||p.customType==='cpu'){location.assign(productUrl(p));return}currentProduct=p;const vs=variants(p),preferred=window.GP_INITIAL_PRODUCT===id?window.GP_INITIAL_VARIANT:p.aliasVariants?.[id],v=vs.includes(preferred)?preferred:vs[0]||'';
  const buildUrl=p.customType==='ps2'?PS2_COMPLETE_URL:p.customType==='cpu'?'https://gamesplanet13.github.io/arcade-accessories-/cpu-setup.html':'https://gamesplanet13.github.io/arcade-accessories-/customize-box.html';
  let recent=[];try{recent=JSON.parse(localStorage.getItem('gp-recent-products')||'[]')}catch{}if(!Array.isArray(recent))recent=[];const earlier=recent.filter(x=>x!==id&&byId.has(x)).slice(0,4);try{localStorage.setItem('gp-recent-products',JSON.stringify([id,...recent.filter(x=>x!==id)].slice(0,12)))}catch{}
  const related=products.filter(x=>allowed(x)&&x.id!==id&&x.shopPage===p.shopPage&&x.images.length).slice(0,4);
