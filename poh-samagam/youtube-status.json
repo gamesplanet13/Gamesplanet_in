@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-12-18T17:35:38.236382Z",
-  "live": {
-    "videoId": "CL3E-UPDGE8",
-    "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  |S.ਨਰਿੰਦਰ ਸਿੰਘ ਜੀ (ਬਿੱਟੂ ਵੀਰਜੀ)I DE GHAR | 18.DEC.2026 || 🔴",
-    "date": null
-  },
+  "checkedAt": "2026-12-18T17:38:43.985076Z",
+  "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "CL3E-UPDGE8",
+      "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  |S.ਨਰਿੰਦਰ ਸਿੰਘ ਜੀ (ਬਿੱਟੂ ਵੀਰਜੀ)I DE GHAR | 18.DEC.2026 || 🔴",
+      "date": null
+    },
     {
       "videoId": "U2FfVWoMfjo",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  |S. SURJEET SINGH JI DE GHAR | 17.DEC.2026 || 🔴",
@@ -61,11 +62,6 @@
     {
       "videoId": "bW-07c7l2mM",
       "title": "🔴LIVE | PRAKASH PURAB GURU NANAK DEV JI || G. BUDDA DAL , GAGAN, MORADABAD || 07.12.2026 || 🔴",
-      "date": null
-    },
-    {
-      "videoId": "g9A2XZu14w0",
-      "title": "Akaal Ji Sahai Tv is live",
       "date": null
     }
   ],
