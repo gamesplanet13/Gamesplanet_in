@@ -241,3 +241,21 @@
 @media (prefers-reduced-motion: reduce) {
   .harjas-theme .notice-rail :is(.ticker-running,.ticker-track) { animation: none; }
 }
+
+/* Override the original Poh Samagam colors on these inherited surfaces. */
+body.harjas-theme > header,
+body.harjas-theme > header .compact-menu :is(.menu-toggle,.compact-dropdown,.compact-dropdown select,.compact-dropdown a,.compact-dropdown button),
+body.harjas-theme main :is(.panel,.video-status-panel) {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+body.harjas-theme > header .compact-menu .compact-dropdown label,
+body.harjas-theme > header .compact-menu .compact-dropdown span {
+  color: var(--ink) !important;
+}
+body.harjas-theme > header .compact-menu .compact-dropdown :is(a,button):hover {
+  background: var(--raised) !important;
+  color: var(--gold-light) !important;
+}
+body.harjas-theme > header .compact-menu svg { stroke: currentColor !important; }
