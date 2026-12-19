@@ -14,12 +14,15 @@
   return programs.filter(program=>program&&!program.noProgram&&window.POH_PROGRAM_CLOCK.isUpcoming(program,now))
    .sort((a,b)=>(a.date+' '+(a.time||'')).localeCompare(b.date+' '+(b.time||'')));
  }
- function describe(p,l){
+ function describe(p,l,short=false){
   const [y,m,d]=p.date.split('-').map(Number);
   const paMonths=['ਜਨ','ਫ਼ਰ','ਮਾਰਚ','ਅਪ੍ਰੈਲ','ਮਈ','ਜੂਨ','ਜੁਲਾਈ','ਅਗ','ਸਤੰ','ਅਕਤੂ','ਨਵੰ','ਦਸੰ'];
   const date=l==='pa'?d+' '+paMonths[m-1]+' '+y:new Intl.DateTimeFormat(locales[l],{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d)));
-  const title=p['title'+l[0].toUpperCase()+l.slice(1)]||p.titlePa||p.titleEn||'';
-  return date+' · '+title;
+  const suffix=l[0].toUpperCase()+l.slice(1);
+  const title=p['title'+suffix]||p.titlePa||p.titleEn||'';
+  const route=(p['address'+suffix]||'').trim();
+  const location=short?route.split('→',1)[0].trim():route;
+  return (short?[date,location,title]:[date,title,location]).filter(Boolean).join(' · ');
  }
  function updateMain(){
   const lang=language(), p=all()[0], main=rails[0].main;
@@ -32,7 +35,7 @@
   item.className='ticker-entry ticker-next-entry';
   item.lang=lang;
   const note=notices[lang];
-  item.textContent=[note,p?describe(p,lang):empty[lang]].filter(Boolean).join(' · ');
+  item.textContent=[note,p?describe(p,lang,true):empty[lang]].filter(Boolean).join(' · ');
   main.replaceChildren(item);
  }
  function updateTracks(force){
