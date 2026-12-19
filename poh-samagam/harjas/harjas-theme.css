@@ -197,3 +197,45 @@
 @media (prefers-reduced-motion: reduce) {
   .harjas-theme .notice-rail :is(.ticker-running,.ticker-track) { animation: none; }
 }
+
+.harjas-theme { color-scheme: light; }
+.harjas-theme .harjas-contacts {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 0;
+}
+.harjas-theme .harjas-contacts li {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--harjas-line);
+  border-radius: 8px;
+  background: #fff4dd;
+  color: var(--harjas-navy);
+}
+.harjas-theme .harjas-contacts a {
+  color: var(--harjas-blue);
+  font-size: 1.12rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.harjas-theme :is(.panel,.modal,.compact-dropdown) :is(input,select,textarea) {
+  background: #fffaf0;
+  color: var(--harjas-navy);
+  border-color: #ac8a59;
+}
+.harjas-theme :is(.panel,.modal) :is(.btn,.lightbtn) {
+  background: var(--harjas-blue);
+  color: #fffaf0;
+  border-color: var(--harjas-blue);
+}
+.harjas-theme .engagement-strip button { background: var(--harjas-paper); color: var(--harjas-navy); }
+.harjas-theme .engagement-strip button[aria-pressed="true"] { background: var(--harjas-blue); color: #fffaf0; }
+.harjas-theme .compact-nav :is(.compact-links a,.menu-toggle,.sangat-link) {
+  background-color: var(--harjas-paper);
+  color: var(--harjas-blue);
+}
