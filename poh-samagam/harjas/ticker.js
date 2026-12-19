@@ -1,5 +1,5 @@
 'use strict';
-/* Reliable CSS-transform marquee; the next program remains still, all later dates scroll. */
+/* Scroll the next programme and later dates in separate lanes. */
 (function(){
  const $=id=>document.getElementById(id);
  const rails=[{main:$('noticeTop'),track:$('noticeTopTrack')}];
@@ -36,7 +36,12 @@
   item.lang=lang;
   const note=notices[lang];
   item.textContent=[note,p?describe(p,lang,true):empty[lang]].filter(Boolean).join(' · ');
-  main.replaceChildren(item);
+  if(main.firstElementChild?.textContent===item.textContent&&main.firstElementChild.lang===lang)return;
+  const duplicate=item.cloneNode(true);
+  duplicate.setAttribute('aria-hidden','true');
+  main.replaceChildren(item,duplicate);
+  main.style.setProperty('--scroll-seconds',Math.max(9,Math.round(item.getBoundingClientRect().width/44))+'s');
+  main.classList.add('ticker-running');
  }
  function updateTracks(force){
   const next=all().slice(1);
