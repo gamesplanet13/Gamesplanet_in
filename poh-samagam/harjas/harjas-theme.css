@@ -1,0 +1,199 @@
+/* Harjas uses its own palette and schedule layout within Poh Samagam. */
+.harjas-theme {
+  --harjas-navy: #111e3d;
+  --harjas-blue: #223c69;
+  --harjas-saffron: #f2ad49;
+  --harjas-paper: #fffaf0;
+  --harjas-line: #eadcc2;
+  --harjas-muted: #536079;
+  --ink: var(--harjas-navy);
+  --bg: #f6efdf;
+  color: var(--harjas-navy);
+  background: var(--bg);
+}
+
+.harjas-theme .notice-rail.top,
+.harjas-theme .notice-rail.bottom {
+  background: #0e1934 !important;
+  border-color: #a97843 !important;
+}
+.harjas-theme .notice-rail :is(.notice-label,.notice-sub-label) {
+  color: #21170b;
+  background: var(--harjas-saffron);
+}
+.harjas-theme > header {
+  background: var(--harjas-paper);
+  border-bottom: 1px solid var(--harjas-line);
+}
+.harjas-theme .compact-brand {
+  color: var(--harjas-navy);
+  font-weight: 850;
+  letter-spacing: .07em;
+}
+.harjas-theme .compact-nav :is(.compact-links a,.menu-toggle,.sangat-link) {
+  color: var(--harjas-blue);
+}
+.harjas-theme .compact-dropdown {
+  background: var(--harjas-paper);
+  border-color: var(--harjas-line);
+}
+.harjas-theme .engagement-strip {
+  background: #eae1cf;
+  border-bottom: 1px solid var(--harjas-line);
+}
+.harjas-theme .hero .hero-text {
+  min-height: 370px;
+  place-items: center;
+  border: 0;
+  border-bottom: 5px solid var(--harjas-saffron);
+  background:
+    radial-gradient(ellipse at 92% 90%, #38588655, transparent 46%),
+    linear-gradient(115deg, var(--harjas-navy) 36%, #233f70);
+}
+.harjas-theme .hero .hero-text::before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px solid #edbf7377;
+  pointer-events: none;
+}
+.harjas-theme .hero .hero-text .wrap {
+  width: min(100%, 1080px);
+  padding: clamp(46px,8vw,96px) clamp(32px,9vw,115px);
+  text-align: start;
+}
+.harjas-theme .hero .hero-text .eyebrow {
+  display: inline-block;
+  padding-block-end: 8px;
+  border-bottom: 2px solid var(--harjas-saffron);
+  color: #ffd899;
+  font-size: .84rem;
+}
+.harjas-theme .hero .hero-text h1 {
+  max-width: 23ch;
+  margin: 14px 0 10px;
+  color: #fff7e5;
+  font-size: clamp(1.7rem,4.5vw,3.45rem);
+  font-weight: 800;
+  line-height: 1.4;
+  text-shadow: none;
+}
+.harjas-theme .hero .hero-text p {
+  margin: 0;
+  color: #f8dfb4;
+  font-size: clamp(.92rem,1.5vw,1.12rem);
+  text-shadow: none;
+}
+.harjas-theme .hero .hero-text .actions { justify-content: start; margin-top: 22px; }
+.harjas-theme .hero .hero-text .btn {
+  min-height: 42px;
+  padding: 10px 17px;
+  border: 1px solid var(--harjas-saffron);
+  border-radius: 7px;
+  background: var(--harjas-saffron);
+  color: #241606;
+  font-size: .9rem;
+}
+.harjas-theme .hero .hero-text .btn.secondary {
+  background: transparent;
+  color: #fff7e5;
+}
+.harjas-theme .section { padding-block: clamp(30px,5vw,60px); }
+.harjas-theme main :is(#next,#programs,#pamphlets) { background: var(--bg); }
+.harjas-theme main :is(#live,#suggestions) { background: #efe6d3 !important; }
+.harjas-theme main .section :is(h2,h3,h4) { color: var(--harjas-navy); }
+.harjas-theme main .section .sub { color: var(--harjas-muted); }
+.harjas-theme main .goldline { width: 44px; height: 4px; background: #a35b16; }
+.harjas-theme #filter {
+  min-height: 42px;
+  border: 1px solid #ac8a59;
+  border-radius: 7px;
+  background: var(--harjas-paper);
+  color: var(--harjas-navy);
+}
+.harjas-theme #events {
+  max-width: 920px;
+  grid-template-columns: minmax(0,1fr);
+  gap: 16px;
+}
+.harjas-theme #nextBody.upcoming {
+  max-width: 920px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+}
+.harjas-theme #events .event.harjas-card,
+.harjas-theme #nextBody .harjas-card {
+  display: grid;
+  grid-template-columns: clamp(145px,22%,200px) minmax(0,1fr);
+  align-content: start;
+  gap: 9px 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--harjas-line);
+  border-inline-start: 5px solid #a45e1a;
+  border-radius: 12px;
+  background: var(--harjas-paper);
+  box-shadow: 0 4px 12px #18284711;
+}
+.harjas-theme #nextBody .harjas-card { border-inline-start-color: #d18a23; }
+.harjas-theme .harjas-card > :not(.harjas-date) { grid-column: 2; }
+.harjas-theme .harjas-card .harjas-date {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  padding: 11px 12px;
+  border-radius: 8px;
+  background: var(--harjas-navy);
+  color: #fff2d6;
+  font-size: clamp(1.18rem,2.35vw,1.65rem);
+  font-weight: 850;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+.harjas-theme #events .event.harjas-card h3,
+.harjas-theme #nextBody .harjas-card h3 {
+  color: var(--harjas-blue);
+  font-size: clamp(1.18rem,2.25vw,1.54rem);
+}
+.harjas-theme #events .harjas-card .chip,
+.harjas-theme #nextBody .harjas-card .chip {
+  background: #fbe4ba;
+  border-color: #dfb779;
+  color: #5e3511;
+  letter-spacing: normal;
+}
+.harjas-theme .harjas-route { border-color: var(--harjas-line); }
+.harjas-theme .harjas-route h4 { margin-bottom: 4px; }
+.harjas-theme .harjas-location span { color: var(--harjas-muted); }
+.harjas-theme #events .harjas-card .btn,
+.harjas-theme #nextBody .harjas-card .btn,
+.harjas-theme #pamphlets .btn {
+  border: 1px solid var(--harjas-blue);
+  border-radius: 7px;
+  background: var(--harjas-blue);
+  color: #fffaf0;
+}
+.harjas-theme #pamphlets .btn.secondary {
+  background: var(--harjas-paper);
+  color: var(--harjas-blue);
+}
+.harjas-theme .panel { background: var(--harjas-paper); border-color: var(--harjas-line); }
+.harjas-theme footer { background: var(--harjas-navy); color: #fff2d6; }
+.harjas-theme :is(a,button,select):focus-visible {
+  outline: 3px solid #a65414;
+  outline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+  .harjas-theme .hero .hero-text { min-height: 0; }
+  .harjas-theme .hero .hero-text::before { inset: 12px; }
+  .harjas-theme #events .event.harjas-card,
+  .harjas-theme #nextBody .harjas-card { grid-template-columns: minmax(0,1fr); padding: 14px; }
+  .harjas-theme .harjas-card > :not(.harjas-date),
+  .harjas-theme .harjas-card .harjas-date { grid-column: 1; grid-row: auto; }
+  .harjas-theme .harjas-card .harjas-date { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .harjas-theme .notice-rail :is(.ticker-running,.ticker-track) { animation: none; }
+}
