@@ -259,3 +259,5 @@ body.harjas-theme > header .compact-menu .compact-dropdown :is(a,button):hover {
   color: var(--gold-light) !important;
 }
 body.harjas-theme > header .compact-menu svg { stroke: currentColor !important; }
+
+.harjas-theme #live .video-title { color: var(--gold-light); }
