@@ -644,7 +644,7 @@ if (new URLSearchParams(location.search).get('control') === '1') document.docume
  syncView();
 })();
 </script>
-<script src="./programs-2027.js?v=3"></script>
+<script src="./programs-2027.js?v=4"></script>
 <script id="pohPeerScript" src="https://gamesplanet13.github.io/gurbanisearch/peerjs-1.5.5.min.js?v=20261118" defer></script>
 <script src="https://gamesplanet13.github.io/gurbanisearch/gurbani-peer-manager.js?v=20261133" defer></script>
 <script src="./sangat-pankti.js?v=20261125-pankti-punjabi" defer></script>
@@ -744,9 +744,11 @@ function showProgram(e,now){
  const date=node('time','harjas-date',programDateLabel(e.date));
  date.dateTime=e.date;
  const meta=node('div','harjas-meta');
- meta.append(node('span','chip',e.time==='05:30'?labels.five:programClock.timeLabel(e)||labels.timeUnknown));
+ const time=e.time==='05:30'?labels.five:programClock.timeLabel(e);
+ if(time)meta.append(node('span','chip',time));
  if(e.time&&e.endTime&&!programClock.isUpcoming(e,now)&&programClock.isActive(e,now))meta.append(node('span','chip',labels.ongoing));
- card.append(date,node('h3','',programHeading(e)),meta);
+ card.append(date,node('h3','',programHeading(e)));
+ if(meta.childElementCount)card.append(meta);
  appendOrganizer(card,e);
  const route=venueFor(e);
  if(route){

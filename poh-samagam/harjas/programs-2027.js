@@ -34,12 +34,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Taranjeet Singh Arhti → Taranjeet Singh (Hemkund Jewellers) → Hotel Gyan Ganga → Late Tajinder Singh Kalu Bhai (TV Wale) → Surya Banquet → Krishna Colony",
     "addressPa": "ਤਰਨਜੀਤ ਸਿੰਘ ਆੜ੍ਹਤੀ → ਤਰਨਜੀਤ ਸਿੰਘ (ਹੇਮਕੁੰਟ ਜਿਊਲਰਜ਼) → ਹੋਟਲ ਗਿਆਨ ਗੰਗਾ → ਸਵ. ਤਜਿੰਦਰ ਸਿੰਘ ਕਾਲੂ ਭਾਈ (ਟੀਵੀ ਵਾਲੇ) → ਸੂਰਿਆ ਬੈਂਕੁਏਟ → ਕ੍ਰਿਸ਼ਨਾ ਕਾਲੋਨੀ",
-    "city": "Rampur",
-    "mapNameEn": "Hotel Gyan Ganga",
-    "mapNamePa": "ਹੋਟਲ ਗਿਆਨ ਗੰਗਾ",
-    "mapNameHi": "होटल ज्ञान गंगा",
-    "mapKind": "landmark",
-    "map": "https://www.google.com/maps/search/?api=1&query=Hotel%20Gyan%20Ganga%2C%20Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-3",
@@ -55,12 +50,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Rajendra Singh Babbar → Bibi Ranjeet Kaur → Daljeet Singh Narula → Gulshan Arora → Gurmeet Singh Sarraf → Sarabjeet Singh Nagpal → Jitendra Dhingra, Jagdeep Singh, Vipin and Ajay Singh Chhabra → return from Devendra Singh Sarraf’s home",
     "addressPa": "ਰਾਜਿੰਦਰ ਸਿੰਘ ਬੱਬਰ → ਬੀਬੀ ਰਣਜੀਤ ਕੌਰ → ਦਲਜੀਤ ਸਿੰਘ ਨਰੂਲਾ → ਗੁਲਸ਼ਨ ਅਰੋੜਾ → ਗੁਰਮੀਤ ਸਿੰਘ ਸਰਾਫ਼ → ਸਰਬਜੀਤ ਸਿੰਘ ਨਾਗਪਾਲ → ਜਿਤੇਂਦਰ ਢੀਂਗਰਾ, ਜਗਦੀਪ ਸਿੰਘ, ਵਿਪਿਨ ਅਤੇ ਅਜੈ ਸਿੰਘ ਛਾਬੜਾ → ਦੇਵੇਂਦਰ ਸਿੰਘ ਸਰਾਫ਼ ਦੇ ਘਰ ਤੋਂ ਵਾਪਸੀ",
-    "city": "Rampur",
-    "mapNameEn": "Rampur",
-    "mapNamePa": "ਰਾਮਪੁਰ",
-    "mapNameHi": "रामपुर",
-    "mapKind": "city",
-    "map": "https://www.google.com/maps/search/?api=1&query=Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-4",
@@ -76,12 +66,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Jaspal Singh and Surveer Singh (Milak Wale) → Makka Mill → Late Hazara Singh’s home",
     "addressPa": "ਜਸਪਾਲ ਸਿੰਘ ਅਤੇ ਸੁਰਵੀਰ ਸਿੰਘ (ਮਿਲਕ ਵਾਲੇ) → ਮੱਕਾ ਮਿੱਲ → ਸਵ. ਹਜ਼ਾਰਾ ਸਿੰਘ ਜੀ ਦਾ ਘਰ",
-    "city": "Rampur",
-    "mapNameEn": "Makka Mill",
-    "mapNamePa": "ਮੱਕਾ ਮਿੱਲ",
-    "mapNameHi": "मक्का मिल",
-    "mapKind": "landmark",
-    "map": "https://www.google.com/maps/search/?api=1&query=Makka%20Mill%2C%20Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-5",
@@ -97,12 +82,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Manohar Singh → Late Babu Tarachand → Hari Singh → Bismillah Building → Davinder Singh → Balvinder Singh (Fauji Dental Clinic)",
     "addressPa": "ਮਨੋਹਰ ਸਿੰਘ → ਸਵ. ਬਾਬੂ ਤਾਰਾਚੰਦ → ਹਰੀ ਸਿੰਘ → ਬਿਸਮਿੱਲਾਹ ਬਿਲਡਿੰਗ → ਦਵਿੰਦਰ ਸਿੰਘ → ਬਲਵਿੰਦਰ ਸਿੰਘ (ਫ਼ੌਜੀ ਡੈਂਟਲ ਕਲੀਨਿਕ)",
-    "city": "Rampur",
-    "mapNameEn": "Fauji Dental Clinic",
-    "mapNamePa": "ਫ਼ੌਜੀ ਡੈਂਟਲ ਕਲੀਨਿਕ",
-    "mapNameHi": "फौजी डेंटल क्लिनिक",
-    "mapKind": "landmark",
-    "map": "https://www.google.com/maps/search/?api=1&query=Fauji%20Dental%20Clinic%2C%20Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-6",
@@ -118,12 +98,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Harpal Singh (Katha Vachak) → Satendra Singh (Libaas Garment) → Dr Sunil Arora → Atar Singh → Jasneet Singh Vicky’s home",
     "addressPa": "ਹਰਪਾਲ ਸਿੰਘ (ਕਥਾ ਵਾਚਕ) → ਸਤੇਂਦਰ ਸਿੰਘ (ਲਿਬਾਸ ਗਾਰਮੈਂਟ) → ਡਾ. ਸੁਨੀਲ ਅਰੋੜਾ → ਅਤਰ ਸਿੰਘ → ਜਸਨੀਤ ਸਿੰਘ ਵਿੱਕੀ ਦੇ ਘਰ ਤੱਕ",
-    "city": "Rampur",
-    "mapNameEn": "Libaas Garment",
-    "mapNamePa": "ਲਿਬਾਸ ਗਾਰਮੈਂਟ",
-    "mapNameHi": "लिबास गारमेंट",
-    "mapKind": "landmark",
-    "map": "https://www.google.com/maps/search/?api=1&query=Libaas%20Garment%2C%20Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-7",
@@ -160,12 +135,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Omkar Singh → Gurcharan Singh Ahuja → Late Jagjeet Singh Ahuja → Jagjeet Singh Kaku Veer Ji (Parchoon Wale)",
     "addressPa": "ਓਮਕਾਰ ਸਿੰਘ → ਗੁਰਚਰਨ ਸਿੰਘ ਆਹੂਜਾ → ਸਵ. ਜਗਜੀਤ ਸਿੰਘ ਆਹੂਜਾ → ਜਗਜੀਤ ਸਿੰਘ ਕਾਕੂ ਵੀਰ ਜੀ (ਪਰਚੂਨ ਵਾਲੇ)",
-    "city": "Rampur",
-    "mapNameEn": "Rampur",
-    "mapNamePa": "ਰਾਮਪੁਰ",
-    "mapNameHi": "रामपुर",
-    "mapKind": "city",
-    "map": "https://www.google.com/maps/search/?api=1&query=Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-9",
@@ -202,12 +172,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Gurcharan Singh Ahuja Transport → Yadvendra Singh Kandhari → Narula Dhaba → Bobby Bus Service → Dr Gurjeet Singh Chaddha → return from Late Raghuveer Singh Uppal’s home → Taranjeet Singh Arhti’s Blessing Garden",
     "addressPa": "ਗੁਰਚਰਨ ਸਿੰਘ ਆਹੂਜਾ ਟਰਾਂਸਪੋਰਟ → ਯਾਦਵੇਂਦਰ ਸਿੰਘ ਕੰਧਾਰੀ → ਨਰੂਲਾ ਢਾਬਾ → ਬੌਬੀ ਬੱਸ ਸਰਵਿਸ → ਡਾ. ਗੁਰਜੀਤ ਸਿੰਘ ਚੱਢਾ → ਸਵ. ਰਘੁਵੀਰ ਸਿੰਘ ਉੱਪਲ ਦੇ ਘਰ ਤੋਂ ਵਾਪਸੀ → ਤਰਨਜੀਤ ਸਿੰਘ ਆੜ੍ਹਤੀ ਦਾ ਬਲੈਸਿੰਗ ਗਾਰਡਨ",
-    "city": "Rampur",
-    "mapNameEn": "Narula Dhaba",
-    "mapNamePa": "ਨਰੂਲਾ ਢਾਬਾ",
-    "mapNameHi": "नरूला ढाबा",
-    "mapKind": "landmark",
-    "map": "https://www.google.com/maps/search/?api=1&query=Narula%20Dhaba%2C%20Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-11",
@@ -244,12 +209,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Rajendra Singh Sona Veer Ji → Harminder Singh Photostat Wale’s lane → Ravinder Singh Tony → Late Mata Charan Kaur → Late Nihal Singh → Joginder Singh Transporter’s home",
     "addressPa": "ਰਾਜਿੰਦਰ ਸਿੰਘ ਸੋਨਾ ਵੀਰ ਜੀ → ਹਰਮਿੰਦਰ ਸਿੰਘ ਫੋਟੋਸਟੇਟ ਵਾਲਿਆਂ ਦੀ ਗਲੀ → ਰਵਿੰਦਰ ਸਿੰਘ ਟੋਨੀ → ਸਵ. ਮਾਤਾ ਚਰਨ ਕੌਰ → ਸਵ. ਨਿਹਾਲ ਸਿੰਘ → ਜੋਗਿੰਦਰ ਸਿੰਘ ਟਰਾਂਸਪੋਰਟਰ ਦੇ ਘਰ ਤੱਕ",
-    "city": "Rampur",
-    "mapNameEn": "Rampur",
-    "mapNamePa": "ਰਾਮਪੁਰ",
-    "mapNameHi": "रामपुर",
-    "mapKind": "city",
-    "map": "https://www.google.com/maps/search/?api=1&query=Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-13",
@@ -265,12 +225,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Jaspal Singh’s hotel → Arora Sweets → Batra Hotel → Mama Da Dhaba. Second route — Murari Lal Building, Guru Nanak Road → Chaddha Group office → Late Bishan Singh → Jagannath Chawla’s home",
     "addressPa": "ਜਸਪਾਲ ਸਿੰਘ ਦਾ ਹੋਟਲ → ਅਰੋੜਾ ਸਵੀਟਸ → ਬੱਤਰਾ ਹੋਟਲ → ਮਾਮਾ ਦਾ ਢਾਬਾ। ਦੂਜਾ ਰੂਟ — ਮੁਰਾਰੀ ਲਾਲ ਬਿਲਡਿੰਗ, ਗੁਰੂ ਨਾਨਕ ਰੋਡ → ਚੱਢਾ ਗਰੁੱਪ ਦਫ਼ਤਰ → ਸਵ. ਬਿਸ਼ਨ ਸਿੰਘ → ਜਗਨਨਾਥ ਚਾਵਲਾ ਦੇ ਘਰ ਤੱਕ",
-    "city": "Rampur",
-    "mapNameEn": "Arora Sweets",
-    "mapNamePa": "ਅਰੋੜਾ ਸਵੀਟਸ",
-    "mapNameHi": "अरोड़ा स्वीट्स",
-    "mapKind": "landmark",
-    "map": "https://www.google.com/maps/search/?api=1&query=Arora%20Sweets%2C%20Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-14",
@@ -286,12 +241,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Amarjeet Singh and Baljeet Singh Chhabra → Bhagat Singh (Accountant) → Manmohan Singh (AC Wale) → Late Babu Kundan Lal Gulati (Advocate) → Dr Meena Nehe’s home",
     "addressPa": "ਅਮਰਜੀਤ ਸਿੰਘ ਅਤੇ ਬਲਜੀਤ ਸਿੰਘ ਛਾਬੜਾ → ਭਗਤ ਸਿੰਘ (ਅਕਾਊਂਟੈਂਟ) → ਮਨਮੋਹਨ ਸਿੰਘ (ਏਸੀ ਵਾਲੇ) → ਸਵ. ਬਾਬੂ ਕੁੰਦਨ ਲਾਲ ਗੁਲਾਟੀ (ਐਡਵੋਕੇਟ) → ਡਾ. ਮੀਨਾ ਨੇਹੇ ਦੇ ਘਰ ਤੱਕ",
-    "city": "Rampur",
-    "mapNameEn": "Rampur",
-    "mapNamePa": "ਰਾਮਪੁਰ",
-    "mapNameHi": "रामपुर",
-    "mapKind": "city",
-    "map": "https://www.google.com/maps/search/?api=1&query=Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-15",
@@ -307,12 +257,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Late Babu Jagdish Lal → Harvinder Singh → Late Mata Ishwar Kaur → Nanak Singh → entire Labour Colony",
     "addressPa": "ਸਵ. ਬਾਬੂ ਜਗਦੀਸ਼ ਲਾਲ → ਹਰਵਿੰਦਰ ਸਿੰਘ → ਸਵ. ਮਾਤਾ ਈਸ਼ਵਰ ਕੌਰ → ਨਾਨਕ ਸਿੰਘ → ਸਾਰੀ ਲੇਬਰ ਕਾਲੋਨੀ",
-    "city": "Rampur",
-    "mapNameEn": "Labour Colony",
-    "mapNamePa": "ਲੇਬਰ ਕਾਲੋਨੀ",
-    "mapNameHi": "लेबर कॉलोनी",
-    "mapKind": "landmark",
-    "map": "https://www.google.com/maps/search/?api=1&query=Labour%20Colony%2C%20Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-16",
@@ -370,12 +315,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Amrik Singh, Heera Singh and Harjeet Singh (Dairy Wale) → entire lane of Babu Puranlal Arora (Bus Wale)",
     "addressPa": "ਅਮਰੀਕ ਸਿੰਘ, ਹੀਰਾ ਸਿੰਘ ਅਤੇ ਹਰਜੀਤ ਸਿੰਘ (ਡੇਅਰੀ ਵਾਲੇ) → ਬਾਬੂ ਪੂਰਨਲਾਲ ਅਰੋੜਾ (ਬੱਸ ਵਾਲੇ) ਦੀ ਸਾਰੀ ਗਲੀ",
-    "city": "Rampur",
-    "mapNameEn": "Rampur",
-    "mapNamePa": "ਰਾਮਪੁਰ",
-    "mapNameHi": "रामपुर",
-    "mapKind": "city",
-    "map": "https://www.google.com/maps/search/?api=1&query=Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-19",
@@ -391,12 +331,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Gurmeet Singh → Dalbir Singh → Darshan Singh Khurana → Babu Madan Lal Arora → Ripanjeet Singh (1313 Wale) → Gurpreet Singh’s flour mill",
     "addressPa": "ਗੁਰਮੀਤ ਸਿੰਘ → ਦਲਬੀਰ ਸਿੰਘ → ਦਰਸ਼ਨ ਸਿੰਘ ਖੁਰਾਣਾ → ਬਾਬੂ ਮਦਨ ਲਾਲ ਅਰੋੜਾ → ਰਿਪਨਜੀਤ ਸਿੰਘ (1313 ਵਾਲੇ) → ਗੁਰਪ੍ਰੀਤ ਸਿੰਘ ਜੀ ਦੀ ਚੱਕੀ",
-    "city": "Rampur",
-    "mapNameEn": "Rampur",
-    "mapNamePa": "ਰਾਮਪੁਰ",
-    "mapNameHi": "रामपुर",
-    "mapKind": "city",
-    "map": "https://www.google.com/maps/search/?api=1&query=Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-20",
@@ -412,12 +347,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Malkeet Singh (Janta TV) → Iqbal Singh Kandhari → Tirath Singh → Sukhwant Singh Atwal → Karnail Singh Advocate (Jasu Garments)",
     "addressPa": "ਮਲਕੀਤ ਸਿੰਘ (ਜਨਤਾ ਟੀਵੀ) → ਇਕਬਾਲ ਸਿੰਘ ਕੰਧਾਰੀ → ਤੀਰਥ ਸਿੰਘ → ਸੁਖਵੰਤ ਸਿੰਘ ਅਟਵਾਲ → ਕਰਨੈਲ ਸਿੰਘ ਐਡਵੋਕੇਟ (ਜਸੂ ਗਾਰਮੈਂਟਸ)",
-    "city": "Rampur",
-    "mapNameEn": "Janta TV",
-    "mapNamePa": "ਜਨਤਾ ਟੀਵੀ",
-    "mapNameHi": "जनता टीवी",
-    "mapKind": "landmark",
-    "map": "https://www.google.com/maps/search/?api=1&query=Janta%20TV%2C%20Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-21",
@@ -433,12 +363,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Satvinder Singh Ahuja → Kulwant Singh Gulati → Virendra Pal Singh Khurana → Late Inderjeet Singh Chitkara → Narendrapal Singh Lucky → Girish Lal Sharma (Govind Park)",
     "addressPa": "ਸਤਵਿੰਦਰ ਸਿੰਘ ਆਹੂਜਾ → ਕੁਲਵੰਤ ਸਿੰਘ ਗੁਲਾਟੀ → ਵੀਰੇਂਦਰ ਪਾਲ ਸਿੰਘ ਖੁਰਾਣਾ → ਸਵ. ਇੰਦਰਜੀਤ ਸਿੰਘ ਚਿਤਕਾਰਾ → ਨਰਿੰਦਰਪਾਲ ਸਿੰਘ ਲੱਕੀ → ਗਿਰੀਸ਼ ਲਾਲ ਸ਼ਰਮਾ (ਗੋਬਿੰਦ ਪਾਰਕ)",
-    "city": "Rampur",
-    "mapNameEn": "Govind Park",
-    "mapNamePa": "ਗੋਬਿੰਦ ਪਾਰਕ",
-    "mapNameHi": "गोविंद पार्क",
-    "mapKind": "landmark",
-    "map": "https://www.google.com/maps/search/?api=1&query=Govind%20Park%2C%20Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-22",
@@ -454,12 +379,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Manmohan Singh (LIC) → Surjeet Singh, Raju Hotel → Noor Mahal, Awas Vikas Colony",
     "addressPa": "ਮਨਮੋਹਨ ਸਿੰਘ (ਐਲਆਈਸੀ) → ਸੁਰਜੀਤ ਸਿੰਘ, ਰਾਜੂ ਹੋਟਲ → ਨੂਰ ਮਹਿਲ, ਆਵਾਸ ਵਿਕਾਸ ਕਾਲੋਨੀ",
-    "city": "Rampur",
-    "mapNameEn": "Noor Mahal Awas Vikas",
-    "mapNamePa": "ਨੂਰ ਮਹਿਲ ਆਵਾਸ ਵਿਕਾਸ",
-    "mapNameHi": "नूर महल आवास विकास",
-    "mapKind": "landmark",
-    "map": "https://www.google.com/maps/search/?api=1&query=Noor%20Mahal%20Awas%20Vikas%2C%20Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-23",
@@ -517,12 +437,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Baldev Singh Aulakh Mantri → Jasveer Singh → Jaspal Singh → Surendra Singh’s home, Buland Quarter",
     "addressPa": "ਬਲਦੇਵ ਸਿੰਘ ਔਲਖ ਮੰਤਰੀ → ਜਸਵੀਰ ਸਿੰਘ → ਜਸਪਾਲ ਸਿੰਘ → ਸੁਰਿੰਦਰ ਸਿੰਘ ਜੀ ਦਾ ਘਰ, ਬੁਲੰਦ ਕੁਆਰਟਰ",
-    "city": "Rampur",
-    "mapNameEn": "Buland Quarter",
-    "mapNamePa": "ਬੁਲੰਦ ਕੁਆਰਟਰ",
-    "mapNameHi": "बुलन्द क्वार्टर",
-    "mapKind": "landmark",
-    "map": "https://www.google.com/maps/search/?api=1&query=Buland%20Quarter%2C%20Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prabhat-26",
@@ -538,12 +453,7 @@ window.POH_INITIAL_PROGRAMS=[
     "source": "schedule2027",
     "addressEn": "Rajpal Singh, Avtar Singh and Amarjeet Singh (Chakki Wale) → Manjeet Singh Mata → Satpal Singh Ahuja → Gurdwara Guru Nanak Darbar lane. Nishan Sahib Chola ceremony follows.",
     "addressPa": "ਰਾਜਪਾਲ ਸਿੰਘ, ਅਵਤਾਰ ਸਿੰਘ ਅਤੇ ਅਮਰਜੀਤ ਸਿੰਘ (ਚੱਕੀ ਵਾਲੇ) → ਮਨਜੀਤ ਸਿੰਘ ਮਾਟਾ → ਸਤਪਾਲ ਸਿੰਘ ਆਹੂਜਾ → ਗੁਰਦੁਆਰਾ ਗੁਰੂ ਨਾਨਕ ਦਰਬਾਰ ਵਾਲੀ ਗਲੀ। ਉਪਰੰਤ ਨਿਸ਼ਾਨ ਸਾਹਿਬ ਜੀ ਨੂੰ ਚੋਲਾ ਚੜ੍ਹਾਉਣ ਦੀ ਰਸਮ।",
-    "city": "Rampur",
-    "mapNameEn": "Gurdwara Guru Nanak Darbar",
-    "mapNamePa": "ਗੁਰਦੁਆਰਾ ਗੁਰੂ ਨਾਨਕ ਦਰਬਾਰ",
-    "mapNameHi": "गुरुद्वारा गुरु नानक दरबार",
-    "mapKind": "landmark",
-    "map": "https://www.google.com/maps/search/?api=1&query=Gurdwara%20Guru%20Nanak%20Darbar%2C%20Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "nagar-kirtan",
@@ -551,17 +461,9 @@ window.POH_INITIAL_PROGRAMS=[
     "titlePa": "ਨਗਰ ਕੀਰਤਨ",
     "titleHi": "नगर कीर्तन",
     "titleEn": "Nagar Kirtan",
-    "addressPa": "ਸਮਾਂ ਅਤੇ ਰੂਟ ਪੈਂਫਲਿਟ ਵਿੱਚ ਦਰਜ ਨਹੀਂ ਹਨ।",
-    "addressHi": "पैम्पलेट में समय और मार्ग दर्ज नहीं हैं।",
-    "addressEn": "The notice does not list a time or route.",
     "venueKnown": false,
     "source": "schedule2027",
-    "city": "Rampur",
-    "mapNameEn": "Gurdwara Guru Nanak Darbar",
-    "mapNamePa": "ਗੁਰਦੁਆਰਾ ਗੁਰੂ ਨਾਨਕ ਦਰਬਾਰ",
-    "mapNameHi": "गुरुद्वारा गुरु नानक दरबार",
-    "mapKind": "organizer",
-    "map": "https://www.google.com/maps/search/?api=1&query=Gurdwara%20Guru%20Nanak%20Darbar%2C%20Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   },
   {
     "id": "prakash-parv",
@@ -571,15 +473,7 @@ window.POH_INITIAL_PROGRAMS=[
     "titleEn": "360th Prakash Parv of Sri Guru Gobind Singh Ji",
     "venueKnown": false,
     "source": "schedule2027",
-    "addressHi": "पैम्पलेट में समागम का समय और स्थान दर्ज नहीं हैं।",
-    "addressPa": "ਪੈਂਫਲਿਟ ਵਿੱਚ ਸਮਾਗਮ ਦਾ ਸਮਾਂ ਅਤੇ ਅਸਥਾਨ ਦਰਜ ਨਹੀਂ ਹਨ।",
-    "addressEn": "The pamphlet does not list a program time or venue.",
-    "city": "Rampur",
-    "mapNameEn": "Gurdwara Guru Nanak Darbar",
-    "mapNamePa": "ਗੁਰਦੁਆਰਾ ਗੁਰੂ ਨਾਨਕ ਦਰਬਾਰ",
-    "mapNameHi": "गुरुद्वारा गुरु नानक दरबार",
-    "mapKind": "organizer",
-    "map": "https://www.google.com/maps/search/?api=1&query=Gurdwara%20Guru%20Nanak%20Darbar%2C%20Rampur%2C%20Uttar%20Pradesh%2C%20India"
+    "city": "Rampur"
   }
 ];
 window.POH_PROGRAM_CLOCK = (() => {
