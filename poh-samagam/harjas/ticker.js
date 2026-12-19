@@ -2,9 +2,9 @@
 /* Reliable CSS-transform marquee; the next program remains still, all later dates scroll. */
 (function(){
  const $=id=>document.getElementById(id);
- const rails=[{main:$('noticeTop'),track:$('noticeTopTrack')},{main:$('noticeBottom'),track:$('noticeBottomTrack')}];
+ const rails=[{main:$('noticeTop'),track:$('noticeTopTrack')}];
  if(rails.some(x=>!x.main||!x.track))return;
- let programs=window.POH_INITIAL_PROGRAMS||[],notices={},step=0,lastKey='';
+ let programs=window.POH_INITIAL_PROGRAMS||[],notices={},lastKey='';
  const language=()=>['pa','hi','en'].includes(document.documentElement.lang)?document.documentElement.lang:'pa';
  const names={pa:'ਅਗਲਾ ਸਮਾਗਮ',hi:'अगला समागम',en:'Next Samagam'};
  const empty={pa:'ਅਗਲੇ ਸਮਾਗਮ ਦੀ ਜਾਣਕਾਰੀ ਜਲਦੀ',hi:'अगले समागम की जानकारी जल्द',en:'Next program to be announced'};
@@ -22,26 +22,18 @@
   return date+' · '+title;
  }
  function updateMain(){
-  const p=all()[0];
-  for(const rail of rails){
-   rail.main.replaceChildren();
-   const group=document.createElement('div');
-   group.className='ticker-group';
-   for(const lang of [language()]){
-    const item=document.createElement('span');
-    item.className='ticker-entry ticker-next-entry';
-    item.lang=lang;
-    const note=rail===rails[0]?notices[lang]:'';
-    item.textContent=(note?note+' · ':'')+(p?names[lang]+' · '+describe(p,lang):empty[lang]);
-    group.append(item);
-   }
-   rail.main.append(group,group.cloneNode(true));
-   const width=group.getBoundingClientRect().width||group.scrollWidth;
-   rail.main.style.setProperty('--scroll-seconds',Math.max(14,Math.round(width/62))+'s');
-   rail.main.classList.remove('ticker-running');
-   void rail.main.offsetWidth;
-   rail.main.classList.add('ticker-running');
-  }
+  const lang=language(), p=all()[0], main=rails[0].main;
+  const rail=main.closest('.notice-rail');
+  const upcoming={pa:'ਆਉਣ ਵਾਲੇ',hi:'आगामी',en:'Upcoming'};
+  rail.querySelector('.notice-label').textContent=names[lang];
+  rail.querySelector('.notice-sub-label').textContent=upcoming[lang];
+  rail.setAttribute('aria-label',upcoming[lang]);
+  const item=document.createElement('span');
+  item.className='ticker-entry ticker-next-entry';
+  item.lang=lang;
+  const note=notices[lang];
+  item.textContent=[note,p?describe(p,lang):empty[lang]].filter(Boolean).join(' · ');
+  main.replaceChildren(item);
  }
  function updateTracks(force){
   const next=all().slice(1);
@@ -63,7 +55,9 @@
    }else{
     const item=document.createElement('span');item.className='ticker-entry';item.textContent=empty[language()];group.append(item);
    }
-   outer.append(group,group.cloneNode(true));
+   const duplicate=group.cloneNode(true);
+   duplicate.setAttribute('aria-hidden','true');
+   outer.append(group,duplicate);
    // Animation starts immediately; duplicate groups provide a seamless wrap.
    const width=group.getBoundingClientRect().width||group.scrollWidth;
    outer.style.setProperty('--scroll-seconds',Math.max(12,Math.round(width/105))+'s');

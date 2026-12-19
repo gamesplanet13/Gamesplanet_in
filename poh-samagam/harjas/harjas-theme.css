@@ -261,3 +261,15 @@ body.harjas-theme > header .compact-menu .compact-dropdown :is(a,button):hover {
 body.harjas-theme > header .compact-menu svg { stroke: currentColor !important; }
 
 .harjas-theme #live .video-title { color: var(--gold-light); }
+
+.harjas-theme { padding-bottom: 0; }
+.harjas-theme .floatwa { bottom: max(16px, env(safe-area-inset-bottom)); }
+.harjas-theme main > section[id] { scroll-margin-top: calc(var(--notice-h) + 56px); }
+.harjas-theme .notice-current { flex: 1; min-width: 0; }
+.harjas-theme .notice-current .ticker-next-entry {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 0;
+}
+.harjas-theme .notice-current .ticker-next-entry::after { content: none; }
