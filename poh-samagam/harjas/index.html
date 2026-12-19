@@ -569,6 +569,17 @@ header .compact-menu .compact-dropdown :focus-visible,header .compact-menu .menu
 .program-agenda strong{color:#ffe0a2;overflow-wrap:anywhere}
 @media(max-width:400px){.program-agenda li{grid-template-columns:1fr;gap:.1rem}}
 .hero .hero-text{min-height:330px;display:grid;place-items:center;background:radial-gradient(ellipse at top,#285365,#142c38 73%);text-align:center;color:#fff4df}.hero .hero-text h1,.hero .hero-text p{color:#fff4df;text-shadow:none}.hero .hero-text .eyebrow{color:#f1cf8b}.hero .actions{justify-content:center}.hero .hero-text .wrap{padding-block:60px}.program-address{white-space:pre-line}
+
+.hero h1{white-space:pre-line}
+#nextBody.upcoming{display:block;padding:0}
+#nextBody .harjas-card{width:100%}
+.harjas-card{display:flex;flex-direction:column;gap:10px}
+.harjas-card .harjas-date{display:block;font-size:clamp(1.4rem,3vw,2rem);line-height:1.3;font-weight:800;color:#612035}
+.harjas-card h3,.harjas-card h4,.harjas-card p{margin:0}
+.harjas-meta{display:flex;gap:6px;flex-wrap:wrap}
+.harjas-route{padding:12px 0;border-block-start:1px solid #b68b4870;line-height:1.65}
+.harjas-location{margin-top:auto;display:grid;justify-items:start;gap:6px}
+.harjas-location span{font-size:.9rem}
 </style><link rel="stylesheet" href="./radio.css"><script>
 if (new URLSearchParams(location.search).get('control') === '1') document.documentElement.classList.add('poh-control');
 </script></head>
@@ -633,11 +644,11 @@ if (new URLSearchParams(location.search).get('control') === '1') document.docume
  syncView();
 })();
 </script>
-<script src="./programs-2027.js"></script>
+<script src="./programs-2027.js?v=2"></script>
 <script id="pohPeerScript" src="https://gamesplanet13.github.io/gurbanisearch/peerjs-1.5.5.min.js?v=20261118" defer></script>
 <script src="https://gamesplanet13.github.io/gurbanisearch/gurbani-peer-manager.js?v=20261133" defer></script>
 <script src="./sangat-pankti.js?v=20261125-pankti-punjabi" defer></script>
-<script src="./ticker.js?v=20261207-start-time" defer></script>
+<script src="./ticker.js?v=harjas-2" defer></script>
 <script src="./youtube-player.js?v=20261128-latest-replay" defer></script>
 <script src="./engagement.js?v=20261126-app-subscribe" defer></script>
 
@@ -716,13 +727,44 @@ function refreshSchedule(){
  window.dispatchEvent(new CustomEvent('poh:schedule',{detail:events}));
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSchedule()});
+
+const programLabels={"pa":{"hero":"360ਵਾਂ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸਾਹਿਬ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਮਹਾਰਾਜ · 15.01.2027\nਪ੍ਰਭਾਤ ਫੇਰੀ ਦਾ ਪ੍ਰੋਗਰਾਮ","all":"ਸਾਰੇ ਪ੍ਰੋਗਰਾਮ","upcoming":"ਚੱਲ ਰਹੇ ਅਤੇ ਆਉਣ ਵਾਲੇ","past":"ਪਿਛਲੇ ਪ੍ਰੋਗਰਾਮ","route":"ਪ੍ਰਭਾਤ ਫੇਰੀ ਦਾ ਰੂਟ","venue":"ਅਸਥਾਨ ਦੀ ਜਾਣਕਾਰੀ","timeUnknown":"ਸਮਾਂ ਦਰਜ ਨਹੀਂ ਹੈ","five":"ਸਵੇਰੇ 5:30 ਵਜੇ","ongoing":"ਚੱਲ ਰਿਹਾ ਹੈ","start":"ਸ਼ੁਰੂਆਤੀ ਥਾਂ / ਇਲਾਕਾ","landmark":"ਰੂਟ ਦਾ ਨਿਸ਼ਾਨ","city":"ਰਾਮਪੁਰ ਦਾ ਨਕਸ਼ਾ · ਪੱਕਾ ਪਿੰਨ ਦਰਜ ਨਹੀਂ","organizer":"ਪ੍ਰਬੰਧਕ ਗੁਰਦੁਆਰਾ · ਪ੍ਰੋਗਰਾਮ ਦਾ ਅਸਥਾਨ ਦਰਜ ਨਹੀਂ","maps":"Google Maps ਖੋਲ੍ਹੋ","cityName":"ਰਾਮਪੁਰ, ਉੱਤਰ ਪ੍ਰਦੇਸ਼"},"hi":{"hero":"360 वां प्रकाश पर्व साहिब श्री गुरु गोविंद सिंह जी महाराज 15.01.2027 के सम्बन्ध में\nप्रोग्राम प्रभात फेरी","all":"सभी कार्यक्रम","upcoming":"चल रहे और आगामी","past":"पिछले कार्यक्रम","route":"प्रभात फेरी का मार्ग","venue":"स्थान की जानकारी","timeUnknown":"समय दर्ज नहीं है","five":"सुबह 5:30 बजे","ongoing":"चल रहा है","start":"शुरुआती स्थान / इलाका","landmark":"मार्ग का पहचान-स्थल","city":"रामपुर का नक्शा · सटीक पिन दर्ज नहीं है","organizer":"आयोजक गुरुद्वारा · कार्यक्रम स्थल दर्ज नहीं है","maps":"Google Maps खोलें","cityName":"रामपुर, उत्तर प्रदेश"},"en":{"hero":"360th Prakash Parv of Sri Guru Gobind Singh Ji Maharaj · 15.01.2027\nPrabhat Pheri Programme","all":"All programmes","upcoming":"Ongoing and upcoming","past":"Past programmes","route":"Prabhat Pheri route","venue":"Venue information","timeUnknown":"Time not listed","five":"5:30 AM IST","ongoing":"Ongoing","start":"Starting point / area","landmark":"Route landmark","city":"Rampur map · exact pin not listed","organizer":"Organising gurdwara · programme venue not listed","maps":"Open Google Maps","cityName":"Rampur, Uttar Pradesh"}};
 function programDateLabel(date){
+ const instant=new Date(date+'T12:00:00Z');
  if(lang==='pa'){
-  const [year,month,day]=date.split('-').map(Number);
   const months=['ਜਨਵਰੀ','ਫ਼ਰਵਰੀ','ਮਾਰਚ','ਅਪ੍ਰੈਲ','ਮਈ','ਜੂਨ','ਜੁਲਾਈ','ਅਗਸਤ','ਸਤੰਬਰ','ਅਕਤੂਬਰ','ਨਵੰਬਰ','ਦਸੰਬਰ'];
-  return day+' '+months[month-1]+' '+year;
+  const days=['ਐਤਵਾਰ','ਸੋਮਵਾਰ','ਮੰਗਲਵਾਰ','ਬੁੱਧਵਾਰ','ਵੀਰਵਾਰ','ਸ਼ੁੱਕਰਵਾਰ','ਸ਼ਨੀਵਾਰ'];
+  return days[instant.getUTCDay()]+', '+instant.getUTCDate()+' '+months[instant.getUTCMonth()]+' '+instant.getUTCFullYear();
  }
- return new Date(date+'T12:00').toLocaleDateString(lang==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'long',year:'numeric'});
+ return new Intl.DateTimeFormat(lang==='hi'?'hi-IN':'en-IN',{dateStyle:'full',timeZone:'UTC'}).format(instant);
+}
+function showProgram(e,now){
+ const labels=programLabels[lang],isRoute=e.id?.startsWith('prabhat-')===true;
+ const card=node('article','event harjas-card');
+ const date=node('time','harjas-date',programDateLabel(e.date));
+ date.dateTime=e.date;
+ const meta=node('div','harjas-meta');
+ meta.append(node('span','chip',e.time==='05:30'?labels.five:programClock.timeLabel(e)||labels.timeUnknown));
+ if(e.time&&e.endTime&&!programClock.isUpcoming(e,now)&&programClock.isActive(e,now))meta.append(node('span','chip',labels.ongoing));
+ card.append(date,node('h3','',programHeading(e)),meta);
+ appendOrganizer(card,e);
+ const route=venueFor(e);
+ if(route){
+  const details=node('div','harjas-route');
+  details.append(node('h4','',isRoute?labels.route:labels.venue));
+  details.append(node('p','',route));
+  card.append(details);
+ }
+ if(hasMap(e)){
+  const location=node('div','harjas-location');
+  const mapName=translated(e,'mapName');
+  if(mapName&&e.mapKind!=='city')location.append(node('strong','',mapName));
+  location.append(node('span','',labels[e.mapKind]||labels.cityName));
+  const link=node('a','btn',labels.maps+' ↗');
+  link.href=loc(e);link.target='_blank';link.rel='noopener';
+  location.append(link);card.append(location);
+ }
+ return card;
 }
 function scheduleCards(rows,filter,now){return rows.filter(e=>filter==='all'||(filter==='upcoming'?programClock.isActive(e,now):!programClock.isActive(e,now)))}
 function agendaLine(e){
@@ -737,7 +779,30 @@ function appendAgenda(container,agenda){
  }
  container.append(list);
 }
-function render(){scheduleRefresh();document.documentElement.lang=lang;$('lang').value=lang;document.querySelectorAll('[data-t]').forEach(el=>el.textContent=text(el.dataset.t));const filter=$('filter').value,now=Date.now();const list=scheduleCards(ordered(),filter,now);const host=$('events');host.replaceChildren();if(!list.length)host.append(node('div','empty',text('noEvents')));list.forEach(e=>{const a=node('article','event');const plate=programPlate(e);if(plate)a.dataset.programPlate=plate;const isRagi=e.id==='poster2026-1127-2',isRain=plate==='rain-sabai';const top=node('div','program-card-top');if(!e.noProgram&&(e.agenda||[e]).some(slot=>!programClock.isUpcoming(slot,now)&&programClock.isActive(slot,now)))top.append(node('span','chip',({pa:'ਚੱਲ ਰਿਹਾ ਹੈ',hi:'चल रहा है',en:'Ongoing'})[lang]));top.append(node('span','chip event-date-time',[programDateLabel(e.date),programClock.timeLabel(e)].filter(Boolean).join('  ·  ')));a.append(top);if(isGurdwaraProgram(e))a.append(gurdwaraBadge());if(isRain)a.append(node('span','samagam-banner',({pa:'ਗੁਰਮਤਿ ਕੀਰਤਨ ਸਮਾਗਮ',hi:'गुरमत कीर्तन समागम',en:'Gurmat Kirtan Samagam'})[lang]));a.append(node('h3','',programHeading(e)));if(e.agenda)appendAgenda(a,e.agenda);appendOrganizer(a,e);if(translated(e,'occasion'))a.append(node('p','meta',text('occasion')+': '+translated(e,'occasion')));const eVenue=venueFor(e);if(eVenue)a.append(node('div','meta program-address',eVenue));if(hasMap(e)){if(e.map&&!e.address){const place=node('div','meta map-place','📍 '+({pa:'Google Maps ’ਤੇ ਸਥਾਨ ਦਿੱਤਾ ਗਿਆ ਹੈ',hi:'Google Maps पर स्थान उपलब्ध है',en:'Location available on Google Maps'}[lang]));a.append(place)}const link=node('a','btn',text('map')+' ↗');link.href=loc(e);link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',translated(e,'title')+' — '+text('map'));a.append(link)}host.append(a)});const next=ordered().find(e=>!e.noProgram&&future(e)),n=$('nextBody');n.replaceChildren();const nextPlate=next&&programPlate(next);if(nextPlate)n.dataset.programPlate=nextPlate;else delete n.dataset.programPlate;n.classList.toggle('no-upcoming',!next);if(!next){const d=node('div');d.append(node('h3','',text('soon')));n.append(d)}else{const d=node('div','datebox');d.append(node('span','',new Date(next.date+'T12:00').getDate()),node('small','',new Date(next.date+'T12:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'})));if(programClock.timeLabel(next))d.append(node('small','next-date-time',programClock.timeLabel(next)));const desc=node('div');const top=node('div','program-card-top');top.append(node('span','chip',translated(next,'occasion')));desc.append(top,node('h3','',next.id==='poster2026-1127-2'?translated(next,'title').split(';')[0].trim():programHeading(next)));appendOrganizer(desc,next);if(next.id==='poster2026-1127-2')desc.append(node('div','featured-ragi',({pa:'ਵਿਸ਼ੇਸ਼ ਰਾਗੀ: ਭਾਈ ਸਰਬਜੀਤ ਸਿੰਘ ਜੀ ਪਟਨਾ ਸਾਹਿਬ ਵਾਲੇ',hi:'विशेष रागी: भाई सरबजीत सिंह जी पटना साहिब वाले',en:'Special Ragi: Bhai Sarabjit Singh Ji Patna Sahib Wale'})[lang]));if(isGurdwaraProgram(next))desc.append(gurdwaraBadge());const nextVenue=venueFor(next);if(nextVenue)desc.append(node('div','meta program-address',nextVenue));n.append(d,desc);if(hasMap(next)){const a=node('a','btn',text('map')+' ↗');a.href=loc(next);a.target='_blank';a.rel='noopener';n.append(a)}}renderSettings()}function youtubeId(input){const s=(input||'').trim();if(/^[\w-]{11}$/.test(s))return s;try{const u=new URL(s);if(!['youtube.com','www.youtube.com','m.youtube.com','youtu.be'].includes(u.hostname))return '';const id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/\/(?:live|embed|shorts)\/([\w-]{11})/)?.[1];return /^[\w-]{11}$/.test(id||'')?id:''}catch{return ''}}function renderSettings(){ $('contactName').textContent=settings.name||'Amarjeet Singh';let wa=(settings.wa||'').replace(/\D/g,'');$('contactNumber').textContent=wa.length>=10?'+'+wa:'Number not configured';$('contactNumber').href=wa.length>=10?'tel:+'+wa:'#suggestions';$('callLink').href=wa.length>=10?'tel:+'+wa:'#suggestions';$('floatWa').classList.toggle('hidden',wa.length<10);if(wa.length>=10){const url='https://wa.me/'+wa+'?text='+encodeURIComponent(({pa:'ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ, ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ ਜੀ।',hi:'वाहेगुरु जी का खालसा, वाहेगुरु जी की फतेह जी।',en:'Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh Ji.'})[lang]||'Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh Ji.');$('floatWa').href=url;$('contactLink').href=url;$('contactLink').target='_blank'}window.dispatchEvent(new CustomEvent('poh:settings',{detail:settings}))}
+function render(){
+ scheduleRefresh();
+ document.documentElement.lang=lang;
+ $('lang').value=lang;
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=text(el.dataset.t));
+ const labels=programLabels[lang];
+ const heading=document.querySelector('.hero h1');
+ heading.lang=lang;
+ heading.textContent=labels.hero;
+ document.title=labels.hero.replace('\n',' | ');
+ const filter=$('filter');
+ filter.setAttribute('aria-label',text('schedule'));
+ for(const option of filter.options)option.textContent=labels[option.value];
+ const now=Date.now(),rows=ordered(),shown=scheduleCards(rows,filter.value,now);
+ const host=$('events');
+ host.replaceChildren(...shown.map(e=>showProgram(e,now)));
+ if(!shown.length)host.append(node('div','empty',text('noEvents')));
+ const next=rows.find(e=>!e.noProgram&&future(e)),container=$('nextBody');
+ container.classList.toggle('no-upcoming',!next);
+ container.replaceChildren(next?showProgram(next,now):node('h3','',text('soon')));
+ window.dispatchEvent(new Event('harjas:language'));
+ renderSettings();
+}
+function youtubeId(input){const s=(input||'').trim();if(/^[\w-]{11}$/.test(s))return s;try{const u=new URL(s);if(!['youtube.com','www.youtube.com','m.youtube.com','youtu.be'].includes(u.hostname))return '';const id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/\/(?:live|embed|shorts)\/([\w-]{11})/)?.[1];return /^[\w-]{11}$/.test(id||'')?id:''}catch{return ''}}function renderSettings(){ $('contactName').textContent=settings.name||'Amarjeet Singh';let wa=(settings.wa||'').replace(/\D/g,'');$('contactNumber').textContent=wa.length>=10?'+'+wa:'Number not configured';$('contactNumber').href=wa.length>=10?'tel:+'+wa:'#suggestions';$('callLink').href=wa.length>=10?'tel:+'+wa:'#suggestions';$('floatWa').classList.toggle('hidden',wa.length<10);if(wa.length>=10){const url='https://wa.me/'+wa+'?text='+encodeURIComponent(({pa:'ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ, ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ ਜੀ।',hi:'वाहेगुरु जी का खालसा, वाहेगुरु जी की फतेह जी।',en:'Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh Ji.'})[lang]||'Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh Ji.');$('floatWa').href=url;$('contactLink').href=url;$('contactLink').target='_blank'}window.dispatchEvent(new CustomEvent('poh:settings',{detail:settings}))}
 $('lang').addEventListener('change',e=>{lang=e.target.value;localStorage.setItem('prakash-parv-lang',lang);render()});$('menuToggle').onclick=()=>{const m=$('compactMenu');const open=m.classList.toggle('hidden')===false;$('menuToggle').setAttribute('aria-expanded',String(open))};document.addEventListener('click',e=>{if(!e.target.closest('.compact-menu')){$('compactMenu').classList.add('hidden');$('menuToggle').setAttribute('aria-expanded','false')}});$('menuSuggest').onclick=()=>{$('compactMenu').classList.add('hidden')};$('filter').addEventListener('change',render);$('adminBtn').onclick=()=>{$('compactMenu').classList.add('hidden');$('overlay').classList.remove('hidden')};$('closeAdmin').onclick=()=>{$('overlay').classList.add('hidden')};$('overlay').onclick=e=>{if(!controlPage&&e.target===$('overlay'))$('overlay').classList.add('hidden')};document.addEventListener('keydown',e=>{if(!controlPage&&e.key==='Escape')$('overlay').classList.add('hidden')});$('showEvents').onclick=()=>showPanel('eventPanel');$('showRadio').onclick=()=>showPanel('radioPanel');$('showSettings').onclick=()=>showPanel('settingsPanel');$('showSuggestions').onclick=()=>showPanel('suggestPanel');const controlPage=document.documentElement.classList.contains('poh-control');
 if(controlPage){
  $('overlay').classList.remove('hidden');

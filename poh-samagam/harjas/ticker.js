@@ -5,7 +5,8 @@
  const rails=[{main:$('noticeTop'),track:$('noticeTopTrack')},{main:$('noticeBottom'),track:$('noticeBottomTrack')}];
  if(rails.some(x=>!x.main||!x.track))return;
  let programs=window.POH_INITIAL_PROGRAMS||[],notices={},step=0,lastKey='';
- const langs=['pa','hi','en'], names={pa:'ਅਗਲਾ ਸਮਾਗਮ',hi:'अगला समागम',en:'Next Samagam'};
+ const language=()=>['pa','hi','en'].includes(document.documentElement.lang)?document.documentElement.lang:'pa';
+ const names={pa:'ਅਗਲਾ ਸਮਾਗਮ',hi:'अगला समागम',en:'Next Samagam'};
  const empty={pa:'ਅਗਲੇ ਸਮਾਗਮ ਦੀ ਜਾਣਕਾਰੀ ਜਲਦੀ',hi:'अगले समागम की जानकारी जल्द',en:'Next program to be announced'};
  const locales={pa:'pa-IN',hi:'hi-IN',en:'en-IN'};
  function all(){
@@ -14,7 +15,9 @@
    .sort((a,b)=>(a.date+' '+(a.time||'')).localeCompare(b.date+' '+(b.time||'')));
  }
  function describe(p,l){
-  const date=new Date(p.date+'T12:00:00').toLocaleDateString(locales[l],{day:'numeric',month:'short',year:'numeric'});
+  const [y,m,d]=p.date.split('-').map(Number);
+  const paMonths=['ਜਨ','ਫ਼ਰ','ਮਾਰਚ','ਅਪ੍ਰੈਲ','ਮਈ','ਜੂਨ','ਜੁਲਾਈ','ਅਗ','ਸਤੰ','ਅਕਤੂ','ਨਵੰ','ਦਸੰ'];
+  const date=l==='pa'?d+' '+paMonths[m-1]+' '+y:new Intl.DateTimeFormat(locales[l],{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d)));
   const title=p['title'+l[0].toUpperCase()+l.slice(1)]||p.titlePa||p.titleEn||'';
   return date+' · '+title;
  }
@@ -24,7 +27,7 @@
    rail.main.replaceChildren();
    const group=document.createElement('div');
    group.className='ticker-group';
-   for(const lang of langs){
+   for(const lang of [language()]){
     const item=document.createElement('span');
     item.className='ticker-entry ticker-next-entry';
     item.lang=lang;
@@ -51,14 +54,14 @@
    const group=document.createElement('div');
    group.className='ticker-group';
    if(next.length){
-    for(const p of next)for(const lang of langs){
+    for(const p of next)for(const lang of [language()]){
      const item=document.createElement('span');
      item.className='ticker-entry';item.lang=lang;
      item.textContent=describe(p,lang);
      group.append(item);
     }
    }else{
-    const item=document.createElement('span');item.className='ticker-entry';item.textContent=empty.pa+' · '+empty.hi+' · '+empty.en;group.append(item);
+    const item=document.createElement('span');item.className='ticker-entry';item.textContent=empty[language()];group.append(item);
    }
    outer.append(group,group.cloneNode(true));
    // Animation starts immediately; duplicate groups provide a seamless wrap.
@@ -72,5 +75,6 @@
  function refresh(force=false){updateTracks(force);updateMain()}
  window.addEventListener('poh:schedule',e=>{if(Array.isArray(e.detail)){programs=e.detail;refresh(true)}});
  window.addEventListener('poh:settings',e=>{const s=e.detail||{};notices={pa:s.announcementPa||'',hi:s.announcementHi||'',en:s.announcementEn||''};updateMain()});
+ window.addEventListener('harjas:language',()=>refresh(true));
  refresh(true);setInterval(()=>refresh(),60000);
 })();
