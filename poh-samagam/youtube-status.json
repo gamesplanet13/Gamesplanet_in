@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-12-20T17:25:57.239746Z",
-  "live": {
-    "videoId": "rTLaHUArX9M",
-    "title": "LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  | S. AJEET SINGH JI (JEETU VEERJI ) DE GHAR | 20.DEC.2026 ||",
-    "date": null
-  },
+  "checkedAt": "2026-12-20T17:26:59.658407Z",
+  "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "rTLaHUArX9M",
+      "title": "LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  | S. AJEET SINGH JI (JEETU VEERJI ) DE GHAR | 20.DEC.2026 ||",
+      "date": null
+    },
     {
       "videoId": "gXM1E7sb2SE",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | EHSAAS AE THANDA BURJ | 20.DEC.2026 || 🔴",
@@ -61,11 +62,6 @@
     {
       "videoId": "9zo5z6mZPpw",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. TARANJEET SINGH JI  DE GHAR | 08.DEC.2026 || 🔴",
-      "date": null
-    },
-    {
-      "videoId": "MNPg61SP2aI",
-      "title": "Akaal Ji Sahai Tv is live",
       "date": null
     }
   ],
