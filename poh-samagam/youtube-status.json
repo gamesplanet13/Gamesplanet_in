@@ -1,18 +1,12 @@
 {
-  "checkedAt": "2026-12-19T22:00:00.505789Z",
-  "live": null,
-  "upcoming": {
+  "checkedAt": "2026-12-20T00:06:39.193491Z",
+  "live": {
     "videoId": "gXM1E7sb2SE",
     "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | EHSAAS AE THANDA BURJ | 20.DEC.2026 || 🔴",
-    "date": "2026-12-19T21:30:00+00:00"
+    "date": null
   },
-  "upcomingStreams": [
-    {
-      "videoId": "gXM1E7sb2SE",
-      "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | EHSAAS AE THANDA BURJ | 20.DEC.2026 || 🔴",
-      "date": "2026-12-19T21:30:00+00:00"
-    }
-  ],
+  "upcoming": null,
+  "upcomingStreams": [],
   "recordings": [
     {
       "videoId": "CL3E-UPDGE8",
