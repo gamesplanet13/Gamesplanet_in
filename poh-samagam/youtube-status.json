@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-12-20T01:23:43.488431Z",
-  "live": {
-    "videoId": "gXM1E7sb2SE",
-    "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | EHSAAS AE THANDA BURJ | 20.DEC.2026 || 🔴",
-    "date": null
-  },
+  "checkedAt": "2026-12-20T01:25:46.667045Z",
+  "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "gXM1E7sb2SE",
+      "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | EHSAAS AE THANDA BURJ | 20.DEC.2026 || 🔴",
+      "date": null
+    },
     {
       "videoId": "CL3E-UPDGE8",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  |S.ਨਰਿੰਦਰ ਸਿੰਘ ਜੀ (ਬਿੱਟੂ ਵੀਰਜੀ)I DE GHAR | 18.DEC.2026 || 🔴",
@@ -61,11 +62,6 @@
     {
       "videoId": "MNPg61SP2aI",
       "title": "Akaal Ji Sahai Tv is live",
-      "date": null
-    },
-    {
-      "videoId": "bW-07c7l2mM",
-      "title": "🔴LIVE | PRAKASH PURAB GURU NANAK DEV JI || G. BUDDA DAL , GAGAN, MORADABAD || 07.12.2026 || 🔴",
       "date": null
     }
   ],
