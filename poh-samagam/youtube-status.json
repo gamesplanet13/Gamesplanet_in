@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-12-21T17:40:34.239860Z",
-  "live": {
-    "videoId": "Qio0AzAJ_2o",
-    "title": "LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  | S. RIPANJEET SINGH ( ISHU VEERJI ) DE GHAR | 21.DEC.2026 |",
-    "date": null
-  },
+  "checkedAt": "2026-12-21T17:41:36.357656Z",
+  "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "Qio0AzAJ_2o",
+      "title": "LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  | S. RIPANJEET SINGH ( ISHU VEERJI ) DE GHAR | 21.DEC.2026 |",
+      "date": null
+    },
     {
       "videoId": "rTLaHUArX9M",
       "title": "LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  | S. AJEET SINGH JI (JEETU VEERJI ) DE GHAR | 20.DEC.2026 ||",
@@ -61,11 +62,6 @@
     {
       "videoId": "FUPo8yNUw_c",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. GURBACHAN SINGH JI PARDESI JI DE GHAR | 09.DEC.2026 ||",
-      "date": null
-    },
-    {
-      "videoId": "9zo5z6mZPpw",
-      "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. TARANJEET SINGH JI  DE GHAR | 08.DEC.2026 || 🔴",
       "date": null
     }
   ],
