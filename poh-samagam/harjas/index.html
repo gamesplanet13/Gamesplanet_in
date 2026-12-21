@@ -580,7 +580,16 @@ header .compact-menu .compact-dropdown :focus-visible,header .compact-menu .menu
 .harjas-route{padding:12px 0;border-block-start:1px solid #b68b4870;line-height:1.65}
 .harjas-location{margin-top:auto;display:grid;justify-items:start;gap:6px}
 .harjas-location span{font-size:.9rem}
-</style><link rel="stylesheet" href="./radio.css"><link rel="stylesheet" href="./harjas-theme.css?v=7"><script>
+</style><link rel="stylesheet" href="./radio.css"><link rel="stylesheet" href="./harjas-theme.css?v=7"><style>
+/* Large, legible date/time header and routes for the next programme and schedule. */
+body.harjas-theme .harjas-card .harjas-date-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 12px;border:1px solid #9c7d48;border-radius:7px;background:#302416;color:#ffe4a5;min-width:0}
+body.harjas-theme .harjas-card .harjas-date-row .harjas-date{padding:0;border:0;background:none;color:#ffe4a5;font-size:clamp(1.12rem,3.7vw,1.65rem);font-weight:800;line-height:1.35;min-width:0;overflow-wrap:normal}
+body.harjas-theme .harjas-card .harjas-time{font-size:clamp(.95rem,3.2vw,1.4rem);font-weight:800;line-height:1.4;color:#fff4dc;text-align:right;max-width:13ch;overflow-wrap:normal}
+body.harjas-theme .harjas-card .harjas-route{padding:9px 0 4px}
+body.harjas-theme .harjas-card .harjas-route h4{font-size:clamp(1.22rem,4vw,1.65rem);font-weight:800;color:#ffe4a5;margin:0 0 7px;line-height:1.35}
+body.harjas-theme .harjas-card .harjas-route p{font-size:clamp(1.08rem,3.7vw,1.42rem);font-weight:750;color:#fff4dc;line-height:1.65}
+@media(max-width:375px){body.harjas-theme .harjas-card .harjas-date-row{padding:9px 8px;gap:5px}body.harjas-theme .harjas-card .harjas-time{max-width:11ch}}
+</style><script>
 if (new URLSearchParams(location.search).get('control') === '1') document.documentElement.classList.add('poh-control');
 </script></head>
 <body class="harjas-theme">
@@ -727,7 +736,7 @@ function refreshSchedule(){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSchedule()});
 
-const programLabels={"pa":{"hero":"360ਵਾਂ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸਾਹਿਬ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਮਹਾਰਾਜ · 15.01.2027\nਪ੍ਰਭਾਤ ਫੇਰੀ ਦਾ ਪ੍ਰੋਗਰਾਮ","all":"ਸਾਰੇ ਪ੍ਰੋਗਰਾਮ","upcoming":"ਚੱਲ ਰਹੇ ਅਤੇ ਆਉਣ ਵਾਲੇ","past":"ਪਿਛਲੇ ਪ੍ਰੋਗਰਾਮ","route":"ਪ੍ਰਭਾਤ ਫੇਰੀ ਦਾ ਰੂਟ","venue":"ਅਸਥਾਨ ਦੀ ਜਾਣਕਾਰੀ","timeUnknown":"ਸਮਾਂ ਦਰਜ ਨਹੀਂ ਹੈ","five":"ਸਵੇਰੇ 5:30 ਵਜੇ","ongoing":"ਚੱਲ ਰਿਹਾ ਹੈ","start":"ਸ਼ੁਰੂਆਤੀ ਥਾਂ / ਇਲਾਕਾ","landmark":"ਰੂਟ ਦਾ ਨਿਸ਼ਾਨ","city":"ਰਾਮਪੁਰ ਦਾ ਨਕਸ਼ਾ · ਪੱਕਾ ਪਿੰਨ ਦਰਜ ਨਹੀਂ","organizer":"ਪ੍ਰਬੰਧਕ ਗੁਰਦੁਆਰਾ · ਪ੍ਰੋਗਰਾਮ ਦਾ ਅਸਥਾਨ ਦਰਜ ਨਹੀਂ","maps":"Google Maps ਖੋਲ੍ਹੋ","cityName":"ਰਾਮਪੁਰ, ਉੱਤਰ ਪ੍ਰਦੇਸ਼"},"hi":{"hero":"360 वां प्रकाश पर्व साहिब श्री गुरु गोविंद सिंह जी महाराज 15.01.2027 के सम्बन्ध में\nप्रोग्राम प्रभात फेरी","all":"सभी कार्यक्रम","upcoming":"चल रहे और आगामी","past":"पिछले कार्यक्रम","route":"प्रभात फेरी का मार्ग","venue":"स्थान की जानकारी","timeUnknown":"समय दर्ज नहीं है","five":"सुबह 5:30 बजे","ongoing":"चल रहा है","start":"शुरुआती स्थान / इलाका","landmark":"मार्ग का पहचान-स्थल","city":"रामपुर का नक्शा · सटीक पिन दर्ज नहीं है","organizer":"आयोजक गुरुद्वारा · कार्यक्रम स्थल दर्ज नहीं है","maps":"Google Maps खोलें","cityName":"रामपुर, उत्तर प्रदेश"},"en":{"hero":"360th Prakash Parv of Sri Guru Gobind Singh Ji Maharaj · 15.01.2027\nPrabhat Pheri Programme","all":"All programmes","upcoming":"Ongoing and upcoming","past":"Past programmes","route":"Prabhat Pheri route","venue":"Venue information","timeUnknown":"Time not listed","five":"5:30 AM IST","ongoing":"Ongoing","start":"Starting point / area","landmark":"Route landmark","city":"Rampur map · exact pin not listed","organizer":"Organising gurdwara · programme venue not listed","maps":"Open Google Maps","cityName":"Rampur, Uttar Pradesh"}};
+const programLabels={"pa":{"hero":"360ਵਾਂ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸਾਹਿਬ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਮਹਾਰਾਜ · 15.01.2027\nਪ੍ਰਭਾਤ ਫੇਰੀ ਦਾ ਪ੍ਰੋਗਰਾਮ","all":"ਸਾਰੇ ਪ੍ਰੋਗਰਾਮ","upcoming":"ਚੱਲ ਰਹੇ ਅਤੇ ਆਉਣ ਵਾਲੇ","past":"ਪਿਛਲੇ ਪ੍ਰੋਗਰਾਮ","route":"ਰੂਟ","venue":"ਅਸਥਾਨ ਦੀ ਜਾਣਕਾਰੀ","timeUnknown":"ਸਮਾਂ ਦਰਜ ਨਹੀਂ ਹੈ","five":"ਸਵੇਰੇ 5:30 ਵਜੇ","ongoing":"ਚੱਲ ਰਿਹਾ ਹੈ","start":"ਸ਼ੁਰੂਆਤੀ ਥਾਂ / ਇਲਾਕਾ","landmark":"ਰੂਟ ਦਾ ਨਿਸ਼ਾਨ","city":"ਰਾਮਪੁਰ ਦਾ ਨਕਸ਼ਾ · ਪੱਕਾ ਪਿੰਨ ਦਰਜ ਨਹੀਂ","organizer":"ਪ੍ਰਬੰਧਕ ਗੁਰਦੁਆਰਾ · ਪ੍ਰੋਗਰਾਮ ਦਾ ਅਸਥਾਨ ਦਰਜ ਨਹੀਂ","maps":"Google Maps ਖੋਲ੍ਹੋ","cityName":"ਰਾਮਪੁਰ, ਉੱਤਰ ਪ੍ਰਦੇਸ਼"},"hi":{"hero":"360 वां प्रकाश पर्व साहिब श्री गुरु गोविंद सिंह जी महाराज 15.01.2027 के सम्बन्ध में\nप्रोग्राम प्रभात फेरी","all":"सभी कार्यक्रम","upcoming":"चल रहे और आगामी","past":"पिछले कार्यक्रम","route":"रूट","venue":"स्थान की जानकारी","timeUnknown":"समय दर्ज नहीं है","five":"सुबह 5:30 बजे","ongoing":"चल रहा है","start":"शुरुआती स्थान / इलाका","landmark":"मार्ग का पहचान-स्थल","city":"रामपुर का नक्शा · सटीक पिन दर्ज नहीं है","organizer":"आयोजक गुरुद्वारा · कार्यक्रम स्थल दर्ज नहीं है","maps":"Google Maps खोलें","cityName":"रामपुर, उत्तर प्रदेश"},"en":{"hero":"360th Prakash Parv of Sri Guru Gobind Singh Ji Maharaj · 15.01.2027\nPrabhat Pheri Programme","all":"All programmes","upcoming":"Ongoing and upcoming","past":"Past programmes","route":"Route","venue":"Venue information","timeUnknown":"Time not listed","five":"5:30 AM IST","ongoing":"Ongoing","start":"Starting point / area","landmark":"Route landmark","city":"Rampur map · exact pin not listed","organizer":"Organising gurdwara · programme venue not listed","maps":"Open Google Maps","cityName":"Rampur, Uttar Pradesh"}};
 function programDateLabel(date){
  const instant=new Date(date+'T12:00:00Z');
  if(lang==='pa'){
@@ -742,12 +751,17 @@ function showProgram(e,now){
  const card=node('article','event harjas-card');
  const date=node('time','harjas-date',programDateLabel(e.date));
  date.dateTime=e.date;
- const meta=node('div','harjas-meta');
+ const dateRow=node('div','harjas-date-row');
+ dateRow.append(date);
  const time=e.time==='05:30'?labels.five:programClock.timeLabel(e);
- if(time)meta.append(node('span','chip',time));
- if(e.time&&e.endTime&&!programClock.isUpcoming(e,now)&&programClock.isActive(e,now))meta.append(node('span','chip',labels.ongoing));
- card.append(date,node('h3','',programHeading(e)));
- if(meta.childElementCount)card.append(meta);
+ if(e.time&&time)dateRow.append(node('span','harjas-time',time));
+ card.append(dateRow);
+ if(!isRoute)card.append(node('h3','',programHeading(e)));
+ if(e.time&&e.endTime&&!programClock.isUpcoming(e,now)&&programClock.isActive(e,now)){
+  const meta=node('div','harjas-meta');
+  meta.append(node('span','chip',labels.ongoing));
+  card.append(meta);
+ }
  appendOrganizer(card,e);
  const route=venueFor(e);
  if(route){
