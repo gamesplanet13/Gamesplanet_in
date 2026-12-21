@@ -2,7 +2,7 @@
 if(!window.GPSharedCatalog&&location.hostname==='gamesplanet13.github.io'){
  await new Promise(resolve=>{
   const script=document.createElement('script');
-  script.src='https://gamesplanet13.github.io/arcade-accessories-/category-data.js?v=20261215-batocera-parts';
+  script.src='https://gamesplanet13.github.io/arcade-accessories-/category-data.js?v=20261221-ps2-black-setup';
   const timeout=setTimeout(resolve,3500);
   const done=()=>{clearTimeout(timeout);resolve();};
   script.addEventListener('load',done,{once:true});
@@ -143,7 +143,7 @@ const cpuManualUrl=CPU_HOME+'cpu-manual-setup.html';
 const cpuSelectorUrl=CPU_HOME+'cpu-setup.html';
 const PS2_SITE='https://gamesplanet13.github.io/ps2/';
 const PS2_COMPLETE_URL=PS2_SITE+'complete-setup.html';
-const productUrl=p=>p.arcadeType?arcadeBoxUrl(p):p.customType==='ps2'?PS2_COMPLETE_URL:p.shopPage==='ps2'&&isConsoleDevice(p)?PS2_SITE:p.readyCpuVersion?cpuCompleteUrl(p.readyCpuVersion):p.customType==='cpu'?cpuSelectorUrl:p.url||(!window.GP_ASSET_BASE&&p.pagePath?asset(p.pagePath):'#product/'+p.id);
+const productUrl=p=>p.arcadeType?arcadeBoxUrl(p):p.customType==='ps2'?PS2_COMPLETE_URL:p.shopPage==='ps2'&&isConsoleDevice(p)?PS2_COMPLETE_URL:p.readyCpuVersion?cpuCompleteUrl(p.readyCpuVersion):p.customType==='cpu'?cpuSelectorUrl:p.url||(!window.GP_ASSET_BASE&&p.pagePath?asset(p.pagePath):'#product/'+p.id);
 const photo=(p,cls='')=>p.images?.length?`<img class="${cls}" src="${esc(asset(p.images[0]))}" alt="${esc(p.name)}" loading="lazy" data-product-photo-id="${esc(p.id)}">`:`<div class="no-photo"><span>G✦</span>Product photo coming soon</div>`;
 let cart={};
 try{
@@ -200,9 +200,10 @@ function syncCardQuantities(){document.querySelectorAll('[data-card-quantity]').
 const isConsoleCategory=c=>c==='consoles'||c==='ps2-consoles'||playStationPages.includes(c);
 function consoleCard(p){
  const href=esc(productUrl(p));
- const price=(p.customType?'From ':'')+money(p.price);
+ const ps2=p.shopPage==='ps2'&&isConsoleDevice(p);
+ const price=(ps2||p.customType?'From ':'')+money(p.price);
  const firmware=p.features?.map(feature=>feature.match(/\bFirmware\s+([\d.]+)/i)?.[1]).find(Boolean);
- const info=[firmware&&'FW '+firmware,p.includedGames?.count&&p.includedGames.count+' games included'].filter(Boolean);
+ const info=[ps2&&'Customize complete setup · accessories optional',firmware&&'FW '+firmware,p.includedGames?.count&&p.includedGames.count+' games included'].filter(Boolean);
  return `<article class="product-card gp-console-card">
   <a class="product-photo" href="${href}" aria-label="${esc(p.name)}">${photo(p)}</a>
   <a class="product-title" href="${href}">${esc(p.name)}</a>
@@ -463,7 +464,7 @@ function policyAccordion(){return `<div class="inline-store-policies"><h3>Store 
 function showPolicy(key){const policy=window.GP_POLICIES?.[key]||window.GP_POLICIES?.terms;if(!policy)return;$('policyPageContent').innerHTML=`<div class="breadcrumb"><a href="#home">Home</a> / Store policies</div><h1>${esc(policy.title)}</h1><p>Product-specific terms on the relevant product page take priority. Read those terms together with this general policy.</p><nav class="policy-tabs">${Object.entries(window.GP_POLICIES).map(([k,p])=>`<a href="#policies/${k}">${esc(p.title)}</a>`).join('')}</nav><div class="policy-copy">${policy.html}</div>`;document.title=policy.title+' | Games Planet';}
 function arcadeDetails(p,v){return `<h3>Selected game device</h3><ul>${(p.variantDetails?.[v]||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${p.systemModes?.[v]?.startsWith('cpu-')?'<p>CPU controllers and arcade-to-PC connections are extra.</p>':''}`;}
 function showProduct(id){
- const p=byId.get(id);if(!p||!allowed(p)){location.hash='#shop/all';return}if(p.arcadeType){location.replace(arcadeBoxUrl(p));return}if(p.customType==='ps2'){location.assign(PS2_COMPLETE_URL);return}if(p.readyCpuVersion||p.customType==='cpu'){location.assign(productUrl(p));return}currentProduct=p;const vs=variants(p),preferred=window.GP_INITIAL_PRODUCT===id?window.GP_INITIAL_VARIANT:p.aliasVariants?.[id],v=vs.includes(preferred)?preferred:vs[0]||'';
+ const p=byId.get(id);if(!p||!allowed(p)){location.hash='#shop/all';return}if(p.arcadeType){location.replace(arcadeBoxUrl(p));return}if(p.customType==='ps2'||(p.shopPage==='ps2'&&isConsoleDevice(p))){location.assign(PS2_COMPLETE_URL);return}if(p.readyCpuVersion||p.customType==='cpu'){location.assign(productUrl(p));return}currentProduct=p;const vs=variants(p),preferred=window.GP_INITIAL_PRODUCT===id?window.GP_INITIAL_VARIANT:p.aliasVariants?.[id],v=vs.includes(preferred)?preferred:vs[0]||'';
  const buildUrl=p.customType==='ps2'?PS2_COMPLETE_URL:p.customType==='cpu'?'https://gamesplanet13.github.io/arcade-accessories-/cpu-setup.html':'https://gamesplanet13.github.io/arcade-accessories-/customize-box.html';
  let recent=[];try{recent=JSON.parse(localStorage.getItem('gp-recent-products')||'[]')}catch{}if(!Array.isArray(recent))recent=[];const earlier=recent.filter(x=>x!==id&&byId.has(x)).slice(0,4);try{localStorage.setItem('gp-recent-products',JSON.stringify([id,...recent.filter(x=>x!==id)].slice(0,12)))}catch{}
  const related=products.filter(x=>allowed(x)&&x.id!==id&&x.shopPage===p.shopPage&&x.images.length).slice(0,4);
