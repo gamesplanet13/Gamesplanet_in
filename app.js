@@ -256,9 +256,9 @@ function arcadeConfiguration(p, variant, tv, drive) {
   const ps2 = Object.fromEntries(window.GP_SETUP_DATA.ps2.map(part => [part.id, part]));
   const consoleImage = 'images/ps2-black-70000.jpg';
   rows.push({name: 'PlayStation 2 gaming system', price: systemPrice, image: consoleImage, parts: [
-   {name: 'PS2 Black Slim 70000 Console', image: consoleImage},
-   ...[ps2.adapter, ps2.av, {...ps2.fmcb, name:'8MB FMCB Memory Card'}].map(({name,image}) => ({name,image})),
-   {name: '64GB USB with PS2 games', image: 'images/sandisk-ultra-user-photo.svg'}
+   {name: 'PS2 Black Slim 70000 Console', image: consoleImage, price: window.GP_SETUP_DATA.ps2ConsolePrice},
+   ...[ps2.adapter, ps2.av, {...ps2.fmcb, name:'8MB FMCB Memory Card', price:window.GP_SETUP_DATA.ps2IncludedCardPrice}].map(({name,image,price}) => ({name,image,price})),
+   {name: '64GB USB with PS2 games', image: 'images/sandisk-ultra-user-photo.svg', price: window.GP_SETUP_DATA.ps2Packs.find(p=>p.id==='64').top}
   ]});
  }
  if (mode.startsWith('cpu-')) {
