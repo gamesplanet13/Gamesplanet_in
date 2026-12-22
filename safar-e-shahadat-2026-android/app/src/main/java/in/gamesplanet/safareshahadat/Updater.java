@@ -130,7 +130,7 @@ final class Updater {
             forgetDownload();
             try {
                 DownloadManager.Request request = new DownloadManager.Request(uri)
-                        .setTitle("Safar-e-Shahadat 2026 update")
+                        .setTitle("Akal Ji Sahai update")
                         .setAllowedOverRoaming(false)
                         .setMimeType(APK_TYPE)
                         .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
@@ -225,7 +225,7 @@ final class Updater {
         prompted = true;
         if (dialog != null) dialog.dismiss();
         dialog = new AlertDialog.Builder(activity).setTitle("Update ready")
-                .setMessage("Safar-e-Shahadat update " + state.getLong("version", 0) + " has downloaded. Install it now?")
+                .setMessage("Akal Ji Sahai update " + state.getLong("version", 0) + " has downloaded. Install it now?")
                 .setPositiveButton("Install", (d, w) -> install(uri))
                 .setNegativeButton("Later", null).show();
     }

@@ -22,13 +22,16 @@ import android.webkit.PermissionRequest;
 
 public final class MainActivity extends Activity {
   private static final String HOME = "https://gamesplanet13.github.io/Gamesplanet_in/poh-samagam/";
+  private static final String HARJAS = HOME + "harjas/";
+  private static final String DASVANDH = HOME + "dasvandh/";
   private static final String SANGAT = "https://gamesplanet13.github.io/gurbanisearch/sangat.html";
   private static final String CONTROL = HOME + "?control=1";
   private static final int REQUEST_MIC = 819;
   private WebView web;
   private PermissionRequest microphoneRequest;
-  private TextView homeTab, sangatTab;
+  private TextView homeTab, harjasTab, sangatTab;
   private boolean inSangat = false;
+  private boolean inHarjas = false;
   private Updater updater;
 
   @Override public void onCreate(Bundle state) {
@@ -43,7 +46,7 @@ public final class MainActivity extends Activity {
     top.setPadding(dp(12),dp(10),dp(12),dp(10));
     top.setBackgroundColor(Color.rgb(17,52,61));
     TextView title = new TextView(this);
-    title.setText(BuildConfig.IS_CONTROL ? "ਪੋਹ ਸਮਾਗਮ ਕੰਟਰੋਲ" : "ੴ  Safar-e-Shahadat 2026");
+    title.setText(BuildConfig.IS_CONTROL ? "ਪੋਹ ਸਮਾਗਮ ਕੰਟਰੋਲ" : "ੴ  Akal Ji Sahai");
     title.setTextColor(Color.WHITE);
     title.setTextSize(20);
     title.setTypeface(null,1);
@@ -100,8 +103,8 @@ public final class MainActivity extends Activity {
         return navigate(req.getUrl());
       }
       @Override public void onPageFinished(WebView v,String url) {
-        if (url.startsWith(SANGAT)) inSangat=true;
-        else if(url.startsWith(HOME)) inSangat=false;
+        inSangat = url.startsWith(SANGAT);
+        inHarjas = url.startsWith(HARJAS);
         updateTabs();
       }
     });
@@ -110,19 +113,22 @@ public final class MainActivity extends Activity {
     LinearLayout bottom=new LinearLayout(this);
     bottom.setPadding(dp(7),dp(7),dp(7),dp(7));
     bottom.setBackgroundColor(Color.rgb(15,48,58));
-    homeTab=tab("📅  Samagam");
-    sangatTab=tab("ੴ  Sangat View");
+    homeTab=tab("ਪੋਹ ਸਮਾਗਮ");
+    harjasTab=tab("ਪ੍ਰਭਾਤ ਫੇਰੀ");
+    sangatTab=tab("ਸੰਗਤ View");
     bottom.addView(homeTab,new LinearLayout.LayoutParams(0,dp(49),1));
+    bottom.addView(harjasTab,new LinearLayout.LayoutParams(0,dp(49),1));
     bottom.addView(sangatTab,new LinearLayout.LayoutParams(0,dp(49),1));
     root.addView(bottom,new LinearLayout.LayoutParams(-1,-2));
     setContentView(root);
     homeTab.setOnClickListener(v->showPage(false));
+    harjasTab.setOnClickListener(v->openSection("harjas"));
     sangatTab.setOnClickListener(v->showPage(true));
     if (BuildConfig.IS_CONTROL) {
       bottom.setVisibility(View.GONE);
       web.loadUrl(CONTROL);
     } else {
-      showPage(false);
+      openSection(getIntent().getStringExtra("section"));
       SamagamNotifications.start(this);
     }
   }
@@ -156,14 +162,24 @@ public final class MainActivity extends Activity {
   }
   private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
   private void updateTabs(){
-    homeTab.setBackgroundColor(inSangat?Color.TRANSPARENT:Color.rgb(177,131,67));
+    homeTab.setBackgroundColor(inSangat||inHarjas?Color.TRANSPARENT:Color.rgb(177,131,67));
+    harjasTab.setBackgroundColor(inHarjas?Color.rgb(177,131,67):Color.TRANSPARENT);
     sangatTab.setBackgroundColor(inSangat?Color.rgb(177,131,67):Color.TRANSPARENT);
   }
   private void showPage(boolean sangat) {
-    if(inSangat==sangat && web.getUrl()!=null) return;
-    inSangat=sangat;
+    if(sangat && inSangat && web.getUrl()!=null) return;
+    inSangat=sangat; inHarjas=false;
     updateTabs();
     web.loadUrl(sangat?SANGAT:HOME);
+  }
+  private void openSection(String section) {
+    if ("harjas".equals(section)) {inHarjas=true;inSangat=false;updateTabs();web.loadUrl(HARJAS);}
+    else if ("dasvandh".equals(section)) {inHarjas=false;inSangat=false;updateTabs();web.loadUrl(DASVANDH);}
+    else showPage(false);
+  }
+  @Override protected void onNewIntent(Intent intent) {
+    super.onNewIntent(intent);setIntent(intent);
+    if(!BuildConfig.IS_CONTROL && intent.hasExtra("section"))openSection(intent.getStringExtra("section"));
   }
   private boolean trustedMicrophonePage() {
     return BuildConfig.IS_CONTROL && web != null && CONTROL.equals(web.getUrl());
@@ -176,7 +192,7 @@ public final class MainActivity extends Activity {
       return true;
     }
     if(url.startsWith(SANGAT)){showPage(true);return true;}
-    if(url.startsWith(HOME)){inSangat=false;updateTabs();return false;}
+    if(url.startsWith(HOME)){inSangat=false;inHarjas=url.startsWith(HARJAS);updateTabs();return false;}
     if("https".equals(uri.getScheme()) && "gamesplanet13.github.io".equals(uri.getHost())) return false;
     openExternal(uri);
     return true;
@@ -188,7 +204,7 @@ public final class MainActivity extends Activity {
     }catch(Exception ignored){}
   }
   @Override public void onBackPressed(){
-    if(inSangat){showPage(false);return;}
+    if(inSangat||inHarjas){showPage(false);return;}
     if(web.canGoBack()){web.goBack();return;}
     super.onBackPressed();
   }

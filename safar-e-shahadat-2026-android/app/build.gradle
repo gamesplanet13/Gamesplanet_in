@@ -15,7 +15,7 @@ android {
         sangat {
             dimension 'audience'
             buildConfigField 'boolean', 'IS_CONTROL', 'false'
-            manifestPlaceholders = [appLabel: 'Safar-e-Shahadat 2026']
+            manifestPlaceholders = [appLabel: 'Akal Ji Sahai']
         }
         control {
             dimension 'audience'
