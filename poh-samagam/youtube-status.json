@@ -1,9 +1,19 @@
 {
-  "checkedAt": "2026-12-22T11:54:44.858840Z",
+  "checkedAt": "2026-12-22T18:44:06.856185Z",
   "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "aa2vcaXv55U",
+      "title": "🔴LIVE || SAFAR AE SHADAT SAMAGAM || G. SANT BHAI JI BABA ( RAMPUR ) || 22.DEC.2026 || 🔴",
+      "date": null
+    },
+    {
+      "videoId": "xK_-rgcs43Y",
+      "title": "Akaal Ji Sahai Tv is live",
+      "date": null
+    },
     {
       "videoId": "Qio0AzAJ_2o",
       "title": "LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  | S. RIPANJEET SINGH ( ISHU VEERJI ) DE GHAR | 21.DEC.2026 |",
@@ -52,16 +62,6 @@
     {
       "videoId": "uM_-0P87ZGo",
       "title": "Rampur Nagar Kirtan Live",
-      "date": null
-    },
-    {
-      "videoId": "dNkPXmQg5uU",
-      "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | ASHA AUNTY , S. TEJVEER SINGH JI DE GHAR | 10.DEC.2026 ||",
-      "date": null
-    },
-    {
-      "videoId": "FUPo8yNUw_c",
-      "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | S. GURBACHAN SINGH JI PARDESI JI DE GHAR | 09.DEC.2026 ||",
       "date": null
     }
   ],
