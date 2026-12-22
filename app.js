@@ -563,6 +563,17 @@ window.GP_APPLY_SHARED_INVENTORY=function(data){
    if(a.stock!=null&&Number.isFinite(Number(a.stock)))p.variantStocks[v]=Math.max(0,Number(a.stock));
   }
  }
+ // Recalculate PS2 combinations after inventory sync; the master file is for stock,
+ // and may temporarily be older than the included PS2 component prices.
+ const d=window.GP_SETUP_DATA;
+ const ps2Part=id=>d?.ps2?.find(x=>x.id===id)?.price;
+ const ps2Parts=[d?.ps2ConsolePrice,d?.ps2IncludedCardPrice,ps2Part('adapter'),ps2Part('av'),d?.ps2Packs?.find(x=>x.id==='64')?.top];
+ if(ps2Parts.every(x=>x!=null&&Number.isFinite(Number(x)))){
+  const ps2Total=ps2Parts.reduce((sum,x)=>sum+Number(x),0);
+  for(const p of products)for(const v of p.variants||[]){
+   if(p.systemModes?.[v]==='ps2')p.variantPrices={...p.variantPrices,[v]:Number(p.price)+ps2Total};
+  }
+ }
  reconcileCart();persist();route();
  if($('cartDialog').open)renderCart();
 };
