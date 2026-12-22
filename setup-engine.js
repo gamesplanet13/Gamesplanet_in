@@ -76,9 +76,9 @@ if(type==='ps2'){
   if(![1,2].includes(Number(state.controllers)))throw Error('Choose one or two controllers');
   if(!['top','optional'].includes(state.pack))throw Error('Choose Top or Optional games');
   const controllerCount=Number(state.controllers),card=state.cardType==='funtuna'?'FunTuna':'FMCB';
-  const price=8500+599+99+600+375*controllerCount+drive[state.pack];
+  const price=data.ps2ConsolePrice+data.ps2.find(x=>x.id==='adapter').price+data.ps2.find(x=>x.id==='av').price+data.ps2IncludedCardPrice+data.ps2.find(x=>x.id==='wired').price*controllerCount+drive[state.pack];
   items.push(item('PS2 Black Complete Set',drive.name+' • '+controllerCount+' Black Wired Controller'+(controllerCount===2?'s':'')+' • AV Cable • Power Adapter + Cable • 8MB '+card+' Card • '+(state.pack==='top'?'Top '+drive.count+' Games':'Optional Games'),price));
- }else items.push(item('PS2 Black Console','Console only — no accessories included',8500));
+ }else items.push(item('PS2 Black Console','Console only — no accessories included',data.ps2ConsolePrice));
  for(const [key,qty] of Object.entries(state.accessories||{})){if(!Number.isInteger(qty)||qty<0||qty>99)throw Error('Invalid accessory quantity');if(qty){const a=data.ps2.find(x=>x.id===key);if(!a)throw Error('Unknown accessory');items.push(item(a.name,'Extra accessory — additional to the chosen set',a.price,qty,key==='wireless'))}}
 }
 if(type!=='arcade')for(const id of state.drives||[]){const d=data.drives.find(x=>x.id===id);if(!d||d.price===null)throw Error('Drive price needs confirmation');items.push(item(d.name,'Additional external game drive',d.price))}
