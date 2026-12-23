@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-12-23T04:30:16.925079Z",
-  "live": {
-    "videoId": "SMc2I5vOTKs",
-    "title": "🔴LIVE || SAMPORAN ASSA DI VAAR || G. SANT BHAI JI BABA ( RAMPUR ) || 23.DEC.2026 || 🔴",
-    "date": null
-  },
+  "checkedAt": "2026-12-23T04:33:23.322673Z",
+  "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "SMc2I5vOTKs",
+      "title": "🔴LIVE || SAMPORAN ASSA DI VAAR || G. SANT BHAI JI BABA ( RAMPUR ) || 23.DEC.2026 || 🔴",
+      "date": null
+    },
     {
       "videoId": "aa2vcaXv55U",
       "title": "🔴LIVE || SAFAR AE SHADAT SAMAGAM || G. SANT BHAI JI BABA ( RAMPUR ) || 22.DEC.2026 || 🔴",
@@ -61,11 +62,6 @@
     {
       "videoId": "qV5eXVoA0oQ",
       "title": "🔴351 SALA SHAHEEDI DIWAS | DHAN SHRI GURU TEG BHADUR SAHIB JI | G. SANT BHAI JI BABA | 14.DEC.2026🔴",
-      "date": null
-    },
-    {
-      "videoId": "uM_-0P87ZGo",
-      "title": "Rampur Nagar Kirtan Live",
       "date": null
     }
   ],
