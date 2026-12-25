@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-12-25T09:43:52.582209Z",
-  "live": {
-    "videoId": "A1HePCJ1hK4",
-    "title": "LIVE || MAHAN SHAHEEDI GURMAT SAMAGAM || PIND JIVAI KADIS , CHAKKI FARM || 25.12.2026 ||",
-    "date": "2026-12-25T06:06:22+00:00"
-  },
+  "checkedAt": "2026-12-25T09:49:01.293785Z",
+  "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "A1HePCJ1hK4",
+      "title": "LIVE || MAHAN SHAHEEDI GURMAT SAMAGAM || PIND JIVAI KADIS , CHAKKI FARM || 25.12.2026 ||",
+      "date": "2026-12-25T06:06:22+00:00"
+    },
     {
       "videoId": "YtYpiv10KwA",
       "title": "Khalsa march",
@@ -61,11 +62,6 @@
     {
       "videoId": "X1Q3whofxI4",
       "title": "LIVE | AUDIO ONLY | POH MAHINA SAMAGAM S.MANJEET SINGH JI DE GHR VIKHEY | 16.DEC.2026 ||",
-      "date": null
-    },
-    {
-      "videoId": "BXY2ki9dfOg",
-      "title": "LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | KATHGARH GURUDWARA SAHIB MORADABAD VIKHEY | 15.DEC.2026 ||",
       "date": null
     }
   ],
