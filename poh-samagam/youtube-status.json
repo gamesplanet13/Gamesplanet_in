@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-12-25T17:08:58.595202Z",
-  "live": {
-    "videoId": "ZtUu4mescEw",
-    "title": "Akaal Ji Sahai Tv is live!",
-    "date": null
-  },
+  "checkedAt": "2026-12-25T17:11:02.058490Z",
+  "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "ZtUu4mescEw",
+      "title": "Akaal Ji Sahai Tv is live!",
+      "date": null
+    },
     {
       "videoId": "kbDcPFc2Pg4",
       "title": "🔴LIVE | ANTIM ARDAS | S. ATTAR SINGH JI SETHI | G. SINGH SABHA  ( FARIDABAD ) | 25.DEC.2026 || 🔴",
@@ -61,11 +62,6 @@
     {
       "videoId": "CL3E-UPDGE8",
       "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  |S.ਨਰਿੰਦਰ ਸਿੰਘ ਜੀ (ਬਿੱਟੂ ਵੀਰਜੀ)I DE GHAR | 18.DEC.2026 || 🔴",
-      "date": null
-    },
-    {
-      "videoId": "U2FfVWoMfjo",
-      "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  |S. SURJEET SINGH JI DE GHAR | 17.DEC.2026 || 🔴",
       "date": null
     }
   ],
