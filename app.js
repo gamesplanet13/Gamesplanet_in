@@ -57,20 +57,20 @@ const allowed=(p,v='')=>{
  if(!v&&p.variants?.length&&p.variants.every(label=>p.variantStocks?.[label]===0||p.unavailableVariants?.includes(label)))return false;
  return !(/xbox/i.test(p.name)&&/controller|gamepad/i.test(p.name));
 };
-// Show only the four distinct ready CPU hardware builds; keep historic IDs supported in the engine.
+// Show only CPU Version 1; keep historic IDs supported in the engine.
 const originalCpu=(window.GP_CATALOG||[]).find(p=>p.customType==='cpu');
 const readyCpuProducts=(window.GP_SETUP_DATA?.cpu||[]).flatMap(d=>{
  const version=Number(d.id);
- if(![1,3,5,6].includes(version)||!window.GPCPU)return [];
+ if(![1].includes(version)||!window.GPCPU)return [];
  try{
   const preset=window.GPCPU.preset(version),built=window.GPCPU.calculate(preset),readyNumber={1:1,3:2,5:3,6:4}[version];
   if(!Number.isFinite(built.total)||built.total<=0)return [];
   return [{
    id:'ready-gaming-cpu-v'+version,
-   name:'Ready CPU '+readyNumber+' — '+window.GPCPU.title(preset).replace(/^CPU Box • /,''),
+   name:'CPU Version '+readyNumber+' — '+window.GPCPU.title(preset).replace(/^CPU Box • /,''),
    category:'Ready Gaming CPUs',shopPage:'ready-cpu',shopPages:['ready-cpu'],
    price:built.total,images:['assets/ready-cpu-'+readyNumber+'-no-storage.svg','assets/cpu-arcade-home-gaming-showcase.jpg','assets/ready-cpu-'+readyNumber+'-storage-optional.svg'],
-   packLabel:'Ready CPU '+readyNumber+' • Unique configuration',readyCpuVersion:version,
+   packLabel:'CPU Version '+readyNumber+' • Unique configuration',readyCpuVersion:version,
    weight:built.totalWeight,dimensions:[40,32,22],
    subtitle:'Preconfigured gaming / arcade CPU — Batocera USB optional (₹1,930 each)',
    description:d.spec+' • 1.5m HDMI cable included in displayed price. Final delivery charge and stock are confirmed at checkout.',
@@ -266,7 +266,7 @@ function arcadeConfiguration(p, variant, tv, drive) {
   const preset = window.GPCPU.preset(version);
   const cpu = window.GPCPU.calculate({...preset, usbQty: drive ? 1 : 0});
   const model = {1:1, 3:2, 5:3, 6:4}[version];
-  rows.push({name: 'Ready CPU ' + model, detail: window.GPCPU.title(preset).replace(/^CPU Box • /,''),
+  rows.push({name: 'CPU Version ' + model, detail: window.GPCPU.title(preset).replace(/^CPU Box • /,''),
    price: cpu.total, image: window.GPCPU.parts.cabinetSmps.image,
    parts: [...cpu.hardware, ...cpu.addons].map(part => ({...part,
     detail: ['usb','usbGames'].includes(part.key) ? 'Optional CPU storage' : ''
@@ -351,7 +351,7 @@ function renderArcadeConfigurator(grid, initialBoxId, savedSelection) {
   const p = activeBox(), variant = selectedVariant();
   const rows = arcadeConfiguration(p, variant, selectedTV(), selectedDrive());
   const qty = quantity(), open = expandedVariant === variant;
-  $('arcadeCpuField').hidden = system.value !== 'cpu';
+  $('arcadeCpuField').hidden = true;
   $('arcadeStorageField').hidden = system.value !== 'cpu';
   quantityInput.max = Math.max(1, available());
   $('addArcadeSetup').disabled = available() < 1;
@@ -376,7 +376,7 @@ function renderArcadeConfigurator(grid, initialBoxId, savedSelection) {
  }
  function updateBox() {
   const p = activeBox(), vs = variants(p);
-  const cpuVersions = vs.filter(v => ['cpu-1','cpu-3','cpu-5','cpu-6'].includes(p.systemModes[v]));
+  const cpuVersions = vs.filter(v => p.systemModes[v]==='cpu-1');
   const previousSystem = system.value, previousCpu = cpu.value, previousTV = tvSelect.value;
   system.innerHTML = options(arcadeSystemChoices.filter(([id]) => id === 'cpu'
    ? cpuVersions.length : vs.some(v => p.systemModes[v] === id)), previousSystem);
@@ -437,7 +437,7 @@ function renderShop(onlySaved=location.hash==='#wishlist'){
  $('shopView').classList.toggle('arcade-config-shop', arcade);
  const mobileCategory=$('mobileCategorySelect');
  if(mobileCategory){if(!mobileCategory.options.length)mobileCategory.innerHTML=categories.map(([id,n])=>`<option value="${esc(id)}">${esc(n)}</option>`).join('');mobileCategory.value=category;}
- const cpuBanner=(category==='ready-cpu'||category==='cpu')?'<div class="gp-cpu-banner"><img class="gp-cpu-big-banner" src="assets/cpu-arcade-home-gaming-showcase.jpg" alt="Tekken Tag arcade parlour, TV CPU arcade box and PS4 controller, gaming PC racing wheel and PS4 controller" loading="eager"><a class="gp-picture-buy" href="'+cpuCompleteUrl(1)+'">Buy Now → Choose CPU Setup</a><h2>CPU Models · Complete & Manual Setup</h2><p>Choose from four different ready gaming CPU configurations. Motherboard, processor, RAM, fan, cabinet with SMPS, assembling and HDMI are pre-selected; USB and SSD are never included in the starting CPU price. Choose either only if required.</p><p><b>Optional:</b> Batocera storage with games: 64GB USB ₹1,930, 128GB USB ₹3,899*, 500GB USB HDD ₹5,999* (each starts at quantity 0), extra SSD, game setup, Windows, graphics card, controllers, Wi-Fi/Bluetooth, Arcade Box, TV and shop pickup. Options and total change live inside the builder.</p><div class="gp-cpu-banner-actions"><a href="'+cpuCompleteUrl(1)+'">Choose from 4 Ready CPU Models →</a><a href="'+cpuManualUrl+'">Manual CPU setup ↗</a></div></div>':'';
+ const cpuBanner=(category==='ready-cpu'||category==='cpu')?'<div class="gp-cpu-banner"><img class="gp-cpu-big-banner" src="assets/cpu-arcade-home-gaming-showcase.jpg" alt="Tekken Tag arcade parlour, TV CPU arcade box and PS4 controller, gaming PC racing wheel and PS4 controller" loading="eager"><a class="gp-picture-buy" href="'+cpuCompleteUrl(1)+'">Buy Now → Choose CPU Setup</a><h2>CPU Models · Complete & Manual Setup</h2><p>CPU Version 1 is currently the only ready gaming CPU configuration. Motherboard, processor, RAM, fan, cabinet with SMPS, assembling and HDMI are pre-selected; USB and SSD are never included in the starting CPU price. Choose either only if required.</p><p><b>Optional:</b> Batocera storage with games: 64GB USB ₹1,930, 128GB USB ₹3,899*, 500GB USB HDD ₹5,999* (each starts at quantity 0), extra SSD, game setup, Windows, graphics card, controllers, Wi-Fi/Bluetooth, Arcade Box, TV and shop pickup. Options and total change live inside the builder.</p><div class="gp-cpu-banner-actions"><a href="'+cpuCompleteUrl(1)+'">CPU Version 1 →</a><a href="'+cpuManualUrl+'">Manual CPU setup ↗</a></div></div>':'';
  let list=products.filter(p=>allowed(p)&&(!onlySaved||saved.includes(p.id))&&inCategory(p,category)&&(`${p.name} ${p.category} ${(p.features||[]).join(' ')}`).toLowerCase().includes(ui.search.toLowerCase().trim()));if(category==='arcade'&&ui.sort==='featured')list.sort((a,b)=>arcadeRank(a.name)-arcadeRank(b.name));if(isConsoleCategory(category)&&ui.sort==='featured')list.sort(consoleGroupSort);if(ui.sort==='low')list.sort((a,b)=>a.price-b.price);if(ui.sort==='high')list.sort((a,b)=>b.price-a.price);if(ui.sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));$('shopTitle').textContent=onlySaved?'Saved products':label(category)+'.';$('activeLabel').textContent=label(category);$('resultCount').textContent=list.length+' products to explore';$('shopGrid').classList.toggle('gp-arcade-enlarged',category==='arcade');$('shopGrid').classList.toggle('gp-console-collection',isConsoleCategory(category));$('shopGrid').innerHTML=arcade?'':list.length?list.slice(0,limit).map((p,i,items)=>{
  const group=isConsoleCategory(category)&&ui.sort==='featured'&&consoleGroup(p,category);
  const heading=group&&(i===0||consoleGroup(items[i-1],category)!==group)?'<h2 class="console-group-heading" style="grid-column:1/-1">'+esc(group)+'</h2>':'';
