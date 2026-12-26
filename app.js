@@ -239,6 +239,13 @@ let category='all',limit=24;const ui={search:'',sort:'featured'};
 const arcadeSystemChoices = [
  ['base', 'Without Game Device'], ['gamebox', 'GameBox'], ['ps2', 'PlayStation 2'], ['cpu', 'CPU Box']
 ];
+const arcadePS2TopGames = ["Snow Bros - Nick And Tom2","Cadillacs and Dinosaurs","Bloody Roar 4","Crash Tag Team Racing","Metal Slug Anthology","Street Fighter Alpha Anthology","TEKKEN 3 T5","Tekken 4","Tekken 5","Tekken Tag Tournament","The King of Fighters XI","WWE SmackDown! Here Comes the Pa","tekken3J"];
+function arcadeGameListContent(device) {
+ if(device==='ps2') return '<summary>PlayStation 2 — View Top Games List</summary><ol class="arcade-game-titles">'+arcadePS2TopGames.map(game=>'<li>'+esc(game)+'</li>').join('')+'</ol>';
+ if(device==='gamebox') return '<summary>GameBox — View Game List</summary><div class="arcade-game-links"><a href="https://singhtechgaming.blogspot.com/2023/03/gamelist.html?m=1" target="_blank" rel="noopener noreferrer">Open GameBox Game List ↗</a></div>';
+ if(device==='cpu') return '<summary>CPU Box — View Game List</summary><div class="arcade-game-links"><a href="https://gamesplanet13.github.io/PCGAMESELECTOR/" target="_blank" rel="noopener noreferrer">Open PC Games List / Selector ↗</a><a href="https://youtu.be/0qChWUI7oHc" target="_blank" rel="noopener noreferrer">Watch CPU Arcade gaming demonstration ↗</a><small>Optional games storage. Compatible games depend on CPU hardware and the selected game pack.</small></div>';
+ return '';
+}
 function arcadeBoxUrl(p) { return '#shop/arcade-box' + (p ? '/' + p.id : ''); }
 const arcadeSummaryImage = path => /^https?:/.test(path || '')
  ? path : 'https://gamesplanet13.github.io/arcade-accessories-/' + (path || 'images/product-pending.svg');
@@ -299,6 +306,7 @@ function renderArcadeConfigurator(grid, initialBoxId, savedSelection) {
    <label id="arcadeTvField" hidden>TV<select id="arcadeTvChoice"></select></label>
    <label>Number of setups<input id="arcadeSetupQuantity" type="number" value="1" min="1" step="1" max="999"></label>
   </div>
+  <details id="arcadeGameList" class="arcade-game-list" hidden></details>
   <div id="arcadeBoxPreview" class="arcade-config-preview"></div>
   <h2>Your setup summary</h2>
   <div class="arcade-summary-scroll"><table class="arcade-summary">
@@ -351,6 +359,9 @@ function renderArcadeConfigurator(grid, initialBoxId, savedSelection) {
   const p = activeBox(), variant = selectedVariant();
   const rows = arcadeConfiguration(p, variant, selectedTV(), selectedDrive());
   const qty = quantity(), open = expandedVariant === variant;
+  const gameList = $('arcadeGameList');
+  if(gameList.dataset.device !== system.value){gameList.dataset.device=system.value;gameList.open=false;gameList.innerHTML=arcadeGameListContent(system.value);}
+  gameList.hidden = !['gamebox','ps2','cpu'].includes(system.value);
   $('arcadeCpuField').hidden = true;
   $('arcadeStorageField').hidden = system.value !== 'cpu';
   quantityInput.max = Math.max(1, available());

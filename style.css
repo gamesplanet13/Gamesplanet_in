@@ -242,3 +242,15 @@ header.store-header{position:sticky;top:0;z-index:4;border-bottom:1px solid #f1f
    grid-template-columns:54px minmax(0,1fr) auto;gap:6px;
  }
 }
+
+/* Device-specific arcade game list */
+.arcade-game-list{margin:12px 0;border:1px solid #c8d6e5;border-radius:12px;background:#f6f9fd;color:#172638;overflow:hidden}
+.arcade-game-list[hidden]{display:none!important}
+.arcade-game-list summary{padding:13px 15px;font-weight:700;cursor:pointer;line-height:1.4}
+.arcade-game-list[open] summary{border-bottom:1px solid #dbe4ee}
+.arcade-game-titles{margin:0;padding:12px 18px 14px 36px;line-height:1.55;overflow-wrap:anywhere}
+.arcade-game-titles li{padding:5px 0;border-bottom:1px solid #e1e8ef}
+.arcade-game-titles li:last-child{border:0}
+.arcade-game-links{padding:12px 15px;display:grid;gap:10px}
+.arcade-game-links a{display:block;color:#07549a;font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.arcade-game-links small{color:#40536a;line-height:1.5}
