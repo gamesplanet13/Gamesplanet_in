@@ -1,9 +1,14 @@
 {
-  "checkedAt": "2026-12-27T15:00:11.665332Z",
+  "checkedAt": "2026-12-27T19:36:36.868734Z",
   "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "hDd5P6VFwGU",
+      "title": "Shahidi smagam",
+      "date": null
+    },
     {
       "videoId": "1LPNIvrU2KM",
       "title": "SHAHIDI SMAGAM Rampur",
@@ -57,11 +62,6 @@
     {
       "videoId": "Qio0AzAJ_2o",
       "title": "LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  | S. RIPANJEET SINGH ( ISHU VEERJI ) DE GHAR | 21.DEC.2026 |",
-      "date": null
-    },
-    {
-      "videoId": "rTLaHUArX9M",
-      "title": "LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  | S. AJEET SINGH JI (JEETU VEERJI ) DE GHAR | 20.DEC.2026 ||",
       "date": null
     }
   ],
