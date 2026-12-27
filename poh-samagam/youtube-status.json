@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-12-27T10:23:33.014258Z",
-  "live": {
-    "videoId": "1LPNIvrU2KM",
-    "title": "SHAHIDI SMAGAM Rampur",
-    "date": null
-  },
+  "checkedAt": "2026-12-27T10:25:36.294758Z",
+  "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "1LPNIvrU2KM",
+      "title": "SHAHIDI SMAGAM Rampur",
+      "date": null
+    },
     {
       "videoId": "gATBaUXkTDQ",
       "title": "SAFAR E SHAHADAT KAFILA",
@@ -61,11 +62,6 @@
     {
       "videoId": "rTLaHUArX9M",
       "title": "LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  | S. AJEET SINGH JI (JEETU VEERJI ) DE GHAR | 20.DEC.2026 ||",
-      "date": null
-    },
-    {
-      "videoId": "gXM1E7sb2SE",
-      "title": "🔴LIVE | AUDIO ONLY | POH MAHINA SAMAGAM | EHSAAS AE THANDA BURJ | 20.DEC.2026 || 🔴",
       "date": null
     }
   ],
