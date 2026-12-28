@@ -1,9 +1,14 @@
 {
-  "checkedAt": "2026-12-28T02:54:40.304246Z",
+  "checkedAt": "2026-12-28T10:49:53.016944Z",
   "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "JqJkR2t96Zs",
+      "title": "🔴LIVE | VISHESH KIRTAN SMAGAM | | G. KALGIDHAR SAHIB KHALSA MOHALLA ( RAMPUR ) | 28.DEC.2026 || 🔴",
+      "date": null
+    },
     {
       "videoId": "hDd5P6VFwGU",
       "title": "Shahidi smagam",
@@ -57,11 +62,6 @@
     {
       "videoId": "xK_-rgcs43Y",
       "title": "Akaal Ji Sahai Tv is live",
-      "date": null
-    },
-    {
-      "videoId": "Qio0AzAJ_2o",
-      "title": "LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  | S. RIPANJEET SINGH ( ISHU VEERJI ) DE GHAR | 21.DEC.2026 |",
       "date": null
     }
   ],
