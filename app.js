@@ -575,7 +575,8 @@ window.GP_APPLY_SHARED_INVENTORY=function(data){
    if(a.stock!=null&&Number.isFinite(Number(a.stock)))p.variantStocks[v]=Math.max(0,Number(a.stock));
   }
  }
- for(const p of products){if(p.readyCpuVersion)p.price=GPCPU.calculate(GPCPU.preset(p.readyCpuVersion)).total;if(p.arcadeType&&GPCPU.boxes[p.arcadeType]){p.price=GPCPU.boxes[p.arcadeType].price+(p.includedTV?GPCPU.displays[p.includedTV.size].price:0);for(const v of p.variants||[]){const mode=p.systemModes?.[v];if(mode==='base'||mode==='gamebox'||mode?.startsWith('cpu-'))p.variantPrices={...p.variantPrices,[v]:p.price+(mode==='gamebox'?3600:mode?.startsWith('cpu-')?GPCPU.calculate(GPCPU.preset(mode.slice(4))).total:0)};}}}
+ const batocera=products.find(p=>p.id==='386c365859e7');if(batocera&&window.GPCPU){const {usb,usbGames}=GPCPU.parts;batocera.price=usb.price+usbGames.price;batocera.features=['64GB USB 3.0 pendrive · ₹'+usb.price,'Batocera first installation · ₹'+usbGames.price];batocera.description=batocera.fullDescription='64GB pendrive ₹'+usb.price+' + Batocera first installation ₹'+usbGames.price+'; reinstallation ₹'+(GPCPU.parts.usbReinstall?.price??200)+'.';}
+ for(const p of products){if(p.readyCpuVersion)p.price=GPCPU.calculate(GPCPU.preset(p.readyCpuVersion)).total;if(p.arcadeType&&GPCPU.boxes[p.arcadeType]){p.price=GPCPU.boxes[p.arcadeType].price+(p.includedTV?GPCPU.displays[p.includedTV.size].price:0);for(const v of p.variants||[]){const mode=p.systemModes?.[v];if(mode==='base'||mode==='gamebox'||mode?.startsWith('cpu-'))p.variantPrices={...p.variantPrices,[v]:p.price+(mode==='gamebox'?(window.GP_SETUP_DATA?.arcadeGameboxPrice??3600):mode?.startsWith('cpu-')?GPCPU.calculate(GPCPU.preset(mode.slice(4))).total:0)};}}}
  // Recalculate PS2 combinations after inventory sync; the master file is for stock,
  // and may temporarily be older than the included PS2 component prices.
  const d=window.GP_SETUP_DATA;
