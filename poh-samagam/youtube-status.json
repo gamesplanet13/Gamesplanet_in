@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-12-30T17:59:12.960470Z",
-  "live": {
-    "videoId": "_fMcWTGvzVw",
-    "title": "🔴LIVE || POH MAHEENA || SHUKRANA SAMAGAM || GURUDWARA GURU NANAK DARBAR ( RAMPUR ) || 30-12-2026 |🔴",
-    "date": null
-  },
+  "checkedAt": "2026-12-30T21:33:09.004916Z",
+  "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "_fMcWTGvzVw",
+      "title": "🔴LIVE || POH MAHEENA || SHUKRANA SAMAGAM || GURUDWARA GURU NANAK DARBAR ( RAMPUR ) || 30-12-2026 |🔴",
+      "date": null
+    },
     {
       "videoId": "D7o8uNV-Q1g",
       "title": "LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  | S. MANDEEP SINGH ( SHANKY VERJI ) DE GHAR | 29.DEC.2026 |",
@@ -61,11 +62,6 @@
     {
       "videoId": "SMc2I5vOTKs",
       "title": "🔴LIVE || SAMPORAN ASSA DI VAAR || G. SANT BHAI JI BABA ( RAMPUR ) || 23.DEC.2026 || 🔴",
-      "date": null
-    },
-    {
-      "videoId": "aa2vcaXv55U",
-      "title": "🔴LIVE || SAFAR AE SHADAT SAMAGAM || G. SANT BHAI JI BABA ( RAMPUR ) || 22.DEC.2026 || 🔴",
       "date": null
     }
   ],
