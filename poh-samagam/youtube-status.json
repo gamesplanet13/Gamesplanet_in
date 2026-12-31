@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-12-31T19:28:55.226189Z",
-  "live": {
-    "videoId": "rZ6LbARY6Wg",
-    "title": "LIVE | NAVAL SAAL NU SAMARPIT MAHAAN KIRTAN SAMAGAM | G. KALGIDHAR SAHIB,KHALSA MOHALLA | 31-12-2026",
-    "date": null
-  },
+  "checkedAt": "2026-12-31T22:36:15.645255Z",
+  "live": null,
   "upcoming": null,
   "upcomingStreams": [],
   "recordings": [
+    {
+      "videoId": "rZ6LbARY6Wg",
+      "title": "LIVE | NAVAL SAAL NU SAMARPIT MAHAAN KIRTAN SAMAGAM | G. KALGIDHAR SAHIB,KHALSA MOHALLA | 31-12-2026",
+      "date": null
+    },
     {
       "videoId": "_fMcWTGvzVw",
       "title": "🔴LIVE || POH MAHEENA || SHUKRANA SAMAGAM || GURUDWARA GURU NANAK DARBAR ( RAMPUR ) || 30-12-2026 |🔴",
@@ -61,11 +62,6 @@
     {
       "videoId": "DiQjACpHBbA",
       "title": "LIVE | AUDIO ONLY | POH MAHINA SAMAGAM  | S. SATINDER SINGH JI AHUNJA JI DE GHAR | 23.DEC.2026 |",
-      "date": null
-    },
-    {
-      "videoId": "SMc2I5vOTKs",
-      "title": "🔴LIVE || SAMPORAN ASSA DI VAAR || G. SANT BHAI JI BABA ( RAMPUR ) || 23.DEC.2026 || 🔴",
       "date": null
     }
   ],
